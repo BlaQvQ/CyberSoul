@@ -16,27 +16,25 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject, lifeTime);
     }
 
-    // Wbudowana funkcja Unity, która wywołuje się automatycznie w momencie,
-    // gdy fizyczny Collider tego obiektu (pocisku) zderzy się z innym Colliderem.
     void OnCollisionEnter2D(Collision2D collision)
     {
-        // Sprawdzamy, czy trafiony obiekt posiada tag "Enemy".
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            // Próbujemy pobrać skrypt EnemyHealth z obiektu, w który właśnie uderzyliśmy.
             EnemyHealth enemy = collision.gameObject.GetComponent<EnemyHealth>();
 
-            // Jeśli obiekt faktycznie posiada ten skrypt (nie jest nullem), wywołujemy funkcję zadawania obrażeń.
             if (enemy != null)
             {
-                enemy.TakeDamage(damage);
+                // NOWE: Obliczamy kierunek wektora od pocisku do trafionego wroga.
+                // Funkcja .normalized sprowadza ten kierunek do wartości równej 1,
+                // dzięki czemu kierunek nie modyfikuje samej siły odrzutu.
+                Vector2 knockbackDirection = (collision.transform.position - transform.position).normalized;
+
+                // Wywołujemy obrażenia i dodajemy parametry odrzutu. 
+                // Wartość 10f to siła odrzutu - możesz ją dowolnie modyfikować!
+                enemy.TakeDamage(damage, knockbackDirection, 10f);
             }
         }
 
-        // Bez względu na to, w co uderzył pocisk (wirus czy ściana pokoju), 
-        // natychmiast niszczymy pocisk, aby nie przenikał przez przeszkody.
-        // WAŻNE: Jeśli zderzenie nastąpi szybciej niż miną 3 sekundy, ta linijka usunie pocisk od razu,
-        // a licznik z funkcji Start po prostu przestanie istnieć razem z obiektem.
         Destroy(gameObject);
     }
 }
