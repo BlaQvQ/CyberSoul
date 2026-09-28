@@ -18,7 +18,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Level_2.unity
     guid: 80bb799643b4ae241976b7ac45120f3d
   - enabled: 1
-    path: Assets/Scenes/DeskScene.unity
+    path: Assets/Scenes/Hub.unity
     guid: 7cc8b7c874fefec4e80db303ac124ef3
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
