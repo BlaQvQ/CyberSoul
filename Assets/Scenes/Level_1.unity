@@ -167,6 +167,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3421435008584892514, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: 948136fa676f29a42aac80b0a80378a6, type: 2}
     - target: {fileID: 3542488617131107827, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
       propertyPath: m_Name
       value: Hacker
@@ -175,11 +179,20 @@ PrefabInstance:
       propertyPath: speed
       value: 5
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1884450836235975226, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3542488617131107827, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2084142761}
   m_SourcePrefab: {fileID: 100100000, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
+--- !u!1 &102860851 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3542488617131107827, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
+  m_PrefabInstance: {fileID: 102860850}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &162422332
 GameObject:
   m_ObjectHideFlags: 0
@@ -58770,6 +58783,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 822675927992218998, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
   m_PrefabInstance: {fileID: 102860850}
   m_PrefabAsset: {fileID: 0}
+--- !u!58 &2084142761
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 102860851}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.5
 --- !u!1 &2131086436
 GameObject:
   m_ObjectHideFlags: 0
