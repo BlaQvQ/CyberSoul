@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Floor_Prosektorium
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
   m_Sprite: {fileID: 7482667652216324306, guid: 8a4316b2041d27f46bb9fb9a17380666, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   m_Transform:
     e00: 1
     e01: 0
