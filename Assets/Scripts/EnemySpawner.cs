@@ -15,6 +15,12 @@ public class EnemySpawner : MonoBehaviour
     public int initialBurstCount = 4;
     public int maxEnemies = 6;
 
+    [Header("Bezpieczne Pojawianie się")]
+    // Promień sprawdzania wolnego miejsca. Zwiększyłem go do 0.6f, aby upewnić się, że cała Bakteria się zmieści.
+    public float checkRadius = 0.6f;
+    // LayerMask pozwala nam sprecyzować, co gra ma traktować jako "ścianę".
+    public LayerMask obstacleLayer;
+
     private Transform player;
     private float nextSpawnTime = 0f;
     private bool hasSpawnedInitialBurst = false;
@@ -66,23 +72,35 @@ public class EnemySpawner : MonoBehaviour
 
         Vector3 finalSpawnPosition = spawnPoint.position;
 
-        // Pętla próbuje do 10 razy znaleźć bezpieczne, puste miejsce na mapie.
-        // Zapobiega to tworzeniu wroga wewnątrz ściany korytarza.
-        for (int i = 0; i < 10; i++)
+        // Zmienna weryfikująca, czy faktycznie znaleźliśmy miejsce, w którym nie ma ściany.
+        bool foundSafeSpot = false;
+
+        // Zwiększyłem pętlę do 20 prób, aby dać skryptowi więcej szans na znalezienie luki.
+        for (int i = 0; i < 20; i++)
         {
             Vector2 randomOffset = Random.insideUnitCircle * 1.5f;
             Vector3 potentialPosition = spawnPoint.position + new Vector3(randomOffset.x, randomOffset.y, 0f);
 
-            // Skanujemy obszar w promieniu 0.3f wokół wylosowanego punktu.
-            Collider2D hit = Physics2D.OverlapCircle(potentialPosition, 0.3f);
+            // KLUCZOWA ZMIANA: Dodajemy 'obstacleLayer'. Skaner ignoruje teraz inne obiekty (w tym samego spawnera)
+            // i szuka wyłącznie kolizji ze ścianami/przeszkodami.
+            Collider2D hit = Physics2D.OverlapCircle(potentialPosition, checkRadius, obstacleLayer);
 
-            // Jeśli niczego nie uderzyliśmy (null) ALBO uderzyliśmy w pułapkę (isTrigger), 
-            // uznajemy, że miejsce jest bezpieczne do postawienia przeciwnika.
-            if (hit == null || hit.isTrigger == true)
+            // Jeśli trafienie jest równe null, oznacza to całkowicie puste i bezpieczne miejsce na warstwie ścian.
+            if (hit == null)
             {
                 finalSpawnPosition = potentialPosition;
-                break; // Znaleźliśmy dobre miejsce, przerywamy losowanie.
+                foundSafeSpot = true;
+                break;
             }
+        }
+
+        // Zabezpieczenie ostateczne: jeśli spawner leży w bardzo ciasnym kącie i po 20 próbach 
+        // nie znalazł miejsca, po prostu rezygnuje z pojawienia przeciwnika w tym cyklu.
+        // Zapobiega to wciskaniu go na siłę w tekstury.
+        if (!foundSafeSpot)
+        {
+            Debug.LogWarning("Brak bezpiecznego miejsca, pomijam pojawienie się wroga.");
+            return;
         }
 
         GameObject newEnemy = Instantiate(enemyToSpawn, finalSpawnPosition, Quaternion.identity);
@@ -93,5 +111,13 @@ public class EnemySpawner : MonoBehaviour
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, activationRange);
+
+        // Rysujemy dodatkowe zielone kółko w edytorze wokół punktu respawnu, 
+        // abyś widział, jak duży obszar jest skanowany przed postawieniem wroga.
+        if (spawnPoint != null)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireSphere(spawnPoint.position, checkRadius);
+        }
     }
 }

@@ -1,9 +1,10 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BossCombat : MonoBehaviour
 {
-    [Header("Główne Ustawienia")]
+    [Header("Główne Ustawienia Ataku")]
     public Transform firePoint;
     public GameObject bulletPrefab;
     public float attackCooldown = 3f;
@@ -12,27 +13,36 @@ public class BossCombat : MonoBehaviour
     public int projectiles360 = 12;
 
     [Header("Atak Wachlarzem (Shotgun)")]
-    // Liczba pocisków w jednej fali.
     public int projectilesShotgun = 5;
-    // Całkowity kąt, na jakim rozproszą się pociski (60 to klasyczny stożek).
     public float spreadAngle = 60f;
+
+    [Header("Rzucanie Spawnerami")]
+    public GameObject spawnerPrefab;
+    // Czas pomiędzy kolejnymi wyrzutami (np. 60 dla jednej minuty)
+    public float spawnerCooldown = 10f;
+    public float throwSpeed = 12f;
+
+    // NOWE: Maksymalna ilość spawnerów rzuconych przez Bossa, które mogą jednocześnie istnieć na mapie
+    public int maxActiveSpawners = 2;
+    // NOWE: Lista pamiętająca wyrzucone spawenery
+    private List<GameObject> activeSpawners = new List<GameObject>();
 
     private Transform player;
     private bool isAttacking = false;
 
     void Start()
     {
-        // Szukamy gracza, aby Boss wiedział, w którą stronę wycelować "Shotguna"
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
             player = playerObj.transform;
         }
+
+        StartCoroutine(ThrowSpawnersRoutine());
     }
 
     void Update()
     {
-        // Jeśli nie ma gracza lub Boss już wykonuje atak, czekamy.
         if (player == null || isAttacking) return;
 
         StartCoroutine(PerformRandomAttack());
@@ -42,7 +52,6 @@ public class BossCombat : MonoBehaviour
     {
         isAttacking = true;
 
-        // Losujemy liczbę całkowitą z przedziału: od 0 włącznie do 2 wyłącznie (czyli 0 lub 1).
         int attackType = Random.Range(0, 2);
 
         if (attackType == 0)
@@ -54,7 +63,6 @@ public class BossCombat : MonoBehaviour
             FireShotgun();
         }
 
-        // Czekamy ustalony czas przed kolejnym rzutem kostką i atakiem.
         yield return new WaitForSeconds(attackCooldown);
         isAttacking = false;
     }
@@ -74,27 +82,43 @@ public class BossCombat : MonoBehaviour
 
     private void FireShotgun()
     {
-        // 1. Obliczamy wektor kierunku do gracza.
         Vector2 directionToPlayer = player.position - firePoint.position;
-
-        // 2. Przeliczamy ten kierunek na bazowy kąt w stopniach (celownik na środku gracza).
         float baseAngle = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x) * Mathf.Rad2Deg;
-
-        // 3. Obliczamy kąt startowy, cofając się o połowę rozrzutu (skrajny lewy pocisk).
         float startAngle = baseAngle - (spreadAngle / 2f);
-
-        // 4. Obliczamy odstęp między poszczególnymi pociskami.
-        // Dzielimy przez (ilość - 1), by pierwszy i ostatni pocisk stanowiły idealne granice stożka.
         float angleStep = spreadAngle / Mathf.Max(1, projectilesShotgun - 1);
 
         for (int i = 0; i < projectilesShotgun; i++)
         {
-            // Wyliczamy kąt dla obecnego pocisku w pętli.
             float currentAngle = startAngle + (angleStep * i);
             Quaternion rotation = Quaternion.Euler(0, 0, currentAngle);
-
-            // Klonujemy pocisk i nadajemy mu odpowiedni obrót.
             Instantiate(bulletPrefab, firePoint.position, rotation);
+        }
+    }
+
+    private IEnumerator ThrowSpawnersRoutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(spawnerCooldown);
+
+            // NOWE: Przed rzutem czyścimy listę ze zniszczonych spawnerów (tych, które gracz już zepsuł)
+            activeSpawners.RemoveAll(spawner => spawner == null);
+
+            // NOWE: Boss rzuca nowym spawnerem TYLKO, jeśli nie przekroczyliśmy ustalonego limitu
+            if (spawnerPrefab != null && activeSpawners.Count < maxActiveSpawners)
+            {
+                GameObject thrownSpawner = Instantiate(spawnerPrefab, firePoint.position, Quaternion.identity);
+
+                // Dodajemy wyrzucony spawner do pamięci Bossa
+                activeSpawners.Add(thrownSpawner);
+
+                Rigidbody2D spawnerRb = thrownSpawner.GetComponent<Rigidbody2D>();
+                if (spawnerRb != null)
+                {
+                    Vector2 randomDirection = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
+                    spawnerRb.linearVelocity = randomDirection * throwSpeed;
+                }
+            }
         }
     }
 }

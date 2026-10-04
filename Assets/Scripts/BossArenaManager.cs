@@ -4,8 +4,11 @@ public class BossArenaManager : MonoBehaviour
 {
     [Header("Elementy Areny")]
     public GameObject arenaBarriers;
-    // Nowe pole, do którego podepniemy obiekt Bossa
     public GameObject bossObject;
+
+    [Header("Interfejs Użytkownika")]
+    // Tutaj w Inspektorze przeciągnij swój BossHealthBar (lub cały GlobalUI_Canvas)
+    public GameObject bossHealthUI;
 
     private bool arenaLocked = false;
 
@@ -15,16 +18,20 @@ public class BossArenaManager : MonoBehaviour
         {
             arenaLocked = true;
 
-            // Zamykamy drzwi kwarantanny
             if (arenaBarriers != null)
             {
                 arenaBarriers.SetActive(true);
             }
 
-            // Budzimy Bossa do walki
             if (bossObject != null)
             {
                 bossObject.SetActive(true);
+            }
+
+            // NOWE: Włączamy pasek zdrowia Bossa na ekranie
+            if (bossHealthUI != null)
+            {
+                bossHealthUI.SetActive(true);
             }
 
             Debug.Log("Kwarantanna aktywna! Boss wkracza na arenę.");
