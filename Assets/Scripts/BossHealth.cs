@@ -8,10 +8,14 @@ public class BossHealth : MonoBehaviour
     private float currentHealth;
 
     [Header("Interfejs UI")]
-    // Przeciągnij tutaj CAŁY obiekt BossHealthBar
     public Slider healthSlider;
-    // Przeciągnij tutaj CAŁY obiekt BossHealthBar (by zniknął po walce)
     public GameObject bossHealthUI;
+
+    [Header("Wydarzenia po walce")]
+    public GameObject levelExitObject;
+
+    // NOWE: Dodajemy miejsce na podpięcie wrót, które zablokowały arenę
+    public GameObject arenaDoors;
 
     [Header("Kolizja z Graczem")]
     public float damageToPlayer = 2f;
@@ -39,7 +43,6 @@ public class BossHealth : MonoBehaviour
     {
         if (healthSlider != null)
         {
-            // Przekazujemy procent zdrowia (od 0 do 1) do Slidera
             healthSlider.value = currentHealth / maxHealth;
         }
     }
@@ -59,12 +62,25 @@ public class BossHealth : MonoBehaviour
 
     void Die()
     {
+        // 1. Wyłączamy pasek zdrowia
         if (bossHealthUI != null)
         {
             bossHealthUI.SetActive(false);
         }
 
-        Debug.Log("Boss Pokonany!");
+        // 2. Pokazujemy trójkąt wyjścia na środku mapy
+        if (levelExitObject != null)
+        {
+            levelExitObject.SetActive(true);
+        }
+
+        // 3. NOWE: Otwieramy wrota areny z powrotem!
+        if (arenaDoors != null)
+        {
+            arenaDoors.SetActive(false);
+        }
+
+        Debug.Log("Boss Pokonany! Wrota otwarte.");
         Destroy(gameObject);
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
@@ -11,6 +12,26 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         UpdateHealthBar();
+
+        // SPRAWDZAMY, CO WIE GRA PRZY ODRODZENIU:
+        // Ten kod uruchamia się zaraz po zresetowaniu poziomu (gdy Haker pojawia się na mapie).
+        if (CheckpointManager.Instance != null)
+        {
+            // Jeśli menedżer istnieje, sprawdzamy, czy ma zapisaną flagę wejścia w checkpoint.
+            if (CheckpointManager.Instance.hasCheckpoint)
+            {
+                Debug.Log("Teleportuję gracza! Punkt: " + CheckpointManager.Instance.lastCheckpointPosition);
+                transform.position = CheckpointManager.Instance.lastCheckpointPosition;
+            }
+            else
+            {
+                Debug.Log("BŁĄD: Menedżer przeżył reset, ale nie ma zapisanej pozycji!");
+            }
+        }
+        else
+        {
+            Debug.Log("BŁĄD KRYTYCZNY: Menedżer Checkpointów został zniszczony przy restarcie sceny!");
+        }
     }
 
     // WYJAŚNIENIE ZMIANY:
@@ -41,12 +62,36 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void RespawnPlayer()
+    {
+        // Sprawdzamy czy mamy zapisany checkpoint
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.hasCheckpoint)
+        {
+            // Przenosimy gracza na pozycję checkpointu
+            CheckpointManager.Instance.MovePlayerToCheatpoint(gameObject);
+
+            // Przywracamy pełne zdrowie
+            currentHealth = maxHealth;
+            UpdateHealthBar();
+
+            // Jeśli gracz był wyłączony lub ukryty, upewnij się że jest widoczny (opcjonalnie)
+            gameObject.SetActive(true);
+        }
+        else
+        {
+            // Jeśli nie ma checkpointu, restartujemy scenę
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+    }
+
     void Die()
     {
         if (gameOverManager != null)
         {
-            gameOverManager.ShowGameOver(); // Wyświetla ekran przed usunięciem gracza!
+            gameOverManager.ShowGameOver(); // Wyświetla ekran GameOver
         }
-        Destroy(gameObject); // Usuwa Hakera
+
+        // Zamiast od razu niszczyć gracza, wywołujemy nasz respawn:
+        RespawnPlayer();
     }
 }
