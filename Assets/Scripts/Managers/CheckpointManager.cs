@@ -9,7 +9,17 @@ public class CheckpointManager : MonoBehaviour
     public Vector2 lastCheckpointPosition;
     public bool hasCheckpoint = false;
 
+    // --- NOWE ZMIENNE DO OBSŁUGI HUBU ---
+    // Flaga informująca, czy gracz właśnie wraca z misji
+    public bool isReturningFromMission = false;
+    // Dokładna pozycja, na której ma się pojawić po powrocie
+    public Vector2 hubReturnPosition;
+
+    // NOWA ZMIENNA: Zapamięta, gdzie stał fotel przed wylotem
+    public Vector3 chairReturnPosition;
+
     void Awake()
+
     {
         // Wzorzec Singleton - upewniamy się, że istnieje tylko jeden menedżer
         if (Instance == null)
