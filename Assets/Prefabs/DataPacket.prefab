@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3218903561357284545}
   - component: {fileID: 3709070902038926153}
   - component: {fileID: 585676420730857091}
+  - component: {fileID: 5033707366262151023}
   m_Layer: 0
   m_Name: DataPacket
   m_TagString: Untagged
@@ -138,3 +139,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &5033707366262151023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5030326366665348438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9593e00ad002204388507a906c712a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NeuralDataPacket
