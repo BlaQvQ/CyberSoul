@@ -19,6 +19,11 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
+        // DODANY KOMENTARZ: Bezpiecznik sprawdzający stan gry.
+        // Jeśli czas stoi w miejscu (ekran śmierci jest włączony), przerywamy wykonywanie kodu 
+        // za pomocą 'return'. Dzięki temu gra zignoruje kod strzelania znajdujący się niżej.
+        if (Time.timeScale == 0f) return;
+
         // GetMouseButton(0) różni się od GetMouseButtonDown(0) tym, 
         // że zwraca prawdę przez cały czas, gdy przycisk jest WCIŚNIĘTY, a nie tylko w momencie kliknięcia.
         if (Input.GetMouseButton(0)) 

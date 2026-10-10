@@ -3,6 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class CheckpointManager : MonoBehaviour
 {
+    [Header("Ekwipunek Globalny")]
+    // DODANY KOMENTARZ: Przechowuje całkowitą ilość zebranych danych.
+    // Dzięki temu, że znajduje się w Singletonie, nie zresetuje się do zera, gdy gracz zginie.
+    public int savedDataPackets = 0;
     public static CheckpointManager Instance;
 
     [HideInInspector]

@@ -2,22 +2,30 @@ using UnityEngine;
 
 public class NeuralDataPacket : MonoBehaviour
 {
-    // Funkcja wbudowana w Unity, odpala się, gdy ktoś wejdzie w strefę Is Trigger
+    // WYJAŚNIENIE: OnTriggerEnter2D uruchomi się automatycznie dzięki temu, 
+    // że w Inspektorze (jak widać na zrzucie) zaznaczyłeś pole "Is Trigger". 
+    // Wymaga to również, aby gracz posiadał komponent Rigidbody2D.
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // 1. Sprawdzamy, czy obiekt, który nas dotknął, to na pewno Haker
+        // WYJAŚNIENIE: Użycie CompareTag("Player") to świetna praktyka optymalizacyjna. 
+        // Jest znacznie szybsze dla procesora niż ręczne sprawdzanie nazwy (np. collision.name == "Hacker").
         if (collision.CompareTag("Player"))
         {
-            // 2. Próbujemy pobrać skrypt ekwipunku z obiektu, który nas dotknął
+            // WYJAŚNIENIE: Funkcja GetComponent to dość "ciężka" operacja. Wykonujesz ją dopiero 
+            // po upewnieniu się, że obiekt to na pewno gracz (a nie np. przelatujący pocisk). 
+            // To oszczędza zasoby komputera.
             PlayerInventory inventory = collision.GetComponent<PlayerInventory>();
 
-            // 3. Zabezpieczenie: jeśli obiekt faktycznie ma ten skrypt (nie jest nullem)
+            // WYJAŚNIENIE: Znakomite zabezpieczenie (null-check). Jeśli zapomnisz przypiąć skrypt 
+            // PlayerInventory do postaci gracza w edytorze, paczka po prostu zignoruje kolizję, 
+            // zamiast wyrzucić błąd krytyczny i zepsuć grę.
             if (inventory != null)
             {
-                // Wywołujemy funkcję dodającą dyskietkę do wirtualnego plecaka
                 inventory.AddDataPacket();
 
-                // Niszczymy obiekt dyskietki ze sceny (znika z mapy po podniesieniu)
+                // WYJAŚNIENIE: Destroy usuwa obiekt na stałe z obecnej sceny. 
+                // Gdy będziemy budować system zapisu w Hubie, upewnimy się, 
+                // że zniszczone paczki nie pojawią się ponownie po powrocie na poziom.
                 Destroy(gameObject);
             }
         }
