@@ -1,37 +1,70 @@
+using System.Collections;
 using UnityEngine;
 
 public class CorporateMissionManager : MonoBehaviour
 {
-    [Header("Stan Systemu")]
-    // Flaga bezpieczeństwa: przechowuje informację, czy gracz aktualnie posiada zlecenie.
-    // Domyślnie fałsz (brak zlecenia).
-    public bool isMissionActive = false;
-
     [Header("Połączenie z Terminalem")]
-    // Referencja do skryptu terminala biurka.
     public TerminalInteraction mainTerminal;
 
     [Header("Interfejs Zlecenia")]
-    // DODANE: Obiekt UI ze zleceniem (np. przycisk lub cały panel), który ma zniknąć
     public GameObject missionOfferPanel;
+    public GameObject submitDataButton;
+    public GameObject successMessagePanel;
 
-    // Funkcja wywoływana TYLKO przez przycisk "Akceptuj Zlecenie" na ekranie komputera
     public void AcceptMission()
     {
-        // 1. Zmieniamy status w systemie na aktywny
-        isMissionActive = true;
-        Debug.Log("Zlecenie przyjęte. Oczekuję na interakcję ze schowkiem/fotelem.");
-
-        // DODANE: 2. Wyłączamy panel ze zleceniem (znika z ekranu)
-        if (missionOfferPanel != null)
+        // WYJAŚNIENIE: Zapisujemy stan misji w nieśmiertelnym CheckpointManagerze!
+        if (CheckpointManager.Instance != null)
         {
-            missionOfferPanel.SetActive(false);
+            CheckpointManager.Instance.isMissionActive = true;
         }
 
-        // 3. Wylogowujemy gracza i oddajemy mu sterowanie
-        if (mainTerminal != null)
+        Debug.Log("Zlecenie przyjęte.");
+
+        if (missionOfferPanel != null) missionOfferPanel.SetActive(false);
+        if (successMessagePanel != null) successMessagePanel.SetActive(false);
+
+        if (mainTerminal != null) mainTerminal.DisconnectFromSystem();
+    }
+
+    public void SubmitDataPackets()
+    {
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.savedDataPackets > 0)
         {
-            mainTerminal.DisconnectFromSystem();
+            StartCoroutine(ProcessDataSubmissionRoutine());
         }
+    }
+
+    private IEnumerator ProcessDataSubmissionRoutine()
+    {
+        int amount = CheckpointManager.Instance.savedDataPackets;
+
+        if (submitDataButton != null) submitDataButton.SetActive(false);
+
+        // Zdejmujemy flagi w głównym menedżerze
+        CheckpointManager.Instance.savedDataPackets = 0;
+        CheckpointManager.Instance.isMissionActive = false;
+
+        Debug.Log("Przesyłanie zaszyfrowanych pakietów...");
+
+        // Czekamy 2 sekundy (przetwarzanie)
+        yield return new WaitForSeconds(2.0f);
+
+        // Pokazujemy czerwony panel powiadomienia
+        if (successMessagePanel != null) successMessagePanel.SetActive(true);
+
+        Debug.Log("Pomyślnie przesłano " + amount + " paczek danych! Misja zakończona.");
+
+        // WYJAŚNIENIE: Czekamy dodatkowe 4 sekundy, aby gracz zdążył przeczytać wiadomość.
+        yield return new WaitForSeconds(4.0f);
+
+        Debug.Log("Zamykanie gry...");
+        // WYJAŚNIENIE: Zamyka grę po jej zbudowaniu (.exe)
+        Application.Quit();
+
+        // WYJAŚNIENIE: To zatrzyma grę, jeśli testujesz ją wewnątrz Edytora Unity
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
     }
 }

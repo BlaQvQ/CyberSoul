@@ -5,25 +5,36 @@ public class CorporateTerminalOS : MonoBehaviour
     [Header("Aplikacje Terminala")]
     public GameObject corporateMissionWindow;
 
-    [Header("Weryfikacja Zlecenia")]
-    // DODANE: Połączenie z menedżerem oraz samym przyciskiem
-    public CorporateMissionManager missionManager;
+    [Header("Przyciski")]
     public GameObject buttonAccept;
+    public GameObject buttonSubmit;
 
     public void LaunchCorporateApp()
     {
         if (corporateMissionWindow != null)
         {
-            // System operacyjny aktywuje okno aplikacji korporacyjnej
             corporateMissionWindow.SetActive(true);
 
-            // DODANE: Sprawdzamy, czy misja została już podjęta
-            if (missionManager != null && missionManager.isMissionActive == true)
+            // WYJAŚNIENIE: Odpytujemy nieśmiertelnego menedżera, z czym wrócił gracz
+            if (CheckpointManager.Instance != null)
             {
-                // Jeśli tak, natychmiast wyłączamy przycisk (lub cały tekst zlecenia)
-                if (buttonAccept != null)
+                bool isActive = CheckpointManager.Instance.isMissionActive;
+                int packets = CheckpointManager.Instance.savedDataPackets;
+
+                if (isActive && packets > 0)
                 {
-                    buttonAccept.SetActive(false);
+                    if (buttonAccept != null) buttonAccept.SetActive(false);
+                    if (buttonSubmit != null) buttonSubmit.SetActive(true);
+                }
+                else if (isActive)
+                {
+                    if (buttonAccept != null) buttonAccept.SetActive(false);
+                    if (buttonSubmit != null) buttonSubmit.SetActive(false);
+                }
+                else
+                {
+                    if (buttonAccept != null) buttonAccept.SetActive(true);
+                    if (buttonSubmit != null) buttonSubmit.SetActive(false);
                 }
             }
         }
@@ -31,9 +42,6 @@ public class CorporateTerminalOS : MonoBehaviour
 
     public void CloseCorporateApp()
     {
-        if (corporateMissionWindow != null)
-        {
-            corporateMissionWindow.SetActive(false);
-        }
+        if (corporateMissionWindow != null) corporateMissionWindow.SetActive(false);
     }
 }

@@ -25,7 +25,7 @@ public class MorguePanelInteraction : MonoBehaviour
         // Wykrywamy gracza w strefie ORAZ wciśnięcie klawisza E
         if (isHackerNearPanel && Input.GetKeyDown(KeyCode.E) && !isChairMoving)
         {
-            if (missionManager != null && missionManager.isMissionActive)
+            if (missionManager != null && CheckpointManager.Instance.isMissionActive)
             {
                 StartCoroutine(MoveChairToPanel());
             }

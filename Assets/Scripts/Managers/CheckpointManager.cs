@@ -3,6 +3,10 @@ using UnityEngine.SceneManagement;
 
 public class CheckpointManager : MonoBehaviour
 {
+    [Header("Stan Misji")]
+    // DODANE: Teraz to głowny, nieśmiertelny menedżer pamięta, czy masz misję
+    public bool isMissionActive = false;
+
     [Header("Ekwipunek Globalny")]
     // DODANY KOMENTARZ: Przechowuje całkowitą ilość zebranych danych.
     // Dzięki temu, że znajduje się w Singletonie, nie zresetuje się do zera, gdy gracz zginie.
