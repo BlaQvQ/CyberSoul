@@ -1,48 +1,41 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement; // Biblioteka wymagana do ładowania poziomów
+using UnityEngine.SceneManagement;
 
 public class NetrunnerChairInteraction : MonoBehaviour
 {
     [Header("Powiązania Systemowe")]
-    // Referencja do menedżera misji, by sprawdzić, czy gracz w ogóle przyjął zlecenie
     public CorporateMissionManager missionManager;
 
     [Header("Ustawienia Poziomu")]
-    // Dokładna nazwa sceny, do której przeniesie nas fotel (wielkość liter ma znaczenie!)
     public string levelToLoad = "Level_1";
-
-    // Czas "podłączania" przed zmianą sceny (w sekundach)
     public float connectionDelay = 1.5f;
 
     [Header("Punkt Powrotu")]
-    // Pusty obiekt obok fotela, w którym zmaterializuje się Haker po powrocie
     public Transform returnSpawnPoint;
 
-    // Flagi bezpieczeństwa
     private bool isHackerNearChair = false;
     private bool isConnecting = false;
 
     void Update()
     {
-        // Sprawdzamy 3 warunki: Gracz jest blisko? Wcisnął 'E'? Nie jesteśmy już w trakcie łączenia?
+        // WYJAŚNIENIE: Bardzo dobre użycie trzech warunków (&&). Zapobiega to m.in. 
+        // wielokrotnemu odpaleniu koprocedury, gdyby gracz wcisnął "E" kilka razy z rzędu.
         if (isHackerNearChair && Input.GetKeyDown(KeyCode.E) && !isConnecting)
         {
-            // Upewniamy się, że menedżer istnieje i że zlecenie zostało faktycznie zaakceptowane
+            // WYJAŚNIENIE: Skrypt sprawdza stan flagi isMissionActive z Twojego CorporateMissionManager.
+            // Zablokuje interakcję, dopóki gracz nie kliknie "Akceptuj" na komputerze.
             if (missionManager != null && missionManager.isMissionActive)
             {
-                // Uruchamiamy koprocedurę (płynne przejście w czasie)
                 StartCoroutine(ConnectToSystem());
             }
             else
             {
-                // Komunikat w konsoli, jeśli gracz próbuje usiąść bez zlecenia
                 Debug.Log("Brak aktywnego zlecenia. Fotel jest zablokowany.");
             }
         }
     }
 
-    // Koprocedura symulująca proces podłączania do umysłu
     private IEnumerator ConnectToSystem()
     {
         isConnecting = true;
@@ -50,28 +43,33 @@ public class NetrunnerChairInteraction : MonoBehaviour
 
         if (CheckpointManager.Instance != null && returnSpawnPoint != null)
         {
-            CheckpointManager.Instance.isReturningFromMission = true;
-            CheckpointManager.Instance.hubReturnPosition = returnSpawnPoint.position;
+            // WYJAŚNIENIE I KOREKTA: Wcześniej miałeś tutaj "isReturningFromMission = true". 
+            // Ponieważ Haker właśnie WYLATUJE na misję (a nie z niej wraca), flaga ta musi 
+            // być wyłączona. Ustawiamy ją na 'true' tylko w ekranie śmierci lub wyjściu z poziomu!
+            CheckpointManager.Instance.isReturningFromMission = false;
 
-            // NOWE: Zapisujemy obecną pozycję fotela (transform.position) do globalnej pamięci
+            // Zapis pozycji do odrodzenia po późniejszym powrocie
+            CheckpointManager.Instance.hubReturnPosition = returnSpawnPoint.position;
             CheckpointManager.Instance.chairReturnPosition = transform.position;
         }
 
+        // WYJAŚNIENIE: 'yield return' wstrzymuje wykonywanie tej konkretnej funkcji na 1.5 sekundy, 
+        // ale nie "zamraża" całej gry (jak robiło to Time.timeScale). To świetne miejsce, 
+        // żeby w przyszłości wstawić animację rozjaśniania ekranu (fade-out).
         yield return new WaitForSeconds(connectionDelay);
 
         SceneManager.LoadScene(levelToLoad);
     }
 
-    // Wykrywanie wejścia w strefę fotela
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // WYJAŚNIENIE: Użycie CompareTag to najwydajniejsza metoda na sprawdzanie kolizji w Unity.
         if (collision.CompareTag("Player"))
         {
             isHackerNearChair = true;
         }
     }
 
-    // Wykrywanie wyjścia ze strefy fotela
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))

@@ -3,26 +3,36 @@ using UnityEngine;
 public class CorporateTerminalOS : MonoBehaviour
 {
     [Header("Aplikacje Terminala")]
-    // Referencja do okna zlecenia (Twojego Panel_CorporateApp).
-    // Będziemy je dynamicznie włączać i wyłączać na wierzchu pulpitu.
     public GameObject corporateMissionWindow;
 
-    // Funkcja wywoływana po kliknięciu ikony na pulpicie (Twój przycisk "LOL").
+    [Header("Weryfikacja Zlecenia")]
+    // DODANE: Połączenie z menedżerem oraz samym przyciskiem
+    public CorporateMissionManager missionManager;
+    public GameObject buttonAccept;
+
     public void LaunchCorporateApp()
     {
         if (corporateMissionWindow != null)
         {
             // System operacyjny aktywuje okno aplikacji korporacyjnej
             corporateMissionWindow.SetActive(true);
+
+            // DODANE: Sprawdzamy, czy misja została już podjęta
+            if (missionManager != null && missionManager.isMissionActive == true)
+            {
+                // Jeśli tak, natychmiast wyłączamy przycisk (lub cały tekst zlecenia)
+                if (buttonAccept != null)
+                {
+                    buttonAccept.SetActive(false);
+                }
+            }
         }
     }
 
-    // Funkcja wywoływana po kliknięciu krzyżyka w rogu aplikacji korporacyjnej.
     public void CloseCorporateApp()
     {
         if (corporateMissionWindow != null)
         {
-            // System operacyjny ukrywa okno, odsłaniając z powrotem czysty pulpit
             corporateMissionWindow.SetActive(false);
         }
     }

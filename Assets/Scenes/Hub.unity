@@ -283,6 +283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CorporateMissionManager
   isMissionActive: 0
   mainTerminal: {fileID: 1287468279}
+  missionOfferPanel: {fileID: 0}
 --- !u!4 &79960920
 Transform:
   m_ObjectHideFlags: 0
@@ -1053,6 +1054,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CorporateTerminalOS
   corporateMissionWindow: {fileID: 1445557729}
+  missionManager: {fileID: 79960919}
+  buttonAccept: {fileID: 278241388}
 --- !u!1 &436826410
 GameObject:
   m_ObjectHideFlags: 0
@@ -1575,6 +1578,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 275e6f51454fdcf4b9efe1794fdd15cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
+  savedDataPackets: 0
   lastCheckpointPosition: {x: 0, y: 0}
   hasCheckpoint: 0
   isReturningFromMission: 0
@@ -13623,6 +13627,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TerminalInteraction
   corporateSystemInterface: {fileID: 368755717}
+  panelDesktop: {fileID: 1484230200}
+  panelCorporateApp: {fileID: 1445557729}
   hackerMovementScript: {fileID: 1650121855}
 --- !u!1 &1445557729
 GameObject:

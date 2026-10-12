@@ -11,14 +11,24 @@ public class CorporateMissionManager : MonoBehaviour
     // Referencja do skryptu terminala biurka.
     public TerminalInteraction mainTerminal;
 
+    [Header("Interfejs Zlecenia")]
+    // DODANE: Obiekt UI ze zleceniem (np. przycisk lub cały panel), który ma zniknąć
+    public GameObject missionOfferPanel;
+
     // Funkcja wywoływana TYLKO przez przycisk "Akceptuj Zlecenie" na ekranie komputera
     public void AcceptMission()
     {
         // 1. Zmieniamy status w systemie na aktywny
         isMissionActive = true;
-        Debug.Log("Zlecenie przyjęte. Oczekuję na interakcję ze schowkiem.");
+        Debug.Log("Zlecenie przyjęte. Oczekuję na interakcję ze schowkiem/fotelem.");
 
-        // 2. Wylogowujemy gracza i oddajemy mu sterowanie
+        // DODANE: 2. Wyłączamy panel ze zleceniem (znika z ekranu)
+        if (missionOfferPanel != null)
+        {
+            missionOfferPanel.SetActive(false);
+        }
+
+        // 3. Wylogowujemy gracza i oddajemy mu sterowanie
         if (mainTerminal != null)
         {
             mainTerminal.DisconnectFromSystem();

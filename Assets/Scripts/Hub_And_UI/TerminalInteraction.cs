@@ -5,9 +5,12 @@ public class TerminalInteraction : MonoBehaviour
     [Header("Główny ekran systemu korporacyjnego")]
     public GameObject corporateSystemInterface;
 
+    [Header("Wymuszanie Pulpitu po starcie")]
+    // DODANE: Odnośniki do konkretnych paneli, by móc je zresetować
+    public GameObject panelDesktop;
+    public GameObject panelCorporateApp;
+
     [Header("Sterowanie Hakera (Do zablokowania)")]
-    // Zmienna przechowująca skrypt poruszania się. Używamy MonoBehaviour, 
-    // aby móc tu przeciągnąć dowolny skrypt odpowiadający za ruch (np. PlayerMovement).
     public MonoBehaviour hackerMovementScript;
 
     private bool isHackerInAccessZone = false;
@@ -18,10 +21,13 @@ public class TerminalInteraction : MonoBehaviour
         {
             if (corporateSystemInterface != null)
             {
+                // Włączamy główny monitor
                 corporateSystemInterface.SetActive(true);
 
-                // Kiedy wchodzimy do terminala, natychmiast wyłączamy skrypt ruchu Hakera,
-                // aby postać "siedziała" w miejscu.
+                // DODANE: Zawsze włączamy pulpit, a wyłączamy otwarte aplikacje
+                if (panelDesktop != null) panelDesktop.SetActive(true);
+                if (panelCorporateApp != null) panelCorporateApp.SetActive(false);
+
                 if (hackerMovementScript != null)
                 {
                     hackerMovementScript.enabled = false;
@@ -30,16 +36,12 @@ public class TerminalInteraction : MonoBehaviour
         }
     }
 
-    // NOWA FUNKCJA: Została oznaczona jako 'public', aby przycisk w edytorze Unity
-    // miał do niej dostęp i mógł ją wywołać po kliknięciu myszką.
     public void DisconnectFromSystem()
     {
         if (corporateSystemInterface != null)
         {
-            // Zamykamy ekran komputera
             corporateSystemInterface.SetActive(false);
 
-            // Ponownie włączamy skrypt ruchu, aby Haker mógł wstać od biurka
             if (hackerMovementScript != null)
             {
                 hackerMovementScript.enabled = true;
