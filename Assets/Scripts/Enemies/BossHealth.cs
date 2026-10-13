@@ -62,22 +62,15 @@ public class BossHealth : MonoBehaviour
 
     void Die()
     {
-        // 1. Wyłączamy pasek zdrowia
-        if (bossHealthUI != null)
-        {
-            bossHealthUI.SetActive(false);
-        }
+        if (bossHealthUI != null) bossHealthUI.SetActive(false);
+        if (levelExitObject != null) levelExitObject.SetActive(true);
+        if (arenaDoors != null) arenaDoors.SetActive(false);
 
-        // 2. Pokazujemy trójkąt wyjścia na środku mapy
-        if (levelExitObject != null)
+        // WYJAŚNIENIE: Zapisujemy w nieśmiertelnym menedżerze, że gracz zabił bossa.
+        // Ta flaga przetrwa ładowanie sceny Hubu!
+        if (CheckpointManager.Instance != null)
         {
-            levelExitObject.SetActive(true);
-        }
-
-        // 3. NOWE: Otwieramy wrota areny z powrotem!
-        if (arenaDoors != null)
-        {
-            arenaDoors.SetActive(false);
+            CheckpointManager.Instance.bossDefeated = true;
         }
 
         Debug.Log("Boss Pokonany! Wrota otwarte.");

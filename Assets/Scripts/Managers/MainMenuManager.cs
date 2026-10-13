@@ -1,18 +1,20 @@
 using UnityEngine;
-using UnityEngine.SceneManagement; // Ta biblioteka pozwala ładować inne poziomy!
+using UnityEngine.SceneManagement;
 
 public class MainMenuManager : MonoBehaviour
 {
-    // Funkcja podpinana pod przycisk "Zagraj"
+    // Funkcja podpinana pod przycisk "Zagraj" (Twój Button_Start)
     public void StartGame()
     {
-        // Ważne: Wpisz tu dokładną nazwę swojej sceny z grą (np. "SampleScene" lub "Level_1")
-        SceneManager.LoadScene("SampleScene");
+        // WYJAŚNIENIE: Zmieniliśmy nazwę sceny. Teraz kliknięcie Play nie ładuje
+        // od razu gry, tylko scenę wstępu fabularnego.
+        SceneManager.LoadScene("Intro");
     }
 
+    // Funkcja podpinana pod przycisk "Wyjdź" (Twój Button_Quit)
     public void QuitGame()
     {
-        Debug.Log("Wychodzę z gry!"); // Ten tekst pokaże się tylko w konsoli edytora
-        Application.Quit(); // To wyłączy grę, gdy zostanie już zbudowana do pliku .exe
+        Debug.Log("Wychodzę z gry!");
+        Application.Quit();
     }
 }

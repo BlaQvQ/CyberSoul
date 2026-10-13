@@ -13,6 +13,18 @@ public class CheckpointManager : MonoBehaviour
     public int savedDataPackets = 0;
     public static CheckpointManager Instance;
 
+    [Header("Zakończenia i Wybory")]
+    // WYJAŚNIENIE: Flaga sprawdzająca, czy boss został ubity.
+    public bool bossDefeated = false;
+
+    // WYJAŚNIENIE: Flaga sprawdzająca, czy gracz kliknął "Zgadzam się" w mailu od Rebeliantów.
+    public bool acceptedRebelOffer = false;
+
+    // WYJAŚNIENIE: Zmienna przechowująca, które zakończenie gracz osiągnął.
+    // 0 = Brak, 1 = Sukces Korpo, 2 = Degradacja Korpo, 3 = Zdrada / Haker.
+    // Dzięki temu nowa scena Outro będzie wiedziała, jaki tekst wczytać!
+    public int achievedEnding = 0;
+
     [HideInInspector]
     public Vector2 lastCheckpointPosition;
     public bool hasCheckpoint = false;
