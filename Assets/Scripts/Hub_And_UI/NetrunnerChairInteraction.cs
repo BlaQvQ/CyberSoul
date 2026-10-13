@@ -40,6 +40,9 @@ public class NetrunnerChairInteraction : MonoBehaviour
             CheckpointManager.Instance.isReturningFromMission = false;
             CheckpointManager.Instance.hubReturnPosition = returnSpawnPoint.position;
             CheckpointManager.Instance.chairReturnPosition = transform.position;
+
+            // DODANE: Gracz pojechał na misję, więc po powrocie będzie na niego czekał mail!
+            CheckpointManager.Instance.waitingForRebelDecision = true;
         }
 
         yield return new WaitForSeconds(connectionDelay);

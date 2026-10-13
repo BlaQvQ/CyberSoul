@@ -25,6 +25,9 @@ public class CheckpointManager : MonoBehaviour
     // Dzięki temu nowa scena Outro będzie wiedziała, jaki tekst wczytać!
     public int achievedEnding = 0;
 
+    // DODANE: Flaga sprawdzająca, czy mail czeka na decyzję
+    public bool waitingForRebelDecision = false;
+
     [HideInInspector]
     public Vector2 lastCheckpointPosition;
     public bool hasCheckpoint = false;
