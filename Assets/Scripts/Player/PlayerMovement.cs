@@ -14,6 +14,8 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
+        if (PauseMenu.isPaused) return;
+
         //Ruch lewo-prawo
         movement.x = Input.GetAxisRaw("Horizontal");
 
@@ -21,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
         movement.y = Input.GetAxisRaw("Vertical");
 
         movement = movement.normalized;
+
     }
 
     private void FixedUpdate()

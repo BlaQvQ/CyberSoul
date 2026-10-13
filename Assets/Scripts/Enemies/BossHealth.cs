@@ -76,4 +76,10 @@ public class BossHealth : MonoBehaviour
         Debug.Log("Boss Pokonany! Wrota otwarte.");
         Destroy(gameObject);
     }
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        UpdateHealthUI();
+        Debug.Log("Zdrowie bossa zresetowane!");
+    }
 }
