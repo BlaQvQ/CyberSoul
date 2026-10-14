@@ -16,8 +16,9 @@ public class PlayerAim : MonoBehaviour
 
     void Update()
     {
-        // DODANE: Jeśli gra jest zapauzowana, przerywamy sprawdzanie pozycji myszki i obracanie!
+        // WYJAŚNIENIE: Przerywamy celowanie/obracanie jeśli otwarto pauzę LUB ekwipunek
         if (PauseMenu.isPaused) return;
+        if (InventoryUIManager.isInventoryOpen) return; // <--- DODAJ TĘ LINIJKĘ
 
         Vector3 mouseScreenPosition = Input.mousePosition;
         Vector3 mouseWorldPosition = mainCamera.ScreenToWorldPoint(mouseScreenPosition);

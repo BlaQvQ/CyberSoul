@@ -21,6 +21,9 @@ public class OutroManager : MonoBehaviour
     [Header("Zakończenie 3: Zdrada / Wirus")]
     [TextArea(3, 5)] public string[] ending3Pages;
 
+    [Header("Zakończenie 4: Czyszczenie")]
+    [TextArea(3, 5)] public string[] ending4Pages;
+
     [Header("Podziękowania (Napis Końcowy)")]
     [TextArea(3, 5)]
     public string creditsText = "Dziękuję za zagranie w moją grę!\n\n~ Twórca";
@@ -41,6 +44,7 @@ public class OutroManager : MonoBehaviour
         if (ending == 1) currentStory = ending1Pages;
         else if (ending == 2) currentStory = ending2Pages;
         else if (ending == 3) currentStory = ending3Pages;
+        else if (ending == 4) currentStory = ending4Pages;
         else currentStory = ending1Pages;
 
         if (currentStory.Length > 0 && outroText != null)

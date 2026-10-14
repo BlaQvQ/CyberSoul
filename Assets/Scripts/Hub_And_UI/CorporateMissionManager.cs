@@ -15,6 +15,10 @@ public class CorporateMissionManager : MonoBehaviour
     public GameObject demotionMessagePanel;
     public GameObject criticalWarningPanel;
 
+    // DODANE: Panel wyświetlający ostrzeżenie o uszkodzonych danych przed wczytaniem Outro
+    [Header("Zakończenie 4")]
+    public GameObject corruptionMessagePanel;
+
     public void AcceptMission()
     {
         if (CheckpointManager.Instance != null)
@@ -27,6 +31,9 @@ public class CorporateMissionManager : MonoBehaviour
         if (successMessagePanel != null) successMessagePanel.SetActive(false);
         if (demotionMessagePanel != null) demotionMessagePanel.SetActive(false);
         if (criticalWarningPanel != null) criticalWarningPanel.SetActive(false);
+
+        // DODANE: Ukrywanie panelu korupcji na start misji
+        if (corruptionMessagePanel != null) corruptionMessagePanel.SetActive(false);
 
         if (mainTerminal != null) mainTerminal.DisconnectFromSystem();
     }
@@ -47,29 +54,37 @@ public class CorporateMissionManager : MonoBehaviour
         bool bossDead = CheckpointManager.Instance.bossDefeated;
         bool traitor = CheckpointManager.Instance.acceptedRebelOffer;
 
+        // DODANE: Pobranie liczby uszkodzonych paczek
+        int corruptedPackets = CheckpointManager.Instance.GetCorruptedCount();
+
         Debug.Log("Przesyłanie danych do analizy...");
         yield return new WaitForSeconds(2.0f);
 
-        // ZAKOŃCZENIE 3: Zdrada i wirus
+        // ZAKOŃCZENIE 3: Zdrada i wirus (Najwyższy priorytet kary)
         if (traitor)
         {
             CheckpointManager.Instance.achievedEnding = 3;
             Debug.LogWarning("KRYTYCZNY BŁĄD SYSTEMU! WYKRYTO ZŁOŚLIWY KOD!");
 
-            // WYJAŚNIENIE: Zamiast po prostu włączyć panel i czekać 4 sekundy, 
-            // tworzymy pętlę, która wykona się 10 razy.
             for (int i = 0; i < 10; i++)
             {
                 if (criticalWarningPanel != null)
                 {
-                    // Przełączamy stan widoczności na odwrotny (jeśli był włączony - wyłącz, jeśli wyłączony - włącz)
                     criticalWarningPanel.SetActive(!criticalWarningPanel.activeSelf);
                 }
-
-                // Czekamy 0.4 sekundy przed kolejnym przełączeniem. 
-                // 10 mignięć * 0.4 sekundy = dokładnie 4 sekundy czasu trwania alarmu.
                 yield return new WaitForSeconds(0.4f);
             }
+        }
+        // DODANE ZAKOŃCZENIE 4: Formatowanie pamięci za uszkodzone pliki
+        else if (corruptedPackets > 0)
+        {
+            CheckpointManager.Instance.achievedEnding = 4;
+            Debug.LogWarning("Wykryto uszkodzone dane! Rozpoczynanie kwarantanny systemu...");
+
+            if (corruptionMessagePanel != null) corruptionMessagePanel.SetActive(true);
+
+            // Komunikat awaryjny wisi na ekranie 4 sekundy, budując napięcie
+            yield return new WaitForSeconds(4.0f);
         }
         // ZAKOŃCZENIE 1: Złoty Pracownik
         else if (packets >= 5 && bossDead)
@@ -86,11 +101,17 @@ public class CorporateMissionManager : MonoBehaviour
             yield return new WaitForSeconds(4.0f);
         }
 
-        // Czyszczenie pamięci przed wczytaniem outro
+        // Czyszczenie pamięci misji przed wczytaniem outro
         CheckpointManager.Instance.savedDataPackets = 0;
         CheckpointManager.Instance.isMissionActive = false;
         CheckpointManager.Instance.bossDefeated = false;
         CheckpointManager.Instance.acceptedRebelOffer = false;
+
+        // DODANE: Zresetowanie statusu dyskietek na nową misję
+        for (int i = 0; i < CheckpointManager.Instance.packetStatuses.Length; i++)
+        {
+            CheckpointManager.Instance.packetStatuses[i] = PacketStatus.None;
+        }
 
         // Ładujemy scenę finałową
         SceneManager.LoadScene("Outro");

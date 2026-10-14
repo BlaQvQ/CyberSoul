@@ -19,26 +19,18 @@ public class PlayerShooting : MonoBehaviour
 
     void Update()
     {
-        // DODANY KOMENTARZ: Bezpiecznik sprawdzający stan gry.
-        // Jeśli czas stoi w miejscu (ekran śmierci jest włączony), przerywamy wykonywanie kodu 
-        // za pomocą 'return'. Dzięki temu gra zignoruje kod strzelania znajdujący się niżej.
+        // WYJAŚNIENIE: Przerywamy strzelanie jeśli gra jest zapauzowana LUB otwarty jest ekwipunek
         if (Time.timeScale == 0f) return;
+        if (PauseMenu.isPaused) return;
+        if (InventoryUIManager.isInventoryOpen) return; // <--- DODAJ TĘ LINIJKĘ
 
-        // GetMouseButton(0) różni się od GetMouseButtonDown(0) tym, 
-        // że zwraca prawdę przez cały czas, gdy przycisk jest WCIŚNIĘTY, a nie tylko w momencie kliknięcia.
-        if (Input.GetMouseButton(0)) 
+        if (Input.GetMouseButton(0))
         {
-            // Time.time to wbudowany stoper Unity (czas od uruchomienia gry).
-            // Sprawdzamy, czy obecny czas przekroczył już moment, w którym możemy oddać kolejny strzał.
             if (Time.time >= nextFireTime)
             {
                 Shoot();
-
-                // Ustawiamy nowy czas dla następnego strzału 
-                // (obecny czas + nasz zdefiniowany interwał fireRate).
                 nextFireTime = Time.time + fireRate;
             }
-
         }
     }
 

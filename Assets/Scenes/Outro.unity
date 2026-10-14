@@ -394,6 +394,14 @@ MonoBehaviour:
   - OJ
   - "NIE \u0141ADNIE GNOJU"
   - "KARA BO\u017BA"
+  ending4Pages:
+  - "Pakiety danych zosta\u0142y poddane kwarantannie i pomy\u015Blnie oczyszczone
+    ze z\u0142o\u015Bliwego kodu."
+  - "Informujemy o drobnym incydencie podczas transferu \u2013 w ramach standardowych
+    procedur bezpiecze\u0144stwa firmy, pa\u0144ski bufor pami\u0119ci kr\xF3tkotrwa\u0142ej
+    zosta\u0142 wyformatowany."
+  - "Kosztami procedury medycznej obci\u0105\u017Cono pa\u0144skie saldo ulepsze\u0144."
+  - "Dzi\u0119kujemy za wydajn\u0105 prac\u0119."
   creditsText: "Dzi\u0119kuj\u0119 za zagranie w moj\u0105 gr\u0119!\n\n~ BlaQ"
 --- !u!1 &937402156
 GameObject:

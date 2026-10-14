@@ -2,8 +2,13 @@ using UnityEngine;
 
 public class NeuralDataPacket : MonoBehaviour
 {
+    // WYJAŚNIENIE: Numer indeksu danej paczki (od 0 do 4). 
+    // Przypisujesz go w Inspektorze Unity dla każdego obiektu paczki na scenie.
+    [Header("Ustawienia Paczki")]
+    public int packetIndex = 0;
+
     // WYJAŚNIENIE: OnTriggerEnter2D uruchomi się automatycznie dzięki temu, 
-    // że w Inspektorze (jak widać na zrzucie) zaznaczyłeś pole "Is Trigger". 
+    // że w Inspektorze zaznaczyłeś pole "Is Trigger". 
     // Wymaga to również, aby gracz posiadał komponent Rigidbody2D.
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -23,9 +28,14 @@ public class NeuralDataPacket : MonoBehaviour
             {
                 inventory.AddDataPacket();
 
+                // WYJAŚNIENIE: Zapisujemy w globalnym menedżerze, że ta konkretna paczka została podniesiona
+                // i ma status nieuszkodzonej (Clean).
+                if (CheckpointManager.Instance != null && packetIndex >= 0 && packetIndex < CheckpointManager.Instance.packetStatuses.Length)
+                {
+                    CheckpointManager.Instance.packetStatuses[packetIndex] = PacketStatus.Clean;
+                }
+
                 // WYJAŚNIENIE: Destroy usuwa obiekt na stałe z obecnej sceny. 
-                // Gdy będziemy budować system zapisu w Hubie, upewnimy się, 
-                // że zniszczone paczki nie pojawią się ponownie po powrocie na poziom.
                 Destroy(gameObject);
             }
         }
