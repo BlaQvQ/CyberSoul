@@ -232304,14 +232304,14 @@ PrefabInstance:
     - target: {fileID: 2746056889361828346, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+      objectReference: {fileID: -2413806693520163455, guid: 22b86d13938b3d547ace61ecb50c63f7, type: 3}
     - target: {fileID: 2746056889361828346, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
       propertyPath: m_Color.b
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2746056889361828346, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
       propertyPath: m_Color.g
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2746056889361828346, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
       propertyPath: m_WasSpriteAssigned
