@@ -98,54 +98,6 @@ TextureImporter:
   - first:
       213: 2888435496341409080
     second: Hacker_31
-  - first:
-      213: -3601861560848711987
-    second: Hacker_32
-  - first:
-      213: 3200927970139699091
-    second: Hacker_33
-  - first:
-      213: -3950561725158220339
-    second: Hacker_34
-  - first:
-      213: 3917724386414899093
-    second: Hacker_35
-  - first:
-      213: 2220932174457082490
-    second: Hacker_36
-  - first:
-      213: -982757646730946568
-    second: Hacker_37
-  - first:
-      213: -5291593622650710170
-    second: Hacker_38
-  - first:
-      213: -8179880878652548742
-    second: Hacker_39
-  - first:
-      213: 645456146906139470
-    second: Hacker_40
-  - first:
-      213: 3155249402852944081
-    second: Hacker_41
-  - first:
-      213: 6528480633091427205
-    second: Hacker_42
-  - first:
-      213: -8755725995037299429
-    second: Hacker_43
-  - first:
-      213: -2664010473774113478
-    second: Hacker_44
-  - first:
-      213: 1227321339749343495
-    second: Hacker_45
-  - first:
-      213: -474350284014874008
-    second: Hacker_46
-  - first:
-      213: 1707241436942705550
-    second: Hacker_47
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -178,7 +130,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -216,7 +168,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -257,12 +209,12 @@ TextureImporter:
       name: Hacker_0
       rect:
         serializedVersion: 2
-        x: 28
-        y: 1164
-        width: 157
-        height: 338
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -279,12 +231,12 @@ TextureImporter:
       name: Hacker_1
       rect:
         serializedVersion: 2
-        x: 228
-        y: 1174
-        width: 163
-        height: 346
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 344
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -301,12 +253,12 @@ TextureImporter:
       name: Hacker_2
       rect:
         serializedVersion: 2
-        x: 589
-        y: 1168
-        width: 158
-        height: 352
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 688
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,12 +275,12 @@ TextureImporter:
       name: Hacker_3
       rect:
         serializedVersion: 2
-        x: 795
-        y: 1168
-        width: 159
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1032
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -345,12 +297,12 @@ TextureImporter:
       name: Hacker_4
       rect:
         serializedVersion: 2
-        x: 991
-        y: 1168
-        width: 152
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1376
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -367,12 +319,12 @@ TextureImporter:
       name: Hacker_5
       rect:
         serializedVersion: 2
-        x: 1199
-        y: 1168
-        width: 155
-        height: 348
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1720
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -389,12 +341,12 @@ TextureImporter:
       name: Hacker_6
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 1168
-        width: 159
-        height: 346
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2064
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -411,12 +363,12 @@ TextureImporter:
       name: Hacker_7
       rect:
         serializedVersion: 2
-        x: 1627
-        y: 1174
-        width: 163
-        height: 346
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2408
+        y: 1152
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -433,12 +385,12 @@ TextureImporter:
       name: Hacker_8
       rect:
         serializedVersion: 2
-        x: 1965
-        y: 1168
-        width: 160
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -455,12 +407,12 @@ TextureImporter:
       name: Hacker_9
       rect:
         serializedVersion: 2
-        x: 2178
-        y: 1174
-        width: 144
-        height: 341
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 344
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -477,12 +429,12 @@ TextureImporter:
       name: Hacker_10
       rect:
         serializedVersion: 2
-        x: 2361
-        y: 1168
-        width: 163
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 688
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -499,12 +451,12 @@ TextureImporter:
       name: Hacker_11
       rect:
         serializedVersion: 2
-        x: 2567
-        y: 1168
-        width: 160
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1032
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -521,12 +473,12 @@ TextureImporter:
       name: Hacker_12
       rect:
         serializedVersion: 2
-        x: 29
-        y: 784
-        width: 156
-        height: 346
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1376
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -543,12 +495,12 @@ TextureImporter:
       name: Hacker_13
       rect:
         serializedVersion: 2
-        x: 245
-        y: 795
-        width: 156
-        height: 340
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1720
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -565,12 +517,12 @@ TextureImporter:
       name: Hacker_14
       rect:
         serializedVersion: 2
-        x: 587
-        y: 784
-        width: 157
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2064
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -587,12 +539,12 @@ TextureImporter:
       name: Hacker_15
       rect:
         serializedVersion: 2
-        x: 789
-        y: 784
-        width: 148
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2408
+        y: 768
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -609,12 +561,12 @@ TextureImporter:
       name: Hacker_16
       rect:
         serializedVersion: 2
-        x: 991
-        y: 784
-        width: 154
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -631,12 +583,12 @@ TextureImporter:
       name: Hacker_17
       rect:
         serializedVersion: 2
-        x: 1203
-        y: 784
-        width: 152
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 344
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -653,12 +605,12 @@ TextureImporter:
       name: Hacker_18
       rect:
         serializedVersion: 2
-        x: 1410
-        y: 784
-        width: 143
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 688
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -675,12 +627,12 @@ TextureImporter:
       name: Hacker_19
       rect:
         serializedVersion: 2
-        x: 1638
-        y: 795
-        width: 157
-        height: 340
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1032
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -697,12 +649,12 @@ TextureImporter:
       name: Hacker_20
       rect:
         serializedVersion: 2
-        x: 1965
-        y: 784
-        width: 163
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1376
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -719,12 +671,12 @@ TextureImporter:
       name: Hacker_21
       rect:
         serializedVersion: 2
-        x: 2178
-        y: 784
-        width: 151
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1720
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -741,12 +693,12 @@ TextureImporter:
       name: Hacker_22
       rect:
         serializedVersion: 2
-        x: 2361
-        y: 782
-        width: 162
-        height: 349
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2064
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -763,12 +715,12 @@ TextureImporter:
       name: Hacker_23
       rect:
         serializedVersion: 2
-        x: 2565
-        y: 784
-        width: 162
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2408
+        y: 384
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -785,12 +737,12 @@ TextureImporter:
       name: Hacker_24
       rect:
         serializedVersion: 2
-        x: 28
-        y: 398
-        width: 158
-        height: 349
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -807,12 +759,12 @@ TextureImporter:
       name: Hacker_25
       rect:
         serializedVersion: 2
-        x: 246
-        y: 400
-        width: 156
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 344
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -829,12 +781,12 @@ TextureImporter:
       name: Hacker_26
       rect:
         serializedVersion: 2
-        x: 582
-        y: 395
-        width: 159
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 688
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -851,12 +803,12 @@ TextureImporter:
       name: Hacker_27
       rect:
         serializedVersion: 2
-        x: 785
-        y: 395
-        width: 155
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1032
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -873,12 +825,12 @@ TextureImporter:
       name: Hacker_28
       rect:
         serializedVersion: 2
-        x: 985
-        y: 395
-        width: 163
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1376
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -895,12 +847,12 @@ TextureImporter:
       name: Hacker_29
       rect:
         serializedVersion: 2
-        x: 1203
-        y: 394
-        width: 145
-        height: 352
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1720
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -917,12 +869,12 @@ TextureImporter:
       name: Hacker_30
       rect:
         serializedVersion: 2
-        x: 1416
-        y: 400
-        width: 157
-        height: 346
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2064
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -939,12 +891,12 @@ TextureImporter:
       name: Hacker_31
       rect:
         serializedVersion: 2
-        x: 1639
-        y: 399
-        width: 156
-        height: 347
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2408
+        y: 0
+        width: 344
+        height: 384
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -957,363 +909,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Hacker_32
-      rect:
-        serializedVersion: 2
-        x: 1962
-        y: 395
-        width: 165
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dce7a7f6efd930ec0800000000000000
-      internalID: -3601861560848711987
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_33
-      rect:
-        serializedVersion: 2
-        x: 2179
-        y: 394
-        width: 143
-        height: 352
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 397f9c3970bfb6c20800000000000000
-      internalID: 3200927970139699091
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_34
-      rect:
-        serializedVersion: 2
-        x: 2361
-        y: 395
-        width: 163
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dcd90bcba09cc29c0800000000000000
-      internalID: -3950561725158220339
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_35
-      rect:
-        serializedVersion: 2
-        x: 2561
-        y: 395
-        width: 167
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 59f252c829d8e5630800000000000000
-      internalID: 3917724386414899093
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_36
-      rect:
-        serializedVersion: 2
-        x: 29
-        y: 10
-        width: 156
-        height: 351
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a7210c0bb0652de10800000000000000
-      internalID: 2220932174457082490
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_37
-      rect:
-        serializedVersion: 2
-        x: 251
-        y: 4
-        width: 146
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8f79d4e802b8c52f0800000000000000
-      internalID: -982757646730946568
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_38
-      rect:
-        serializedVersion: 2
-        x: 600
-        y: 4
-        width: 141
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6679e22e2ab7096b0800000000000000
-      internalID: -5291593622650710170
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_39
-      rect:
-        serializedVersion: 2
-        x: 796
-        y: 4
-        width: 146
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a7997e20ea93b7e80800000000000000
-      internalID: -8179880878652548742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_40
-      rect:
-        serializedVersion: 2
-        x: 985
-        y: 8
-        width: 163
-        height: 354
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e4bce6222fe15f800800000000000000
-      internalID: 645456146906139470
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_41
-      rect:
-        serializedVersion: 2
-        x: 1188
-        y: 8
-        width: 166
-        height: 354
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1d820da5d92b9cb20800000000000000
-      internalID: 3155249402852944081
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_42
-      rect:
-        serializedVersion: 2
-        x: 1426
-        y: 4
-        width: 146
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 58b8e62eb82d99a50800000000000000
-      internalID: 6528480633091427205
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_43
-      rect:
-        serializedVersion: 2
-        x: 1639
-        y: 4
-        width: 153
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b1de52be8996d7680800000000000000
-      internalID: -8755725995037299429
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_44
-      rect:
-        serializedVersion: 2
-        x: 1961
-        y: 10
-        width: 167
-        height: 352
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a3d16c0b698870bd0800000000000000
-      internalID: -2664010473774113478
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_45
-      rect:
-        serializedVersion: 2
-        x: 2178
-        y: 4
-        width: 145
-        height: 358
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 70124018142580110800000000000000
-      internalID: 1227321339749343495
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_46
-      rect:
-        serializedVersion: 2
-        x: 2357
-        y: 9
-        width: 166
-        height: 353
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 862103e0ee4ca69f0800000000000000
-      internalID: -474350284014874008
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Hacker_47
-      rect:
-        serializedVersion: 2
-        x: 2563
-        y: 8
-        width: 167
-        height: 354
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e832cc2aa0751b710800000000000000
-      internalID: 1707241436942705550
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3cdf03af9df07b548817d3a866e8be8c
     internalID: 0
     vertices: []
     indices: 
@@ -1321,7 +921,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":4.0},"gridSpriteSize":{"x":344.0,"y":384.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Hacker_0: 876576419081252185
       Hacker_1: -2633867122380042905
@@ -1349,23 +951,7 @@ TextureImporter:
       Hacker_3: -3677125097252698632
       Hacker_30: -182174068560077348
       Hacker_31: 2888435496341409080
-      Hacker_32: -3601861560848711987
-      Hacker_33: 3200927970139699091
-      Hacker_34: -3950561725158220339
-      Hacker_35: 3917724386414899093
-      Hacker_36: 2220932174457082490
-      Hacker_37: -982757646730946568
-      Hacker_38: -5291593622650710170
-      Hacker_39: -8179880878652548742
       Hacker_4: -1522416440696168729
-      Hacker_40: 645456146906139470
-      Hacker_41: 3155249402852944081
-      Hacker_42: 6528480633091427205
-      Hacker_43: -8755725995037299429
-      Hacker_44: -2664010473774113478
-      Hacker_45: 1227321339749343495
-      Hacker_46: -474350284014874008
-      Hacker_47: 1707241436942705550
       Hacker_5: -324309814472847439
       Hacker_6: -785036004706401953
       Hacker_7: -4004575332083045674
