@@ -3,38 +3,37 @@ using UnityEngine;
 public class KillZone : MonoBehaviour
 {
     public bool isLethal = true;
-    private PlayerHealth playerInZone = null;
+    private PlayerHealth plrInside = null;
 
     private void Update()
     {
-        if (playerInZone != null && isLethal)
+        if (plrInside != null && isLethal)
         {
-            playerInZone.TakeDamage(999);
+            plrInside.TakeDamage(999);
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D col)
     {
-        if (other.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            playerInZone = other.GetComponent<PlayerHealth>();
+            plrInside = col.GetComponent<PlayerHealth>();
         }
     }
 
-    // Dodatkowe zabezpieczenie: jeśli Unity zgubi moment wejścia, Stay go wyłapie
-    private void OnTriggerStay2D(Collider2D other)
+    private void OnTriggerStay2D(Collider2D col)
     {
-        if (other.CompareTag("Player") && playerInZone == null)
+        if (col.CompareTag("Player") && plrInside == null)
         {
-            playerInZone = other.GetComponent<PlayerHealth>();
+            plrInside = col.GetComponent<PlayerHealth>();
         }
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D col)
     {
-        if (other.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            playerInZone = null;
+            plrInside = null;
         }
     }
 }

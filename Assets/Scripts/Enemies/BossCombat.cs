@@ -18,105 +18,105 @@ public class BossCombat : MonoBehaviour
 
     [Header("Rzucanie Spawnerami")]
     public GameObject spawnerPrefab;
-    // Czas pomiędzy kolejnymi wyrzutami (np. 60 dla jednej minuty)
     public float spawnerCooldown = 10f;
     public float throwSpeed = 12f;
 
-    // NOWE: Maksymalna ilość spawnerów rzuconych przez Bossa, które mogą jednocześnie istnieć na mapie
     public int maxActiveSpawners = 2;
-    // NOWE: Lista pamiętająca wyrzucone spawenery
-    private List<GameObject> activeSpawners = new List<GameObject>();
+    private List<GameObject> spawnedList = new List<GameObject>();
 
-    private Transform player;
-    private bool isAttacking = false;
+    private Transform plr;
+    private bool atkActive = false;
 
-    void Start()
+    void OnEnable()
     {
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
+        atkActive = false;
+
+        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
+        if (pObj != null)
         {
-            player = playerObj.transform;
+            plr = pObj.transform;
         }
 
-        StartCoroutine(ThrowSpawnersRoutine());
+        StartCoroutine(SpawnerThrowLoop());
     }
 
     void Update()
     {
-        if (player == null || isAttacking) return;
+        if (plr == null || atkActive) return;
 
-        StartCoroutine(PerformRandomAttack());
+        StartCoroutine(DoRandomAtk());
     }
 
-    private IEnumerator PerformRandomAttack()
+    private IEnumerator DoRandomAtk()
     {
-        isAttacking = true;
+        atkActive = true;
 
-        int attackType = Random.Range(0, 2);
+        // Losujemy jeden z dwóch ataków (0 lub 1)
+        int rndAtk = Random.Range(0, 2);
 
-        if (attackType == 0)
+        if (rndAtk == 0)
         {
-            Fire360();
+            ShootCircle();
         }
         else
         {
-            FireShotgun();
+            ShootSpread();
         }
 
         yield return new WaitForSeconds(attackCooldown);
-        isAttacking = false;
+        atkActive = false;
     }
 
-    private void Fire360()
+    private void ShootCircle()
     {
-        float angleStep = 360f / projectiles360;
-        float currentAngle = 0f;
+        // Wyliczamy odstęp kątowy między pociskami
+        float step = 360f / projectiles360;
+        float ang = 0f;
 
         for (int i = 0; i < projectiles360; i++)
         {
-            Quaternion rotation = Quaternion.Euler(0, 0, currentAngle);
-            Instantiate(bulletPrefab, firePoint.position, rotation);
-            currentAngle += angleStep;
+            Quaternion rot = Quaternion.Euler(0, 0, ang);
+            Instantiate(bulletPrefab, firePoint.position, rot);
+            ang += step;
         }
     }
 
-    private void FireShotgun()
+    private void ShootSpread()
     {
-        Vector2 directionToPlayer = player.position - firePoint.position;
-        float baseAngle = Mathf.Atan2(directionToPlayer.y, directionToPlayer.x) * Mathf.Rad2Deg;
-        float startAngle = baseAngle - (spreadAngle / 2f);
-        float angleStep = spreadAngle / Mathf.Max(1, projectilesShotgun - 1);
+        // Kierunek i kąt bazowy w stronę gracza
+        Vector2 dirToPlr = plr.position - firePoint.position;
+        float mainAng = Mathf.Atan2(dirToPlr.y, dirToPlr.x) * Mathf.Rad2Deg;
+        float startAng = mainAng - (spreadAngle / 2f);
+        float step = spreadAngle / Mathf.Max(1, projectilesShotgun - 1);
 
         for (int i = 0; i < projectilesShotgun; i++)
         {
-            float currentAngle = startAngle + (angleStep * i);
-            Quaternion rotation = Quaternion.Euler(0, 0, currentAngle);
-            Instantiate(bulletPrefab, firePoint.position, rotation);
+            float ang = startAng + (step * i);
+            Quaternion rot = Quaternion.Euler(0, 0, ang);
+            Instantiate(bulletPrefab, firePoint.position, rot);
         }
     }
 
-    private IEnumerator ThrowSpawnersRoutine()
+    private IEnumerator SpawnerThrowLoop()
     {
         while (true)
         {
             yield return new WaitForSeconds(spawnerCooldown);
 
-            // NOWE: Przed rzutem czyścimy listę ze zniszczonych spawnerów (tych, które gracz już zepsuł)
-            activeSpawners.RemoveAll(spawner => spawner == null);
+            // Usuwamy z listy zniszczone wcześniej spawnery
+            spawnedList.RemoveAll(s => s == null);
 
-            // NOWE: Boss rzuca nowym spawnerem TYLKO, jeśli nie przekroczyliśmy ustalonego limitu
-            if (spawnerPrefab != null && activeSpawners.Count < maxActiveSpawners)
+            // Rzucamy nowy spawner tylko poniżej limitu
+            if (spawnerPrefab != null && spawnedList.Count < maxActiveSpawners)
             {
-                GameObject thrownSpawner = Instantiate(spawnerPrefab, firePoint.position, Quaternion.identity);
+                GameObject newSpawner = Instantiate(spawnerPrefab, firePoint.position, Quaternion.identity);
+                spawnedList.Add(newSpawner);
 
-                // Dodajemy wyrzucony spawner do pamięci Bossa
-                activeSpawners.Add(thrownSpawner);
-
-                Rigidbody2D spawnerRb = thrownSpawner.GetComponent<Rigidbody2D>();
-                if (spawnerRb != null)
+                Rigidbody2D rb = newSpawner.GetComponent<Rigidbody2D>();
+                if (rb != null)
                 {
-                    Vector2 randomDirection = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
-                    spawnerRb.linearVelocity = randomDirection * throwSpeed;
+                    Vector2 rndDir = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
+                    rb.linearVelocity = rndDir * throwSpeed;
                 }
             }
         }

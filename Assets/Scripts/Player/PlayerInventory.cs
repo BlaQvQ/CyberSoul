@@ -8,7 +8,6 @@ public class PlayerInventory : MonoBehaviour
     [Header("Zebrane Dane (Dyskietki)")]
     public int collectedDataPackets = 0;
 
-    // DODANY KOMENTARZ: Na start poziomu plecak gracza "synchronizuje się" z głównym serwerem (Menedżerem)
     void Start()
     {
         if (CheckpointManager.Instance != null)
@@ -17,12 +16,10 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    // Funkcja wywoływana z zewnątrz (przez samą dyskietkę) w momencie podniesienia.
     public void AddDataPacket()
     {
         collectedDataPackets++;
 
-        // DODANY KOMENTARZ: Zapisujemy stan do "chmury", aby dane nie przepadły przy ładowaniu Hubu
         if (CheckpointManager.Instance != null)
         {
             CheckpointManager.Instance.savedDataPackets = collectedDataPackets;
@@ -35,7 +32,6 @@ public class PlayerInventory : MonoBehaviour
     {
         collectedDataPackets = 0;
 
-        // DODANY KOMENTARZ: Czyścimy również chmurę (przydatne, gdy zrobisz sklep w Hubie i sprzedasz dane)
         if (CheckpointManager.Instance != null)
         {
             CheckpointManager.Instance.savedDataPackets = 0;

@@ -1168,7 +1168,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -146}
+  m_AnchoredPosition: {x: 0, y: -210}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &278241390
@@ -1934,7 +1934,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Zlecenie zako\u0144czone. Korporacja dzi\u0119kuje za dane..."
+  m_text: "Zlecenie zako\u0144czone."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2049,7 +2049,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 600, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &465896479
 MonoBehaviour:
@@ -2071,7 +2071,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tekst od organizacji
+  m_text: "Wys\u0142uchaj naszego g\u0142osu. Jeste\u015Bmy Axiom. Dane kt\xF3re
+    zdoby\u0142e\u015B dotyczy\u0142y morderstwa kt\xF3re dokona\u0142 pracownik
+    firmy pod wp\u0142ywem narkotyk\xF3w na sze\u015Bcioletnim ch\u0142opcu. Okaza\u0142o
+    si\u0119 \u017Ce tym dzieckiem jest Thomas Kingslayer, kt\xF3rego ojciec jest
+    burmistrzem miasta. Sara mia\u0142a zebra\u0107 i ukry\u0107 wszystkie dane,
+    lecz zgodzi\u0142a si\u0119 je przekaza\u0107. Od tego czasu s\u0142uch o niej
+    zagin\u0105\u0142. \nPozw\xF3l nam j\u0105 pom\u015Bci\u0107 przesy\u0142aj\u0105c
+    dane przez bezpieczne \u0142\u0105cze, a ci kt\xF3rzy s\u0105 za ten czyn odpowiedzialni
+    spotka sprawiedliwa kara.\n\nNie musisz nam ufa\u0107, lecz zaufaj idei.\n\n\n
+    \n\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2101,9 +2110,9 @@ MonoBehaviour:
   m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 36
+  m_fontSizeMax: 36
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -9684,7 +9693,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -147}
+  m_AnchoredPosition: {x: 0, y: -210}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &829854917
@@ -20204,7 +20213,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Cel: Ekstrakcja danych. Obiekt znajduje si\u0119 w prosektorium, schowek
     nr 3 (Panel_3). \nOczekiwana ilo\u015B\u0107 danych: 5 paczek.\nLimit czasu:
-    Krytyczny."
+    Krytyczny.\nNaruszenie integralno\u015Bci danych grozi naruszeniem protoko\u0142u!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -23099,7 +23108,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 30
   m_MaskInteraction: 0
   m_Sprite: {fileID: 876576419081252185, guid: 83bcc0d5b4bc1074582e93f6695886e8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

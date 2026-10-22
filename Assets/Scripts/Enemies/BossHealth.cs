@@ -5,7 +5,7 @@ public class BossHealth : MonoBehaviour
 {
     [Header("Zdrowie Bossa")]
     public float maxHealth = 50f;
-    private float currentHealth;
+    private float curHp;
 
     [Header("Interfejs UI")]
     public Slider healthSlider;
@@ -13,61 +13,58 @@ public class BossHealth : MonoBehaviour
 
     [Header("Wydarzenia po walce")]
     public GameObject levelExitObject;
-
-    // NOWE: Dodajemy miejsce na podpięcie wrót, które zablokowały arenę
     public GameObject arenaDoors;
 
     [Header("Kolizja z Graczem")]
     public float damageToPlayer = 2f;
 
-    void Start()
+    void OnEnable()
     {
-        currentHealth = maxHealth;
-        UpdateHealthUI();
+        curHp = maxHealth;
+        RefreshHpBar();
     }
 
-    public void TakeDamage(float damageAmount, Vector2 hitDirection = default, float knockbackForce = 0f)
+    public void TakeDamage(float dmg, Vector2 hitDir = default, float kbForce = 0f)
     {
-        currentHealth -= damageAmount;
-        currentHealth = Mathf.Max(currentHealth, 0);
+        curHp -= dmg;
+        curHp = Mathf.Max(curHp, 0);
 
-        UpdateHealthUI();
+        RefreshHpBar();
 
-        if (currentHealth <= 0)
+        if (curHp <= 0)
         {
-            Die();
+            KillBoss();
         }
     }
 
-    private void UpdateHealthUI()
+    private void RefreshHpBar()
     {
         if (healthSlider != null)
         {
-            healthSlider.value = currentHealth / maxHealth;
+            healthSlider.value = curHp / maxHealth;
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D col)
     {
-        if (collision.gameObject.CompareTag("Player"))
+        if (col.gameObject.CompareTag("Player"))
         {
-            PlayerHealth player = collision.gameObject.GetComponent<PlayerHealth>();
+            PlayerHealth plrHp = col.gameObject.GetComponent<PlayerHealth>();
 
-            if (player != null)
+            if (plrHp != null)
             {
-                player.TakeDamage(damageToPlayer);
+                plrHp.TakeDamage(damageToPlayer);
             }
         }
     }
 
-    void Die()
+    void KillBoss()
     {
         if (bossHealthUI != null) bossHealthUI.SetActive(false);
         if (levelExitObject != null) levelExitObject.SetActive(true);
         if (arenaDoors != null) arenaDoors.SetActive(false);
 
-        // WYJAŚNIENIE: Zapisujemy w nieśmiertelnym menedżerze, że gracz zabił bossa.
-        // Ta flaga przetrwa ładowanie sceny Hubu!
+        // Zapisujemy informację o pokonaniu bossa w głównym menedżerze
         if (CheckpointManager.Instance != null)
         {
             CheckpointManager.Instance.bossDefeated = true;
@@ -76,10 +73,11 @@ public class BossHealth : MonoBehaviour
         Debug.Log("Boss Pokonany! Wrota otwarte.");
         Destroy(gameObject);
     }
+
     public void ResetHealth()
     {
-        currentHealth = maxHealth;
-        UpdateHealthUI();
+        curHp = maxHealth;
+        RefreshHpBar();
         Debug.Log("Zdrowie bossa zresetowane!");
     }
 }

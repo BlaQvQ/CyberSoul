@@ -5,97 +5,88 @@ using System.Collections.Generic;
 public class ElectricFloor : MonoBehaviour
 {
     [Header("Ustawienia Czasu (w sekundach)")]
-    public float idleTime = 3f;      // Czas, gdy pułapka jest wyłączona i niewidzialna
-    public float warningTime = 1f;   // Czas ostrzegawczego mignięcia przed porażeniem
-    public float shockTime = 2f;     // Czas rażenia prądem
+    public float idleTime = 3f;
+    public float warningTime = 1f;
+    public float shockTime = 2f;
 
     [Header("Ustawienia Obrażeń")]
     public float damage = 1f;
-    public float damageTickRate = 0.5f; // Co ile sekund pułapka rani kogoś, kto na niej stoi
+    public float damageTickRate = 0.5f;
 
-    private SpriteRenderer sr;
-    private bool isShocking = false;
+    private SpriteRenderer rend;
+    private bool activeShock = false;
 
-    // Definicje kolorów (RGBA). Ostatnia wartość to przezroczystość (Alpha).
-    private Color invisibleColor = new Color(0f, 0.5f, 1f, 0f);  // Niewidzialny
-    private Color warningColor = new Color(0f, 0.5f, 1f, 0.3f);  // Jasnoniebieski, lekko widoczny
-    private Color shockColor = new Color(0f, 1f, 1f, 0.8f);      // Jaskrawy Cyjan
+    private Color colOff = new Color(0f, 0.5f, 1f, 0f);
+    private Color colWarn = new Color(0f, 0.5f, 1f, 0.3f);
+    private Color colOn = new Color(0f, 1f, 1f, 0.8f);
 
-    // Słownik zapamiętujący, kiedy dany obiekt ostatnio otrzymał obrażenia
-    private Dictionary<Collider2D, float> nextDamageTimes = new Dictionary<Collider2D, float>();
+    private Dictionary<Collider2D, float> dmgTimers = new Dictionary<Collider2D, float>();
 
     void Start()
     {
-        sr = GetComponent<SpriteRenderer>();
-        sr.color = invisibleColor;
+        rend = GetComponent<SpriteRenderer>();
+        rend.color = colOff;
 
-        // Uruchamiamy nieskończoną pętlę (Corutine) zarządzającą cyklem pułapki
-        StartCoroutine(TrapCycle());
+        StartCoroutine(FloorLoop());
     }
 
-    IEnumerator TrapCycle()
+    IEnumerator FloorLoop()
     {
         while (true)
         {
-            // FAZA 1: Niewidzialna
-            isShocking = false;
-            sr.color = invisibleColor;
+            // Wyłączona pułapka
+            activeShock = false;
+            rend.color = colOff;
             yield return new WaitForSeconds(idleTime);
 
-            // FAZA 2: Ostrzeżenie
-            sr.color = warningColor;
+            // Faza ostrzeżenia
+            rend.color = colWarn;
             yield return new WaitForSeconds(warningTime);
 
-            // FAZA 3: Rażenie prądem
-            isShocking = true;
-            sr.color = shockColor;
+            // Aktywne rażenie prądem
+            activeShock = true;
+            rend.color = colOn;
             yield return new WaitForSeconds(shockTime);
         }
     }
 
-    // Funkcja wywołuje się cały czas, gdy ktokolwiek stoi w strefie pułapki
-    void OnTriggerStay2D(Collider2D collision)
+    void OnTriggerStay2D(Collider2D col)
     {
-        if (!isShocking) return;
+        if (!activeShock) return;
 
-        // Jeśli obiekt wchodzi po raz pierwszy, dodajemy go do pamięci
-        if (!nextDamageTimes.ContainsKey(collision))
+        if (!dmgTimers.ContainsKey(col))
         {
-            nextDamageTimes[collision] = 0f;
+            dmgTimers[col] = 0f;
         }
 
-        // Sprawdzamy, czy minął już czas "odnowienia" obrażeń (np. 0.5s)
-        if (Time.time >= nextDamageTimes[collision])
+        if (Time.time >= dmgTimers[col])
         {
-            nextDamageTimes[collision] = Time.time + damageTickRate;
+            dmgTimers[col] = Time.time + damageTickRate;
 
-            // Zranienie WROGA
-            if (collision.CompareTag("Enemy"))
+            if (col.CompareTag("Enemy"))
             {
-                EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
-                if (enemy != null)
+                EnemyHealth enHp = col.GetComponent<EnemyHealth>();
+                if (enHp != null)
                 {
-                    enemy.TakeDamage(damage, Vector2.zero, 0f); // Rażenie prądem nie ma odrzutu
+                    enHp.TakeDamage(damage, Vector2.zero, 0f);
                 }
             }
-            // Zranienie HAKERA
-            else if (collision.CompareTag("Player"))
+            else if (col.CompareTag("Player"))
             {
-                PlayerHealth player = collision.GetComponent<PlayerHealth>();
-                if (player != null)
+                PlayerHealth plrHp = col.GetComponent<PlayerHealth>();
+                if (plrHp != null)
                 {
-                    player.TakeDamage(damage);
+                    plrHp.TakeDamage(damage);
                 }
             }
         }
     }
 
-    // Gdy obiekt wyjdzie ze strefy, czyścimy jego stoper
-    void OnTriggerExit2D(Collider2D collision)
+    void OnTriggerExit2D(Collider2D col)
     {
-        if (nextDamageTimes.ContainsKey(collision))
+        if (dmgTimers.ContainsKey(col))
         {
-            nextDamageTimes.Remove(collision);
+            dmgTimers.Remove(col);
         }
     }
 }

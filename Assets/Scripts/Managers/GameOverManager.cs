@@ -13,7 +13,7 @@ public class GameOverManager : MonoBehaviour
         if (gameOverPanel != null)
         {
             gameOverPanel.SetActive(true);
-            Debug.Log("SYSTEM: Panel włączony. Jeśli go nie widać, to problem z renderowaniem UI!");
+            Debug.Log("SYSTEM: Panel Game Over włączony.");
         }
 
         Time.timeScale = 0f;

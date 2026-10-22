@@ -6,25 +6,22 @@ public class TerminalInteraction : MonoBehaviour
     public GameObject corporateSystemInterface;
 
     [Header("Wymuszanie Pulpitu po starcie")]
-    // DODANE: Odnośniki do konkretnych paneli, by móc je zresetować
     public GameObject panelDesktop;
     public GameObject panelCorporateApp;
 
     [Header("Sterowanie Hakera (Do zablokowania)")]
     public MonoBehaviour hackerMovementScript;
 
-    private bool isHackerInAccessZone = false;
+    private bool canUseTerm = false;
 
     void Update()
     {
-        if (isHackerInAccessZone && Input.GetKeyDown(KeyCode.E))
+        if (canUseTerm && Input.GetKeyDown(KeyCode.E))
         {
             if (corporateSystemInterface != null)
             {
-                // Włączamy główny monitor
                 corporateSystemInterface.SetActive(true);
 
-                // DODANE: Zawsze włączamy pulpit, a wyłączamy otwarte aplikacje
                 if (panelDesktop != null) panelDesktop.SetActive(true);
                 if (panelCorporateApp != null) panelCorporateApp.SetActive(false);
 
@@ -49,19 +46,19 @@ public class TerminalInteraction : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter2D(Collider2D col)
     {
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isHackerInAccessZone = true;
+            canUseTerm = true;
         }
     }
 
-    void OnTriggerExit2D(Collider2D collision)
+    void OnTriggerExit2D(Collider2D col)
     {
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isHackerInAccessZone = false;
+            canUseTerm = false;
         }
     }
 }

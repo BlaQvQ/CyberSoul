@@ -13,39 +13,36 @@ public class DoorTeleport : MonoBehaviour
     public CanvasGroup fadeScreen;
     public float fadeSpeed = 2f;
 
-    private bool isPlayerInZone = false;
-    private GameObject player;
-    private bool isTeleporting = false;
+    private bool plrInTrigger = false;
+    private GameObject plrObj;
+    private bool busy = false;
 
     void Update()
     {
-        if (isPlayerInZone && Input.GetKeyDown(KeyCode.E) && !isTeleporting)
+        if (plrInTrigger && Input.GetKeyDown(KeyCode.E) && !busy)
         {
             if (destination != null && fadeScreen != null)
             {
-                StartCoroutine(TeleportRoutine());
+                StartCoroutine(DoTeleport());
             }
         }
     }
 
-    private IEnumerator TeleportRoutine()
+    private IEnumerator DoTeleport()
     {
-        isTeleporting = true;
+        busy = true;
 
-        // 1. ŚCIEMNIANIE EKRANU
-        // WYJAŚNIENIE: Powoli zwiększamy nieprzezroczystość aż do pełnej czerni.
+        // Ściemnianie ekranu
         while (fadeScreen.alpha < 1f)
         {
             fadeScreen.alpha += Time.deltaTime * fadeSpeed;
             yield return null;
         }
 
-        // WYJAŚNIENIE: Wymuszamy twardą jedynkę na zmiennej, aby wykluczyć ułamkowe błędy przejrzystości.
         fadeScreen.alpha = 1f;
 
-        // 2. TELEPORTACJA RĘCZNA
-        // WYJAŚNIENIE: Natychmiastowo przenosimy pozycję gracza, główną kamerę oraz Cinemachine bezpośrednio w punkt docelowy.
-        player.transform.position = destination.position;
+        // Przeniesienie gracza i kamery w punkt docelowy
+        plrObj.transform.position = destination.position;
         Camera.main.transform.position = new Vector3(destination.position.x, destination.position.y, Camera.main.transform.position.z);
 
         if (virtualCamera != null)
@@ -53,20 +50,15 @@ public class DoorTeleport : MonoBehaviour
             virtualCamera.transform.position = new Vector3(destination.position.x, destination.position.y, virtualCamera.transform.position.z);
         }
 
-        // 3. ZAMROŻENIE W CIEMNOŚCI (Sekretny krok z Undertale)
-        // WYJAŚNIENIE: Cinemachine odświeża krawędzie (Confiner) z opóźnieniem w pętli LateUpdate. 
-        // Wymuszamy odczekanie 5 pełnych klatek gry w całkowitej czerni. Fizyka i kamery mają 
-        // czas na zablokowanie się w granicach nowego pokoju przed rozjaśnieniem ekranu.
-        for (int i = 0; i < 5; i++)
+        // Odczekanie kilku klatek na aktualizację granic kamery Cinemachine
+        for (int f = 0; f < 5; f++)
         {
             yield return new WaitForEndOfFrame();
         }
 
-        // WYJAŚNIENIE: Dodatkowy ułamek sekundy absolutnej pauzy dla bezpieczeństwa.
         yield return new WaitForSeconds(0.1f);
 
-        // 4. ROZJAŚNIANIE
-        // WYJAŚNIENIE: Opadnięcie kurtyny następuje dopiero w momencie, gdy wirtualny świat jest w 100% załadowany i wycentrowany.
+        // Rozjaśnianie ekranu
         while (fadeScreen.alpha > 0f)
         {
             fadeScreen.alpha -= Time.deltaTime * fadeSpeed;
@@ -74,24 +66,24 @@ public class DoorTeleport : MonoBehaviour
         }
 
         fadeScreen.alpha = 0f;
-        isTeleporting = false;
+        busy = false;
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D col)
     {
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isPlayerInZone = true;
-            player = collision.gameObject;
+            plrInTrigger = true;
+            plrObj = col.gameObject;
         }
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D col)
     {
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isPlayerInZone = false;
-            if (!isTeleporting) player = null;
+            plrInTrigger = false;
+            if (!busy) plrObj = null;
         }
     }
 }

@@ -6,10 +6,7 @@ public class OutroManager : MonoBehaviour
 {
     [Header("UI")]
     public TextMeshProUGUI outroText;
-
-    // DODANE: Tutaj podepniemy obrazek, który ma zniknąć na koniec
     public GameObject imageToHide;
-
     public string mainMenuSceneName = "MainMenu";
 
     [Header("Zakończenie 1: Złoty Pracownik")]
@@ -28,28 +25,28 @@ public class OutroManager : MonoBehaviour
     [TextArea(3, 5)]
     public string creditsText = "Dziękuję za zagranie w moją grę!\n\n~ Twórca";
 
-    private string[] currentStory;
-    private int currentPageIndex = 0;
-    private bool isShowingCredits = false;
+    private string[] activePages;
+    private int pageIdx = 0;
+    private bool creditsOn = false;
 
     void Start()
     {
-        int ending = 1;
+        int endId = 1;
 
         if (CheckpointManager.Instance != null)
         {
-            ending = CheckpointManager.Instance.achievedEnding;
+            endId = CheckpointManager.Instance.achievedEnding;
         }
 
-        if (ending == 1) currentStory = ending1Pages;
-        else if (ending == 2) currentStory = ending2Pages;
-        else if (ending == 3) currentStory = ending3Pages;
-        else if (ending == 4) currentStory = ending4Pages;
-        else currentStory = ending1Pages;
+        if (endId == 1) activePages = ending1Pages;
+        else if (endId == 2) activePages = ending2Pages;
+        else if (endId == 3) activePages = ending3Pages;
+        else if (endId == 4) activePages = ending4Pages;
+        else activePages = ending1Pages;
 
-        if (currentStory.Length > 0 && outroText != null)
+        if (activePages.Length > 0 && outroText != null)
         {
-            outroText.text = currentStory[0];
+            outroText.text = activePages[0];
         }
     }
 
@@ -57,38 +54,34 @@ public class OutroManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            AdvanceOutro();
+            NextSlide();
         }
     }
 
-    private void AdvanceOutro()
+    private void NextSlide()
     {
-        if (isShowingCredits)
+        if (creditsOn)
         {
             SceneManager.LoadScene(mainMenuSceneName);
             return;
         }
 
-        currentPageIndex++;
+        pageIdx++;
 
-        if (currentPageIndex < currentStory.Length)
+        if (pageIdx < activePages.Length)
         {
-            outroText.text = currentStory[currentPageIndex];
+            outroText.text = activePages[pageIdx];
         }
         else
         {
-            isShowingCredits = true;
+            creditsOn = true;
             outroText.text = creditsText;
 
-            // NOWE LOGIKI DLA CZARNEGO EKRANU:
-
-            // 1. Wyłączamy obrazek u góry (kamera ma czarne tło, więc ekran robi się czarny)
             if (imageToHide != null)
             {
                 imageToHide.SetActive(false);
             }
 
-            // 2. Opcjonalnie: Centrujemy tekst idealnie na środek (wygląda to bardziej filmowo)
             if (outroText != null)
             {
                 outroText.alignment = TextAlignmentOptions.Center;

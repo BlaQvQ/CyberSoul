@@ -4,8 +4,7 @@ public class LockRotation : MonoBehaviour
 {
     void LateUpdate()
     {
-        // Ta jedna linijka sprawia, że pasek jest sztywny jak pręt.
-        // Ignoruje wszelkie obroty obiektu-rodzica.
+        // Blokujemy rotację paska zdrowia niezależnie od obrotu rodzica
         transform.rotation = Quaternion.identity;
     }
 }

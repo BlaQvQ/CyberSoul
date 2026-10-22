@@ -3,70 +3,47 @@ using UnityEngine;
 public class EnemyTurret : MonoBehaviour
 {
     [Header("Ustawienia Ataku")]
-    // Prefab pocisku (użyjemy tu Twojego BakteriaBullet).
     public GameObject bulletPrefab;
-
-    // Miejsce, z którego wylatuje pocisk (lufa wieżyczki).
     public Transform firePoint;
-
-    // NOWE: Dodaliśmy referencję do samej głowicy, która będzie się obracać.
     public Transform turretHead;
-
-    // Przerwa między strzałami. 1.5f oznacza strzał co półtorej sekundy.
     public float fireRate = 1.5f;
-
-    // Zasięg, w jakim wieżyczka aktywuje się i zaczyna celować w Hakera.
     public float attackRange = 10f;
 
-    // Zmienna pomocnicza do odliczania czasu do następnego strzału.
-    private float nextFireTime = 0f;
-
-    // Zmienna przechowująca referencję do gracza.
-    private Transform player;
+    private float shotTimer = 0f;
+    private Transform plr;
 
     void Start()
     {
-        // Na starcie gry wieżyczka sama szuka obiektu z tagiem "Player" włączonego na scenie.
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
+        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
+        if (pObj != null)
         {
-            player = playerObject.transform;
+            plr = pObj.transform;
         }
     }
 
     void Update()
     {
-        // Jeśli nie ma gracza (np. zginął), przerywamy działanie funkcji.
-        if (player == null) return;
+        if (plr == null) return;
 
-        // Obliczamy odległość (tutaj nic się nie zmienia, mierzymy od bazy do gracza).
-        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+        float dist = Vector2.Distance(transform.position, plr.position);
 
-        if (distanceToPlayer <= attackRange)
+        if (dist <= attackRange)
         {
-            // --- LOGIKA CELOWANIA ---
-            // ZMIANA: Obliczamy wektor kierunku z perspektywy głowicy, a nie całej bazy.
-            Vector2 lookDirection = player.position - turretHead.position;
-            float lookAngle = Mathf.Atan2(lookDirection.y, lookDirection.x) * Mathf.Rad2Deg;
+            // Obracamy samą głowicę wieżyczki w stronę gracza
+            Vector2 dir = plr.position - turretHead.position;
+            float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            turretHead.rotation = Quaternion.Euler(0, 0, ang);
 
-            // ZMIANA: Zamiast obracać transform (czyli całą wieżę z kolizatorem),
-            // obracamy wyłącznie obiekt przypisany do turretHead.
-            turretHead.rotation = Quaternion.Euler(0, 0, lookAngle);
-
-            // --- LOGIKA STRZELANIA ---
-            if (Time.time >= nextFireTime)
+            if (Time.time >= shotTimer)
             {
-                Shoot();
-                nextFireTime = Time.time + fireRate;
+                Fire();
+                shotTimer = Time.time + fireRate;
             }
         }
-    
     }
 
-    void Shoot()
+    void Fire()
     {
-        // Klonujemy pocisk wroga w miejscu i pod kątem lufy (FirePoint).
-        // Resztą (lotem i zadawaniem obrażeń) zajmie się już sam skrypt EnemyBullet na pocisku!
         Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
     }
 }

@@ -12,78 +12,71 @@ public class BridgeTerminal : MonoBehaviour
     [Header("Interfejs (UI)")]
     public GameObject promptText;
 
-    private bool isActivated = false;
-    private bool isPlayerInRange = false;
-    private PlayerInventory playerInventory;
-
-    // Nowa zmienna na skrypt przepaści pod mostem
-    private KillZone centerKillZoneScript;
+    private bool used = false;
+    private bool plrNear = false;
+    private PlayerInventory plrInv;
+    private KillZone pitZone;
 
     void Start()
     {
-        // Na starcie most jest wyłączony
         if (bridgeObject != null) bridgeObject.SetActive(false);
         if (promptText != null) promptText.SetActive(false);
 
-        // Zabezpieczenie fizyki: Pobieramy skrypt i wymuszamy, aby obiekt był zawsze włączony
         if (killZoneObject != null)
         {
             killZoneObject.SetActive(true);
-            centerKillZoneScript = killZoneObject.GetComponent<KillZone>();
+            pitZone = killZoneObject.GetComponent<KillZone>();
 
-            // Na początku mostu nie ma, więc przepaść musi być śmiertelna
-            if (centerKillZoneScript != null) centerKillZoneScript.isLethal = true;
+            if (pitZone != null) pitZone.isLethal = true;
         }
     }
 
     void Update()
     {
-        if (isPlayerInRange && !isActivated && Input.GetKeyDown(KeyCode.E))
+        if (plrNear && !used && Input.GetKeyDown(KeyCode.E))
         {
-            if (playerInventory != null && playerInventory.hasCard)
+            if (plrInv != null && plrInv.hasCard)
             {
-                isActivated = true;
+                used = true;
                 if (promptText != null) promptText.SetActive(false);
-                StartCoroutine(FlickerBridge());
+                StartCoroutine(BridgeLoop());
             }
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D col)
     {
-        if (other.CompareTag("Player") && !isActivated)
+        if (col.CompareTag("Player") && !used)
         {
-            isPlayerInRange = true;
-            playerInventory = other.GetComponent<PlayerInventory>();
+            plrNear = true;
+            plrInv = col.GetComponent<PlayerInventory>();
             if (promptText != null) promptText.SetActive(true);
         }
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D col)
     {
-        if (other.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isPlayerInRange = false;
-            playerInventory = null;
+            plrNear = false;
+            plrInv = null;
             if (promptText != null) promptText.SetActive(false);
         }
     }
 
-    private IEnumerator FlickerBridge()
+    private IEnumerator BridgeLoop()
     {
         while (true)
         {
-            // FAZA 1: Most bezpieczny
+            // Most włączony - wyłączamy obrażenia od przepaści
             if (bridgeObject != null) bridgeObject.SetActive(true);
-            // Rozbrajamy śmiertelność przepaści – Haker może stać i nic mu nie jest
-            if (centerKillZoneScript != null) centerKillZoneScript.isLethal = false;
+            if (pitZone != null) pitZone.isLethal = false;
 
             yield return new WaitForSeconds(timeOn);
 
-            // FAZA 2: Most znika
+            // Most wyłączony - przepaść znowu zabija
             if (bridgeObject != null) bridgeObject.SetActive(false);
-            // Z powrotem włączamy śmiertelność – Haker natychmiastowo ginie, jeśli tu stoi
-            if (centerKillZoneScript != null) centerKillZoneScript.isLethal = true;
+            if (pitZone != null) pitZone.isLethal = true;
 
             yield return new WaitForSeconds(timeOff);
         }

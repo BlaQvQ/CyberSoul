@@ -15,7 +15,6 @@ public class CorporateMissionManager : MonoBehaviour
     public GameObject demotionMessagePanel;
     public GameObject criticalWarningPanel;
 
-    // DODANE: Panel wyświetlający ostrzeżenie o uszkodzonych danych przed wczytaniem Outro
     [Header("Zakończenie 4")]
     public GameObject corruptionMessagePanel;
 
@@ -31,8 +30,6 @@ public class CorporateMissionManager : MonoBehaviour
         if (successMessagePanel != null) successMessagePanel.SetActive(false);
         if (demotionMessagePanel != null) demotionMessagePanel.SetActive(false);
         if (criticalWarningPanel != null) criticalWarningPanel.SetActive(false);
-
-        // DODANE: Ukrywanie panelu korupcji na start misji
         if (corruptionMessagePanel != null) corruptionMessagePanel.SetActive(false);
 
         if (mainTerminal != null) mainTerminal.DisconnectFromSystem();
@@ -42,26 +39,24 @@ public class CorporateMissionManager : MonoBehaviour
     {
         if (CheckpointManager.Instance != null && CheckpointManager.Instance.isMissionActive)
         {
-            StartCoroutine(ProcessEndingsRoutine());
+            StartCoroutine(CheckEndingSequence());
         }
     }
 
-    private IEnumerator ProcessEndingsRoutine()
+    private IEnumerator CheckEndingSequence()
     {
         if (submitDataButton != null) submitDataButton.SetActive(false);
 
-        int packets = CheckpointManager.Instance.savedDataPackets;
-        bool bossDead = CheckpointManager.Instance.bossDefeated;
-        bool traitor = CheckpointManager.Instance.acceptedRebelOffer;
-
-        // DODANE: Pobranie liczby uszkodzonych paczek
-        int corruptedPackets = CheckpointManager.Instance.GetCorruptedCount();
+        int collectedCnt = CheckpointManager.Instance.savedDataPackets;
+        bool isBossKilled = CheckpointManager.Instance.bossDefeated;
+        bool rebelSide = CheckpointManager.Instance.acceptedRebelOffer;
+        int badFiles = CheckpointManager.Instance.GetCorruptedCount();
 
         Debug.Log("Przesyłanie danych do analizy...");
         yield return new WaitForSeconds(2.0f);
 
-        // ZAKOŃCZENIE 3: Zdrada i wirus (Najwyższy priorytet kary)
-        if (traitor)
+        // Zakończenie 3 - zdrada korporacji
+        if (rebelSide)
         {
             CheckpointManager.Instance.achievedEnding = 3;
             Debug.LogWarning("KRYTYCZNY BŁĄD SYSTEMU! WYKRYTO ZŁOŚLIWY KOD!");
@@ -75,25 +70,23 @@ public class CorporateMissionManager : MonoBehaviour
                 yield return new WaitForSeconds(0.4f);
             }
         }
-        // DODANE ZAKOŃCZENIE 4: Formatowanie pamięci za uszkodzone pliki
-        else if (corruptedPackets > 0)
+        // Zakończenie 4 - uszkodzone pakiety danych
+        else if (badFiles > 0)
         {
             CheckpointManager.Instance.achievedEnding = 4;
             Debug.LogWarning("Wykryto uszkodzone dane! Rozpoczynanie kwarantanny systemu...");
 
             if (corruptionMessagePanel != null) corruptionMessagePanel.SetActive(true);
-
-            // Komunikat awaryjny wisi na ekranie 4 sekundy, budując napięcie
             yield return new WaitForSeconds(4.0f);
         }
-        // ZAKOŃCZENIE 1: Złoty Pracownik
-        else if (packets >= 5 && bossDead)
+        // Zakończenie 1 - pełny sukces
+        else if (collectedCnt >= 5 && isBossKilled)
         {
             CheckpointManager.Instance.achievedEnding = 1;
             if (successMessagePanel != null) successMessagePanel.SetActive(true);
             yield return new WaitForSeconds(4.0f);
         }
-        // ZAKOŃCZENIE 2: Degradacja
+        // Zakończenie 2 - niepełne wykonanie zadania
         else
         {
             CheckpointManager.Instance.achievedEnding = 2;
@@ -101,19 +94,17 @@ public class CorporateMissionManager : MonoBehaviour
             yield return new WaitForSeconds(4.0f);
         }
 
-        // Czyszczenie pamięci misji przed wczytaniem outro
+        // Reset flag przed przejściem do sceny Outro
         CheckpointManager.Instance.savedDataPackets = 0;
         CheckpointManager.Instance.isMissionActive = false;
         CheckpointManager.Instance.bossDefeated = false;
         CheckpointManager.Instance.acceptedRebelOffer = false;
 
-        // DODANE: Zresetowanie statusu dyskietek na nową misję
         for (int i = 0; i < CheckpointManager.Instance.packetStatuses.Length; i++)
         {
             CheckpointManager.Instance.packetStatuses[i] = PacketStatus.None;
         }
 
-        // Ładujemy scenę finałową
         SceneManager.LoadScene("Outro");
     }
 }

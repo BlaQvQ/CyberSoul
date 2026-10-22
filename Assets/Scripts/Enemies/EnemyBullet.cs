@@ -2,50 +2,35 @@ using UnityEngine;
 
 public class EnemyBullet : MonoBehaviour
 {
-    // Prędkość, z jaką pocisk wroga będzie leciał w stronę Hakera.
     public float speed = 10f;
-
-    // Obrażenia, jakie pocisk zada po trafieniu gracza.
     public float damage = 1f;
-
-    // Czas (w sekundach), po którym pocisk zniknie, jeśli w nic nie uderzy.
     public float lifeTime = 3f;
 
     void Start()
     {
-        // Pobieramy fizykę (Rigidbody2D) z naszego pocisku.
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        Rigidbody2D body = GetComponent<Rigidbody2D>();
 
-        // Zabezpieczenie przed błędem.
-        if (rb != null)
+        if (body != null)
         {
-            // W przeciwieństwie do Hakera, który używa "AddForce" (kopnięcia),
-            // pociskowi wroga przypisujemy stałą prędkość (velocity).
-            // transform.right oznacza "przód" obiektu - a ponieważ Bakteria
-            // przy strzale obraca lufę w stronę gracza, pocisk poleci idealnie w cel.
-            rb.linearVelocity = transform.right * speed;
+            // Nadajemy stałą prędkość do przodu względem obrotu pocisku
+            body.linearVelocity = transform.right * speed;
         }
 
-        // Uruchamiamy licznik samozniszczenia pocisku, aby nie zaśmiecać pamięci gry.
         Destroy(gameObject, lifeTime);
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    void OnCollisionEnter2D(Collision2D col)
     {
-        // Zmieniliśmy tag! Ten pocisk rani TYLKO obiekty z tagiem "Player" (Hakera).
-        if (collision.gameObject.CompareTag("Player"))
+        if (col.gameObject.CompareTag("Player"))
         {
-            // Pobieramy skrypt zdrowia Twojego Hakera.
-            PlayerHealth player = collision.gameObject.GetComponent<PlayerHealth>();
+            PlayerHealth plrHp = col.gameObject.GetComponent<PlayerHealth>();
 
-            // Jeśli trafiony obiekt faktycznie ma skrypt zdrowia, zadajemy obrażenia.
-            if (player != null)
+            if (plrHp != null)
             {
-                player.TakeDamage(damage);
+                plrHp.TakeDamage(damage);
             }
         }
 
-        // Pocisk niszczy się przy każdym zderzeniu (z graczem, ścianą, osłoną itp.).
         Destroy(gameObject);
     }
 }

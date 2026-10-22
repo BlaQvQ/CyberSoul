@@ -11,17 +11,16 @@ public class NetrunnerChairInteraction : MonoBehaviour
     [Header("Punkt Powrotu")]
     public Transform returnSpawnPoint;
 
-    private bool isHackerNearChair = false;
-    private bool isConnecting = false;
+    private bool plrNear = false;
+    private bool loadingLevel = false;
 
     void Update()
     {
-        if (isHackerNearChair && Input.GetKeyDown(KeyCode.E) && !isConnecting)
+        if (plrNear && Input.GetKeyDown(KeyCode.E) && !loadingLevel)
         {
-            // WYJAŚNIENIE: Pytamy o misję CheckpointManager, a nie lokalny skrypt
             if (CheckpointManager.Instance != null && CheckpointManager.Instance.isMissionActive)
             {
-                StartCoroutine(ConnectToSystem());
+                StartCoroutine(StartJackIn());
             }
             else
             {
@@ -30,9 +29,9 @@ public class NetrunnerChairInteraction : MonoBehaviour
         }
     }
 
-    private IEnumerator ConnectToSystem()
+    private IEnumerator StartJackIn()
     {
-        isConnecting = true;
+        loadingLevel = true;
         Debug.Log("Podłączanie do systemu... Inicjalizacja fal mózgowych.");
 
         if (CheckpointManager.Instance != null && returnSpawnPoint != null)
@@ -40,8 +39,6 @@ public class NetrunnerChairInteraction : MonoBehaviour
             CheckpointManager.Instance.isReturningFromMission = false;
             CheckpointManager.Instance.hubReturnPosition = returnSpawnPoint.position;
             CheckpointManager.Instance.chairReturnPosition = transform.position;
-
-            // DODANE: Gracz pojechał na misję, więc po powrocie będzie na niego czekał mail!
             CheckpointManager.Instance.waitingForRebelDecision = true;
         }
 
@@ -49,13 +46,13 @@ public class NetrunnerChairInteraction : MonoBehaviour
         SceneManager.LoadScene(levelToLoad);
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D col)
     {
-        if (collision.CompareTag("Player")) isHackerNearChair = true;
+        if (col.CompareTag("Player")) plrNear = true;
     }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D col)
     {
-        if (collision.CompareTag("Player")) isHackerNearChair = false;
+        if (col.CompareTag("Player")) plrNear = false;
     }
 }

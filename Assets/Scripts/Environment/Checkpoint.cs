@@ -7,25 +7,21 @@ public class Checkpoint : MonoBehaviour
     public Sprite activeSprite;
 
     [Header("Gdzie odrodzić gracza? (Opcjonalnie)")]
-    public Transform customSpawnPoint; // Nowe pole na punkt odrodzenia obok
+    public Transform customSpawnPoint;
 
-    private bool isActivated = false;
+    private bool triggered = false;
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter2D(Collider2D col)
     {
-        //if (isActivated) return;
-
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
             if (CheckpointManager.Instance != null)
             {
-                // Jeśli przypisałeś punkt odrodzenia (np. obiekt obok), użyje go.
-                // Jeśli go nie przypiszesz, bezpiecznie użyje środka samego checkpointu.
-                Vector2 respawnPos = customSpawnPoint != null ? customSpawnPoint.position : transform.position;
-                CheckpointManager.Instance.SetCheckpoint(respawnPos);
+                Vector2 pos = customSpawnPoint != null ? customSpawnPoint.position : transform.position;
+                CheckpointManager.Instance.SetCheckpoint(pos);
             }
 
-            isActivated = true;
+            triggered = true;
 
             if (spriteRenderer != null && activeSprite != null)
             {

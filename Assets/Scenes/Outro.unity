@@ -157,7 +157,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Witaj w agrounii. '
+  m_text: Tekst
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -254,7 +254,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -137}
-  m_SizeDelta: {x: 300, y: 50}
+  m_SizeDelta: {x: 600, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &787168456
 GameObject:
@@ -290,7 +290,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 91}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &787168458
@@ -383,25 +383,30 @@ MonoBehaviour:
   imageToHide: {fileID: 787168456}
   mainMenuSceneName: MainMenu
   ending1Pages:
-  - Nice
-  - Firma zadowolona
-  - ELO
+  - "Dane zosta\u0142y zabezpieczone"
+  - "Twoja praca zosta\u0142a doceniona"
+  - "Liczymy na dalsz\u0105 wzorow\u0105 wsp\xF3\u0142prac\u0119"
+  - "Praca to wolno\u015B\u0107. R\xF3wno\u015B\u0107 to braterstwo. Mi\u0142o\u015B\u0107
+    to lojalno\u015B\u0107."
   ending2Pages:
-  - Not worth
-  - Firma niezadowolona
-  - NOT GUT
+  - "Nie wype\u0142niono za\u0142o\u017Ce\u0144 zlecenia"
+  - Zostajecie zdegradowani ze stanowiska
+  - "Praca to wolno\u015B\u0107. R\xF3wno\u015B\u0107 to braterstwo. Mi\u0142o\u015B\u0107
+    to lojalno\u015B\u0107."
   ending3Pages:
-  - OJ
-  - "NIE \u0141ADNIE GNOJU"
-  - "KARA BO\u017BA"
+  - Wykryto nieautoryzowany kontakt spoza firmy.
+  - "Zostajecie zatrzymani do z\u0142o\u017Cenia wyja\u015Bnie\u0144."
+  - Wasz los jest nieznany
+  - "Praca to wolno\u015B\u0107. R\xF3wno\u015B\u0107 to braterstwo. Mi\u0142o\u015B\u0107
+    to lojalno\u015B\u0107."
   ending4Pages:
   - "Pakiety danych zosta\u0142y poddane kwarantannie i pomy\u015Blnie oczyszczone
     ze z\u0142o\u015Bliwego kodu."
-  - "Informujemy o drobnym incydencie podczas transferu \u2013 w ramach standardowych
-    procedur bezpiecze\u0144stwa firmy, pa\u0144ski bufor pami\u0119ci kr\xF3tkotrwa\u0142ej
-    zosta\u0142 wyformatowany."
+  - "Informujemy, \u017Ce w ramach standardowych procedur bezpiecze\u0144stwa firmy,
+    pa\u0144ski bufor pami\u0119ci kr\xF3tkotrwa\u0142ej zosta\u0142 wyformatowany."
   - "Kosztami procedury medycznej obci\u0105\u017Cono pa\u0144skie saldo ulepsze\u0144."
-  - "Dzi\u0119kujemy za wydajn\u0105 prac\u0119."
+  - "Praca to wolno\u015B\u0107. R\xF3wno\u015B\u0107 to braterstwo. Mi\u0142o\u015B\u0107
+    to lojalno\u015B\u0107."
   creditsText: "Dzi\u0119kuj\u0119 za zagranie w moj\u0105 gr\u0119!\n\n~ BlaQ"
 --- !u!1 &937402156
 GameObject:

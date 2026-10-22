@@ -3,7 +3,6 @@ using UnityEngine.UI;
 using TMPro;
 using System.Text;
 
-// DODANE: Nowa struktura. Dzięki niej w Inspektorze zobaczysz ładną listę 5 plików.
 [System.Serializable]
 public struct FileContent
 {
@@ -29,7 +28,6 @@ public class InventoryUIManager : MonoBehaviour
     public TextMeshProUGUI previewText;
     public Image previewImage;
 
-    // ZMIENIONE: Zamiast dwóch osobnych, mylących tablic, mamy jedną czytelną listę
     [Header("Zawartość Fabularna (5 Paczek)")]
     public FileContent[] decodedFiles = new FileContent[5];
 
@@ -49,16 +47,15 @@ public class InventoryUIManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.I))
         {
-            ToggleInventory();
+            SwitchInvWindow();
         }
     }
 
-    private void ToggleInventory()
+    private void SwitchInvWindow()
     {
         isInventoryOpen = !isInventoryOpen;
         if (inventoryPanel != null) inventoryPanel.SetActive(isInventoryOpen);
 
-        // DODANE: Zamykanie ekwipunku zamyka też automatycznie pop-up, jeśli był otwarty
         if (!isInventoryOpen && filePreviewPanel != null)
         {
             filePreviewPanel.SetActive(false);
@@ -72,94 +69,87 @@ public class InventoryUIManager : MonoBehaviour
         if (playerInventory != null && dataPacketText != null)
             dataPacketText.text = "Zabezpieczone dane: " + playerInventory.collectedDataPackets;
 
-        UpdateStatusText();
+        RefreshListText();
     }
 
-    public void InspectDataFile(int packetIndex)
+    public void InspectDataFile(int idx)
     {
         if (CheckpointManager.Instance == null) return;
-        if (packetIndex < 0 || packetIndex >= CheckpointManager.Instance.packetStatuses.Length) return;
+        if (idx < 0 || idx >= CheckpointManager.Instance.packetStatuses.Length) return;
 
-        PacketStatus status = CheckpointManager.Instance.packetStatuses[packetIndex];
+        PacketStatus st = CheckpointManager.Instance.packetStatuses[idx];
 
-        // Otwieramy okno pop-up
         if (filePreviewPanel != null) filePreviewPanel.SetActive(true);
 
-        // 1. BLOKADA ODCZYTU (USZKODZONA PACZKA)
-        if (status == PacketStatus.Corrupted)
+        if (st == PacketStatus.Corrupted)
         {
-            ShowTextOnly("<color=red><b>[BŁĄD ODCZYTU]</b>\nPlik uległ korupcji danych. Odzyskanie informacji jest niemożliwe!</color>");
-            UpdateStatusText();
+            DisplayTxt("<color=red><b>[BŁĄD ODCZYTU]</b>\nPlik uległ korupcji danych. Odzyskanie informacji jest niemożliwe!</color>");
+            RefreshListText();
             return;
         }
 
-        // 2. BRAK PACZKI
-        if (status == PacketStatus.None)
+        if (st == PacketStatus.None)
         {
-            ShowTextOnly("<color=#888888>Brak nośnika. Nie zdobyłeś jeszcze tej paczki danych.</color>");
-            UpdateStatusText();
+            DisplayTxt("<color=#888888>Brak nośnika. Nie zdobyłeś jeszcze tej paczki danych.</color>");
+            RefreshListText();
             return;
         }
 
-        // 3. PRÓBA ODSZYFROWANIA (CZYSTA PACZKA)
-        if (status == PacketStatus.Clean)
+        if (st == PacketStatus.Clean)
         {
-            float chance = Random.Range(0f, 100f);
+            float roll = Random.Range(0f, 100f);
 
-            if (chance <= 15f) // Pech! Paczka ulega uszkodzeniu
+            // 15% szans na uszkodzenie pliku przy próbie odczytu
+            if (roll <= 15f)
             {
-                CheckpointManager.Instance.packetStatuses[packetIndex] = PacketStatus.Corrupted;
-                Debug.Log($"Paczka {packetIndex + 1} uległa uszkodzeniu podczas próby dekodowania!");
-                ShowTextOnly("<color=red><b>[AWARIA SYSTEMU]</b>\nW trakcie naruszania zabezpieczeń plik uległ uszkodzeniu!</color>");
+                CheckpointManager.Instance.packetStatuses[idx] = PacketStatus.Corrupted;
+                Debug.Log($"Paczka {idx + 1} uległa uszkodzeniu podczas próby dekodowania!");
+                DisplayTxt("<color=red><b>[AWARIA SYSTEMU]</b>\nW trakcie naruszania zabezpieczeń plik uległ uszkodzeniu!</color>");
             }
-            else // Sukces!
+            else
             {
-                Debug.Log($"Paczka {packetIndex + 1} odszyfrowana pomyślnie.");
+                Debug.Log($"Paczka {idx + 1} odszyfrowana pomyślnie.");
 
-                if (packetIndex < decodedFiles.Length)
+                if (idx < decodedFiles.Length)
                 {
-                    string txt = decodedFiles[packetIndex].textData;
-                    Sprite img = decodedFiles[packetIndex].imageData;
+                    string fileTxt = decodedFiles[idx].textData;
+                    Sprite fileImg = decodedFiles[idx].imageData;
 
-                    // JEŚLI PACZKA MA OBRAZEK -> Pokazuje obrazek, wyłącza tekst
-                    if (img != null)
+                    if (fileImg != null)
                     {
-                        ShowImageOnly(img);
+                        DisplayImg(fileImg);
                     }
-                    // JEŚLI PACZKA MA TEKST -> Pokazuje tekst, wyłącza obrazek
-                    else if (!string.IsNullOrEmpty(txt))
+                    else if (!string.IsNullOrEmpty(fileTxt))
                     {
-                        ShowTextOnly(txt);
+                        DisplayTxt(fileTxt);
                     }
-                    else // Jeśli zapomnisz coś wpisać w edytorze
+                    else
                     {
-                        ShowTextOnly("<color=#888888>[PLIK PUSTY]</color>");
+                        DisplayTxt("<color=#888888>[PLIK PUSTY]</color>");
                     }
                 }
             }
-            UpdateStatusText();
+            RefreshListText();
         }
     }
 
-    // Pomocnicza funkcja wyłączająca obrazek i pokazująca sam tekst
-    private void ShowTextOnly(string message)
+    private void DisplayTxt(string msg)
     {
         if (previewText != null)
         {
             previewText.gameObject.SetActive(true);
-            previewText.text = message;
+            previewText.text = msg;
         }
         if (previewImage != null) previewImage.gameObject.SetActive(false);
     }
 
-    // Pomocnicza funkcja wyłączająca tekst i pokazująca sam obrazek
-    private void ShowImageOnly(Sprite sprite)
+    private void DisplayImg(Sprite sp)
     {
         if (previewText != null) previewText.gameObject.SetActive(false);
         if (previewImage != null)
         {
             previewImage.gameObject.SetActive(true);
-            previewImage.sprite = sprite;
+            previewImage.sprite = sp;
         }
     }
 
@@ -168,34 +158,34 @@ public class InventoryUIManager : MonoBehaviour
         if (filePreviewPanel != null) filePreviewPanel.SetActive(false);
     }
 
-    private void UpdateStatusText()
+    private void RefreshListText()
     {
         if (dataStatusText == null || CheckpointManager.Instance == null) return;
 
-        StringBuilder sb = new StringBuilder();
-        sb.AppendLine("<b>Status:</b>");
+        StringBuilder strBuilder = new StringBuilder();
+        strBuilder.AppendLine("<b>Status:</b>");
 
         for (int i = 0; i < CheckpointManager.Instance.packetStatuses.Length; i++)
         {
-            PacketStatus status = CheckpointManager.Instance.packetStatuses[i];
-            string statusFormatted = "";
+            PacketStatus st = CheckpointManager.Instance.packetStatuses[i];
+            string label = "";
 
-            switch (status)
+            switch (st)
             {
                 case PacketStatus.None:
-                    statusFormatted = "<color=#888888>brak paczki</color>";
+                    label = "<color=#888888>brak paczki</color>";
                     break;
                 case PacketStatus.Clean:
-                    statusFormatted = "<color=green>Nieuszkodzona</color>";
+                    label = "<color=green>Nieuszkodzona</color>";
                     break;
                 case PacketStatus.Corrupted:
-                    statusFormatted = "<color=red>Uszkodzona</color>";
+                    label = "<color=red>Uszkodzona</color>";
                     break;
             }
 
-            sb.AppendLine($"paczka{i + 1} - {statusFormatted}");
+            strBuilder.AppendLine($"paczka{i + 1} - {label}");
         }
 
-        dataStatusText.text = sb.ToString();
+        dataStatusText.text = strBuilder.ToString();
     }
 }

@@ -16,95 +16,86 @@ public class EnemySpawner : MonoBehaviour
     public int maxEnemies = 6;
 
     [Header("Bezpieczne Pojawianie się")]
-    // Promień sprawdzania wolnego miejsca. Zwiększyłem go do 0.6f, aby upewnić się, że cała Bakteria się zmieści.
     public float checkRadius = 0.6f;
-    // LayerMask pozwala nam sprecyzować, co gra ma traktować jako "ścianę".
     public LayerMask obstacleLayer;
 
-    private Transform player;
-    private float nextSpawnTime = 0f;
-    private bool hasSpawnedInitialBurst = false;
-    private List<GameObject> activeEnemies = new List<GameObject>();
+    private Transform plr;
+    private float spawnTimer = 0f;
+    private bool firstWaveDone = false;
+    private List<GameObject> spawnedMobs = new List<GameObject>();
 
     void Start()
     {
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
+        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
+        if (pObj != null)
         {
-            player = playerObject.transform;
+            plr = pObj.transform;
         }
     }
 
     void Update()
     {
-        if (player == null) return;
+        if (plr == null) return;
 
-        activeEnemies.RemoveAll(enemy => enemy == null);
+        // Czyszczenie listy z pokonanych wrogów
+        spawnedMobs.RemoveAll(e => e == null);
 
-        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+        float dist = Vector2.Distance(transform.position, plr.position);
 
-        if (distanceToPlayer <= activationRange && activeEnemies.Count < maxEnemies)
+        if (dist <= activationRange && spawnedMobs.Count < maxEnemies)
         {
-            if (hasSpawnedInitialBurst == false)
+            if (!firstWaveDone)
             {
-                int amountToSpawn = Mathf.Min(initialBurstCount, maxEnemies);
+                int cnt = Mathf.Min(initialBurstCount, maxEnemies);
 
-                for (int i = 0; i < amountToSpawn; i++)
+                for (int i = 0; i < cnt; i++)
                 {
-                    SpawnEnemy();
+                    CreateMob();
                 }
 
-                hasSpawnedInitialBurst = true;
-                nextSpawnTime = Time.time + spawnRate;
+                firstWaveDone = true;
+                spawnTimer = Time.time + spawnRate;
             }
-            else if (Time.time >= nextSpawnTime)
+            else if (Time.time >= spawnTimer)
             {
-                SpawnEnemy();
-                nextSpawnTime = Time.time + spawnRate;
+                CreateMob();
+                spawnTimer = Time.time + spawnRate;
             }
         }
     }
 
-    void SpawnEnemy()
+    void CreateMob()
     {
-        int randomIndex = Random.Range(0, enemyPrefabs.Length);
-        GameObject enemyToSpawn = enemyPrefabs[randomIndex];
+        int rndIdx = Random.Range(0, enemyPrefabs.Length);
+        GameObject prefab = enemyPrefabs[rndIdx];
 
-        Vector3 finalSpawnPosition = spawnPoint.position;
+        Vector3 spawnPos = spawnPoint.position;
+        bool spotOk = false;
 
-        // Zmienna weryfikująca, czy faktycznie znaleźliśmy miejsce, w którym nie ma ściany.
-        bool foundSafeSpot = false;
-
-        // Zwiększyłem pętlę do 20 prób, aby dać skryptowi więcej szans na znalezienie luki.
+        // Szukamy wolnego miejsca bez kolizji ze ścianą (maksymalnie 20 prób)
         for (int i = 0; i < 20; i++)
         {
-            Vector2 randomOffset = Random.insideUnitCircle * 1.5f;
-            Vector3 potentialPosition = spawnPoint.position + new Vector3(randomOffset.x, randomOffset.y, 0f);
+            Vector2 offset = Random.insideUnitCircle * 1.5f;
+            Vector3 testPos = spawnPoint.position + new Vector3(offset.x, offset.y, 0f);
 
-            // KLUCZOWA ZMIANA: Dodajemy 'obstacleLayer'. Skaner ignoruje teraz inne obiekty (w tym samego spawnera)
-            // i szuka wyłącznie kolizji ze ścianami/przeszkodami.
-            Collider2D hit = Physics2D.OverlapCircle(potentialPosition, checkRadius, obstacleLayer);
+            Collider2D colCheck = Physics2D.OverlapCircle(testPos, checkRadius, obstacleLayer);
 
-            // Jeśli trafienie jest równe null, oznacza to całkowicie puste i bezpieczne miejsce na warstwie ścian.
-            if (hit == null)
+            if (colCheck == null)
             {
-                finalSpawnPosition = potentialPosition;
-                foundSafeSpot = true;
+                spawnPos = testPos;
+                spotOk = true;
                 break;
             }
         }
 
-        // Zabezpieczenie ostateczne: jeśli spawner leży w bardzo ciasnym kącie i po 20 próbach 
-        // nie znalazł miejsca, po prostu rezygnuje z pojawienia przeciwnika w tym cyklu.
-        // Zapobiega to wciskaniu go na siłę w tekstury.
-        if (!foundSafeSpot)
+        if (!spotOk)
         {
             Debug.LogWarning("Brak bezpiecznego miejsca, pomijam pojawienie się wroga.");
             return;
         }
 
-        GameObject newEnemy = Instantiate(enemyToSpawn, finalSpawnPosition, Quaternion.identity);
-        activeEnemies.Add(newEnemy);
+        GameObject mob = Instantiate(prefab, spawnPos, Quaternion.identity);
+        spawnedMobs.Add(mob);
     }
 
     private void OnDrawGizmosSelected()
@@ -112,8 +103,6 @@ public class EnemySpawner : MonoBehaviour
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, activationRange);
 
-        // Rysujemy dodatkowe zielone kółko w edytorze wokół punktu respawnu, 
-        // abyś widział, jak duży obszar jest skanowany przed postawieniem wroga.
         if (spawnPoint != null)
         {
             Gizmos.color = Color.green;

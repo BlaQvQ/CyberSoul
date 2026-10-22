@@ -12,8 +12,7 @@ GameObject:
   - component: {fileID: 6255931442824383455}
   - component: {fileID: 4399337234602764815}
   - component: {fileID: 2407922163345666034}
-  - component: {fileID: 8714788091636878683}
-  m_Layer: 3
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,18 +102,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &8714788091636878683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 647879489592169561}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3697ab0e9ae3b5b46b65bebbbf55bf4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LockRotation
 --- !u!1 &2215248379477923456
 GameObject:
   m_ObjectHideFlags: 0
@@ -129,7 +116,8 @@ GameObject:
   - component: {fileID: 7226490902994603503}
   - component: {fileID: 2500431434037415022}
   - component: {fileID: 1935453935116828952}
-  m_Layer: 0
+  - component: {fileID: 1721712551408936442}
+  m_Layer: 8
   m_Name: Bakteria
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -288,7 +276,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBakteria
   speed: 1.5
-  stoppingDistance: 6
+  stoppingDistance: 10
   retreatDistance: 4
   fireRate: 2
   bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
@@ -309,6 +297,18 @@ MonoBehaviour:
   damageToPlayer: 0
   diesOnContact: 0
   healthBarFill: {fileID: 3638526515379742394}
+--- !u!114 &1721712551408936442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2215248379477923456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3697ab0e9ae3b5b46b65bebbbf55bf4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockRotation
 --- !u!1 &2732833300177154759
 GameObject:
   m_ObjectHideFlags: 0
@@ -320,7 +320,7 @@ GameObject:
   - component: {fileID: 3212745915447821216}
   - component: {fileID: 2431751428022428464}
   - component: {fileID: 3638526515379742394}
-  m_Layer: 3
+  m_Layer: 8
   m_Name: EnemyHealthFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -393,7 +393,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2519409692974314755}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -426,7 +426,7 @@ GameObject:
   - component: {fileID: 1398082887934313240}
   - component: {fileID: 1135899379840525305}
   - component: {fileID: 2296441431944798704}
-  m_Layer: 3
+  m_Layer: 8
   m_Name: EnemyHealthBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}

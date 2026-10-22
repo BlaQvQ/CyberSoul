@@ -4,73 +4,64 @@ using UnityEngine;
 public class MorguePanelInteraction : MonoBehaviour
 {
     [Header("Powiązania Systemowe")]
-    // Referencja do menedżera, by upewnić się, że mamy zlecenie
     public CorporateMissionManager missionManager;
-
-    // Obiekt fotela
     public Transform netrunnerChair;
     public float chairMoveSpeed = 5f;
 
     [Header("Ustawienia Parkowania")]
-    // Zmienna określająca, o ile jednostek w prawo od panelu ma zatrzymać się fotel.
-    // Możesz ją dowolnie modyfikować w oknie Inspector bez dotykania kodu.
     public float chairOffsetX = 2f;
 
-    // Flagi bezpieczeństwa
-    private bool isHackerNearPanel = false;
-    private bool isChairMoving = false;
+    private bool plrInRange = false;
+    private bool chairBusy = false;
 
     void Update()
     {
-        // Wykrywamy gracza w strefie ORAZ wciśnięcie klawisza E
-        if (isHackerNearPanel && Input.GetKeyDown(KeyCode.E) && !isChairMoving)
+        if (plrInRange && Input.GetKeyDown(KeyCode.E) && !chairBusy)
         {
             if (missionManager != null && CheckpointManager.Instance.isMissionActive)
             {
-                StartCoroutine(MoveChairToPanel());
+                StartCoroutine(SlideChairRoutine());
             }
         }
     }
 
-    private IEnumerator MoveChairToPanel()
+    private IEnumerator SlideChairRoutine()
     {
-        isChairMoving = true;
+        chairBusy = true;
 
-        // KLUCZOWA ZMIANA: Docelowa pozycja w osi X to pozycja panelu DODAĆ nasz margines (chairOffsetX).
-        // Oś Y i Z pozostają takie, jak w fotelu (czyli nisko przy podłodze).
-        Vector3 targetPosition = new Vector3(
+        Vector3 destPos = new Vector3(
             transform.position.x + chairOffsetX,
             netrunnerChair.position.y,
             netrunnerChair.position.z
         );
 
-        while (Vector3.Distance(netrunnerChair.position, targetPosition) > 0.01f)
+        while (Vector3.Distance(netrunnerChair.position, destPos) > 0.01f)
         {
             netrunnerChair.position = Vector3.MoveTowards(
                 netrunnerChair.position,
-                targetPosition,
+                destPos,
                 chairMoveSpeed * Time.deltaTime
             );
             yield return null;
         }
 
-        netrunnerChair.position = targetPosition;
-        isChairMoving = false;
+        netrunnerChair.position = destPos;
+        chairBusy = false;
     }
 
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter2D(Collider2D col)
     {
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isHackerNearPanel = true;
+            plrInRange = true;
         }
     }
 
-    void OnTriggerExit2D(Collider2D collision)
+    void OnTriggerExit2D(Collider2D col)
     {
-        if (collision.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isHackerNearPanel = false;
+            plrInRange = false;
         }
     }
 }

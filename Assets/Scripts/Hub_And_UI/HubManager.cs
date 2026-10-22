@@ -6,18 +6,16 @@ public class HubManager : MonoBehaviour
     {
         if (CheckpointManager.Instance != null && CheckpointManager.Instance.isReturningFromMission)
         {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null)
+            GameObject plrObj = GameObject.FindGameObjectWithTag("Player");
+            if (plrObj != null)
             {
-                player.transform.position = CheckpointManager.Instance.hubReturnPosition;
+                plrObj.transform.position = CheckpointManager.Instance.hubReturnPosition;
             }
 
-            // NOWE: Szukamy fotela na scenie po jego nazwie w Hierarchy
-            GameObject chair = GameObject.Find("Chair_Netrunner");
-            if (chair != null)
+            GameObject chairObj = GameObject.Find("Chair_Netrunner");
+            if (chairObj != null)
             {
-                // Jeśli go znajdziemy, teleportujemy go na zapamiętaną pozycję przy panelu
-                chair.transform.position = CheckpointManager.Instance.chairReturnPosition;
+                chairObj.transform.position = CheckpointManager.Instance.chairReturnPosition;
             }
 
             CheckpointManager.Instance.isReturningFromMission = false;

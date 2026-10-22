@@ -157,7 +157,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Witaj w agrounii. '
+  m_text: Tekst
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -254,7 +254,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -137}
-  m_SizeDelta: {x: 300, y: 50}
+  m_SizeDelta: {x: 600, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &787168456
 GameObject:
@@ -290,7 +290,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 300}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &787168458
@@ -381,9 +381,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IntroManager
   storyText: {fileID: 603634537}
   storyPages:
-  - "Chcia\u0142bym przedstawi\u0107 ci naszego prezesa"
-  - Jest to niepowtarzalnym
-  - "Micha\u0142 KO\u0141ODZIEJCZAK"
+  - "Widomo\u015B\u0107 do pracowknika 333."
+  - "Zwi\u0105zku z utworzeniem nowego wydzia\u0142u ICS zosta\u0142e\u015B przekierowany
+    na nowe stanowisko."
+  - "Twoim zadaniem jest odzyskanie danych z martwego obiektu przed jego kompletn\u0105
+    dezintegracj\u0105 neuronaln\u0105."
+  - "Wszelkie wytyczne b\u0119d\u0105 umieszczone w korporacyjnej aplikacji."
+  - "Twoje wyniki b\u0119d\u0105 oceniane pod wzgl\u0119dem waszej przydatno\u015Bci
+    na stanowisku"
+  - "\u017Byczymy udanej pracy"
+  - "Praca to wolno\u015B\u0107. R\xF3wno\u015B\u0107 to braterstwo. Mi\u0142o\u015B\u0107
+    to lojalno\u015B\u0107."
   nextSceneName: Hub
 --- !u!1 &937402156
 GameObject:

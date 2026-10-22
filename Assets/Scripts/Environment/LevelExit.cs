@@ -9,25 +9,25 @@ public class LevelExit : MonoBehaviour
     [Header("Podsumowanie Poziomu (Przyszłość)")]
     public GameObject statsUI;
 
-    private bool isPlayerInRange = false;
+    private bool canExit = false;
 
     void Update()
     {
-        if (isPlayerInRange && Input.GetKeyDown(KeyCode.E))
+        if (canExit && Input.GetKeyDown(KeyCode.E))
         {
-            TryExitLevel();
+            TriggerExit();
         }
     }
 
     void OnMouseDown()
     {
-        if (isPlayerInRange)
+        if (canExit)
         {
-            TryExitLevel();
+            TriggerExit();
         }
     }
 
-    private void TryExitLevel()
+    private void TriggerExit()
     {
         if (statsUI != null)
         {
@@ -46,31 +46,27 @@ public class LevelExit : MonoBehaviour
 
         if (CheckpointManager.Instance != null)
         {
-            // WYJAŚNIENIE: Ta jedna linijka mówi Menedżerowi Głównemu: 
-            // "Zaraz załaduje się Hub, ale Haker wraca z misji, więc zrespawnuj go przy fotelu!"
             CheckpointManager.Instance.isReturningFromMission = true;
-
-            // Resetujemy flagę checkpointu wewnątrz poziomu, żeby uniknąć teleportacji w pustkę
             CheckpointManager.Instance.hasCheckpoint = false;
         }
 
         SceneManager.LoadScene(nextSceneName);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D col)
     {
-        if (other.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isPlayerInRange = true;
+            canExit = true;
             Debug.Log("Jesteś na wyjściu. Naciśnij E lub kliknij w trójkąt!");
         }
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    private void OnTriggerExit2D(Collider2D col)
     {
-        if (other.CompareTag("Player"))
+        if (col.CompareTag("Player"))
         {
-            isPlayerInRange = false;
+            canExit = false;
         }
     }
 }

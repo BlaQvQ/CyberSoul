@@ -1,12 +1,11 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// DODANE: Typ określający 3 możliwe stany pojedynczej paczki danych
 public enum PacketStatus
 {
-    None,        // Paczka nie została jeszcze zebrana (Brak paczki)
-    Clean,       // Paczka zebrana i czysta (Nieuszkodzona)
-    Corrupted    // Paczka zebrana, ale uszkodzona w trakcie analizy (Uszkodzona)
+    None,
+    Clean,
+    Corrupted
 }
 
 public class CheckpointManager : MonoBehaviour
@@ -16,9 +15,6 @@ public class CheckpointManager : MonoBehaviour
 
     [Header("Ekwipunek Globalny")]
     public int savedDataPackets = 0;
-
-    // DODANE: Tablica przechowująca indywidualny stan dla 5 paczek na scenie
-    // WYJAŚNIENIE: Domyślnie każdy element ma wartość PacketStatus.None (Brak paczki)
     public PacketStatus[] packetStatuses = new PacketStatus[5];
 
     public static CheckpointManager Instance;
@@ -50,29 +46,28 @@ public class CheckpointManager : MonoBehaviour
         }
     }
 
-    public void SetCheckpoint(Vector2 position)
+    public void SetCheckpoint(Vector2 pos)
     {
-        lastCheckpointPosition = position;
+        lastCheckpointPosition = pos;
         hasCheckpoint = true;
-        Debug.Log("Checkpoint zapisany na pozycji: " + position);
+        Debug.Log("Checkpoint zapisany na pozycji: " + pos);
     }
 
-    public void MovePlayerToCheatpoint(GameObject player)
+    public void MovePlayerToCheatpoint(GameObject plr)
     {
-        if (hasCheckpoint && player != null)
+        if (hasCheckpoint && plr != null)
         {
-            player.transform.position = lastCheckpointPosition;
+            plr.transform.position = lastCheckpointPosition;
         }
     }
 
-    // DODANE: Pomocnicza funkcja zliczająca uszkodzone pakiety dla celów zakończenia gry
     public int GetCorruptedCount()
     {
-        int count = 0;
-        foreach (var status in packetStatuses)
+        int badCnt = 0;
+        foreach (var st in packetStatuses)
         {
-            if (status == PacketStatus.Corrupted) count++;
+            if (st == PacketStatus.Corrupted) badCnt++;
         }
-        return count;
+        return badCnt;
     }
 }

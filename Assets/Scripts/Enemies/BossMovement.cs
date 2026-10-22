@@ -16,120 +16,108 @@ public class BossMovement : MonoBehaviour
     public float dashCooldown = 2f;
 
     [Header("Pole Odpychające (Omijanie Spawnerów)")]
-    // Promień, w jakim Boss wyczuwa spawery (powinien być nieco większy niż jego kolider)
     public float avoidanceRadius = 2.5f;
-    // Z jaką siłą Boss jest odpychany od spawnera. Im większa wartość, tym szerszym łukiem go omija.
     public float avoidanceStrength = 3f;
-    // Warstwa (Layer), na której znajdują się spawenery
     public LayerMask spawnerLayer;
 
-    private Transform player;
-    private Rigidbody2D rb;
-    private bool isDashing = false;
-    private bool canDash = true;
+    private Transform plr;
+    private Rigidbody2D body;
+    private bool dashing = false;
+    private bool dashReady = true;
 
-    private Vector2 desiredVelocity;
+    private Vector2 targetVel;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
-        rb.gravityScale = 0f;
-        rb.freezeRotation = true;
+        body = GetComponent<Rigidbody2D>();
+        body.gravityScale = 0f;
+        body.freezeRotation = true;
 
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
+        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
+        if (pObj != null)
         {
-            player = playerObj.transform;
+            plr = pObj.transform;
         }
     }
 
     void Update()
     {
-        if (player == null || isDashing) return;
+        if (plr == null || dashing) return;
 
-        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
-        Vector2 directionAway = (transform.position - player.position).normalized;
+        float dist = Vector2.Distance(transform.position, plr.position);
+        Vector2 dirAway = (transform.position - plr.position).normalized;
 
-        if (distanceToPlayer < dashTriggerDistance && canDash)
+        // Odskok, gdy gracz podejdzie za blisko
+        if (dist < dashTriggerDistance && dashReady)
         {
-            StartCoroutine(PerformDash(directionAway));
+            StartCoroutine(DoDash(dirAway));
             return;
         }
 
-        // --- GŁÓWNY WEKTOR RUCHU ---
-        Vector2 baseVelocity = Vector2.zero;
+        // Obliczanie bazowego wektora ruchu
+        Vector2 moveVel = Vector2.zero;
 
-        if (distanceToPlayer < retreatDistance)
+        if (dist < retreatDistance)
         {
-            baseVelocity = directionAway * moveSpeed;
+            moveVel = dirAway * moveSpeed;
         }
-        else if (distanceToPlayer > stoppingDistance)
+        else if (dist > stoppingDistance)
         {
-            baseVelocity = -directionAway * moveSpeed;
+            moveVel = -dirAway * moveSpeed;
         }
 
-        // --- SYSTEM OMIJANIA SPAWNERÓW (WEKTOR ODPYCHAJĄCY) ---
-        Vector2 avoidanceVelocity = Vector2.zero;
+        // Omijanie spawnerów na mapie
+        Vector2 pushVel = Vector2.zero;
+        Collider2D[] foundSpawners = Physics2D.OverlapCircleAll(transform.position, avoidanceRadius, spawnerLayer);
 
-        // Szukamy wszystkich obiektów na warstwie spawnerów, które znalazły się w promieniu radaru
-        Collider2D[] nearbySpawners = Physics2D.OverlapCircleAll(transform.position, avoidanceRadius, spawnerLayer);
-
-        foreach (Collider2D spawner in nearbySpawners)
+        foreach (Collider2D col in foundSpawners)
         {
-            // Obliczamy wektor wskazujący od spawnera do Bossa (kierunek ucieczki od przeszkody)
-            Vector2 pushDirection = (Vector2)transform.position - (Vector2)spawner.transform.position;
-            float distanceToSpawner = pushDirection.magnitude;
+            Vector2 awayVec = (Vector2)transform.position - (Vector2)col.transform.position;
+            float spawnerDist = awayVec.magnitude;
 
-            // Zabezpieczenie przed błędem dzielenia przez zero
-            if (distanceToSpawner > 0f)
+            if (spawnerDist > 0f)
             {
-                // Im bliżej spawnera jest Boss, tym silniejszy staje się wektor odpychający
-                avoidanceVelocity += (pushDirection.normalized / distanceToSpawner);
+                pushVel += (awayVec.normalized / spawnerDist);
             }
         }
 
-        // Jeśli jakikolwiek spawner jest w pobliżu, normalizujemy sumę wektorów odpychających i nakładamy siłę
-        if (avoidanceVelocity != Vector2.zero)
+        if (pushVel != Vector2.zero)
         {
-            avoidanceVelocity = avoidanceVelocity.normalized * avoidanceStrength;
+            pushVel = pushVel.normalized * avoidanceStrength;
         }
 
-        // Łączymy bazowy ruch Bossa (w stronę gracza / od gracza) z systemem omijania
-        desiredVelocity = baseVelocity + avoidanceVelocity;
+        targetVel = moveVel + pushVel;
 
-        // Ograniczamy ostateczną prędkość do moveSpeed, aby Boss nie zaczął latać z prędkością światła 
-        // po zsumowaniu wektorów ruchu i odpychania.
-        if (desiredVelocity.magnitude > moveSpeed)
+        // Limit maksymalnej prędkości
+        if (targetVel.magnitude > moveSpeed)
         {
-            desiredVelocity = desiredVelocity.normalized * moveSpeed;
+            targetVel = targetVel.normalized * moveSpeed;
         }
     }
 
     void FixedUpdate()
     {
-        if (isDashing) return;
+        if (dashing) return;
 
-        // Unity 6 - standard linearVelocity
-        rb.linearVelocity = desiredVelocity;
+        body.linearVelocity = targetVel;
     }
 
-    private IEnumerator PerformDash(Vector2 dashDirection)
+    private IEnumerator DoDash(Vector2 dashDir)
     {
-        isDashing = true;
-        canDash = false;
+        dashing = true;
+        dashReady = false;
 
-        rb.linearVelocity = dashDirection * dashSpeed;
+        body.linearVelocity = dashDir * dashSpeed;
 
         yield return new WaitForSeconds(dashDuration);
 
-        rb.linearVelocity = Vector2.zero;
-        isDashing = false;
+        body.linearVelocity = Vector2.zero;
+        dashing = false;
 
         yield return new WaitForSeconds(dashCooldown);
-        canDash = true;
+        dashReady = true;
     }
 
-    // Pomocnicza funkcja rysująca w edytorze promień radaru, ułatwia ustawienie avoidanceRadius
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;

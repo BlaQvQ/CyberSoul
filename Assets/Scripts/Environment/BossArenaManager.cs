@@ -5,36 +5,73 @@ public class BossArenaManager : MonoBehaviour
     [Header("Elementy Areny")]
     public GameObject arenaBarriers;
     public GameObject bossObject;
-
-    [Header("Interfejs Użytkownika")]
-    // Tutaj w Inspektorze przeciągnij swój BossHealthBar (lub cały GlobalUI_Canvas)
     public GameObject bossHealthUI;
 
-    private bool arenaLocked = false;
+    private bool isClosed = false;
+    private Vector3 bossStartPos;
 
-    private void OnTriggerEnter2D(Collider2D other)
+    void Start()
     {
-        if (other.CompareTag("Player") && !arenaLocked)
+        if (bossObject != null)
         {
-            arenaLocked = true;
+            bossStartPos = bossObject.transform.position;
+            bossObject.SetActive(false);
+        }
+    }
 
-            if (arenaBarriers != null)
-            {
-                arenaBarriers.SetActive(true);
-            }
+    private void OnTriggerEnter2D(Collider2D col)
+    {
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.bossDefeated)
+        {
+            return;
+        }
 
-            if (bossObject != null)
-            {
-                bossObject.SetActive(true);
-            }
+        if (col.CompareTag("Player") && !isClosed)
+        {
+            isClosed = true;
 
-            // NOWE: Włączamy pasek zdrowia Bossa na ekranie
-            if (bossHealthUI != null)
-            {
-                bossHealthUI.SetActive(true);
-            }
+            if (arenaBarriers != null) arenaBarriers.SetActive(true);
+            if (bossObject != null) bossObject.SetActive(true);
+            if (bossHealthUI != null) bossHealthUI.SetActive(true);
 
             Debug.Log("Kwarantanna aktywna! Boss wkracza na arenę.");
+        }
+    }
+
+    public void ResetArena()
+    {
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.bossDefeated)
+        {
+            return;
+        }
+
+        isClosed = false;
+
+        if (arenaBarriers != null) arenaBarriers.SetActive(false);
+        if (bossHealthUI != null) bossHealthUI.SetActive(false);
+
+        if (bossObject != null)
+        {
+            bossObject.SetActive(false);
+            bossObject.transform.position = bossStartPos;
+        }
+
+        EnemyHealth[] allEnemies = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
+        foreach (EnemyHealth enemy in allEnemies)
+        {
+            if (Vector2.Distance(transform.position, enemy.transform.position) < 30f)
+            {
+                Destroy(enemy.gameObject);
+            }
+        }
+
+        EnemySpawner[] allSpawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
+        foreach (EnemySpawner spawner in allSpawners)
+        {
+            if (Vector2.Distance(transform.position, spawner.transform.position) < 30f)
+            {
+                Destroy(spawner.gameObject);
+            }
         }
     }
 }

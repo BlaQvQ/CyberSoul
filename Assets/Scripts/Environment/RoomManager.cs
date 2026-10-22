@@ -1,115 +1,77 @@
-using System.Collections.Generic; // Wymagane do korzystania z List (Listy wrogów)
+using System.Collections.Generic;
 using UnityEngine;
 
 public class RoomManager : MonoBehaviour
 {
     [Header("Ustawienia Pokoju")]
-    // Tablica na nasze drzwi. Będziemy mogli przypisać ich tu dowolną ilość.
     public GameObject[] doors;
-
-    // Szablon wirusa, którego chcemy wygenerować.
     public GameObject enemyPrefab;
-
-    // Lista punktów, w których mogą pojawić się wirusy.
     public Transform[] spawnPoints;
-
-    // Ilu wrogów ma pojawić się w tym pokoju.
     public int enemiesToSpawn = 5;
 
-    // Zmienne pomocnicze, dzięki którym pokój "pamięta", w jakim jest stanie.
-    private bool roomActivated = false;
-    private bool roomCleared = false;
-
-    // Lista przechowująca aktualnie żyjących wrogów na tej arenie.
-    private List<GameObject> activeEnemies = new List<GameObject>();
+    private bool started = false;
+    private bool finished = false;
+    private List<GameObject> roomMobs = new List<GameObject>();
 
     [Header("Zakończenie Poziomu (tylko dla ostatniego pokoju)")]
-    // Zmienna przechowująca nasz ukryty punkt wyjścia (np. trójkąt/serwer).
-    // Jeśli to nie jest ostatni pokój, po prostu zostawiamy to pole puste w Unity.
     public GameObject levelExitObject;
 
-    // Funkcja wywoływana, gdy fizyczny obiekt zderzy się z naszym Triggerem.
-    void OnTriggerEnter2D(Collider2D collision)
+    void OnTriggerEnter2D(Collider2D col)
     {
-        // Sprawdzamy, czy to na pewno Haker (musi mieć tag "Player") 
-        // oraz czy pokój przypadkiem nie został już wcześniej aktywowany.
-        if (collision.CompareTag("Player") && !roomActivated)
+        if (col.CompareTag("Player") && !started)
         {
-            ActivateRoom();
+            StartBattle();
         }
     }
 
-    // Funkcja zamykająca gracza i startująca walkę.
-    void ActivateRoom()
+    void StartBattle()
     {
-        roomActivated = true;
+        started = true;
 
-        // 1. Zamykamy wszystkie przypisane drzwi pętlą.
-        foreach (GameObject door in doors)
+        foreach (GameObject d in doors)
         {
-            door.SetActive(true);
+            d.SetActive(true);
         }
 
-        // 2. Tworzymy tymczasową "talię" punktów spawnu na podstawie naszych znaczników.
-        List<Transform> availableSpawnPoints = new List<Transform>(spawnPoints);
+        List<Transform> freePoints = new List<Transform>(spawnPoints);
 
-        // 3. Generujemy ustaloną liczbę wirusów.
         for (int i = 0; i < enemiesToSpawn; i++)
         {
-            // Zabezpieczenie: jeśli braknie wolnych punktów, przerywamy pętlę.
-            if (availableSpawnPoints.Count == 0) break;
+            if (freePoints.Count == 0) break;
 
-            // Losujemy indeks z aktualnie dostępnej puli punktów.
-            int randomIndex = Random.Range(0, availableSpawnPoints.Count);
-            Transform chosenPoint = availableSpawnPoints[randomIndex];
+            int idx = Random.Range(0, freePoints.Count);
+            Transform pt = freePoints[idx];
+            freePoints.RemoveAt(idx);
 
-            // Od razu usuwamy ten punkt z "talii", aby kolejny wirus go nie wylosował.
-            availableSpawnPoints.RemoveAt(randomIndex);
-
-            // Tworzymy wirusa w wybranym, unikalnym punkcie.
-            GameObject newEnemy = Instantiate(enemyPrefab, chosenPoint.position, Quaternion.identity);
-
-            // Dodajemy stworzonego wirusa do listy "żywych".
-            activeEnemies.Add(newEnemy);
+            GameObject mob = Instantiate(enemyPrefab, pt.position, Quaternion.identity);
+            roomMobs.Add(mob);
         }
     }
 
-    // Funkcja Update odświeża się co każdą klatkę gry.
     void Update()
     {
-        // Sprawdzamy stan tylko wtedy, gdy trwa walka (pokój aktywny, ale nie wyczyszczony).
-        if (roomActivated && !roomCleared)
+        if (started && !finished)
         {
-            // Magiczna funkcja listy: automatycznie usuwa ze spisu wszystkie obiekty, 
-            // które stały się "nullem" (czyli zostały fizycznie zniszczone przez Twój pocisk).
-            activeEnemies.RemoveAll(enemy => enemy == null);
+            roomMobs.RemoveAll(m => m == null);
 
-            // Jeśli po usunięciu zniszczonych wirusów na liście nie ma już nikogo (liczba wynosi 0)...
-            if (activeEnemies.Count == 0)
+            if (roomMobs.Count == 0)
             {
-                // ...to znaczy, że Haker wygrał starcie! Otwieramy pokój.
-                ClearRoom();
+                OpenRoom();
             }
         }
     }
 
-    // Funkcja kończąca walkę i uwalniająca gracza.
-    void ClearRoom()
+    void OpenRoom()
     {
-        roomCleared = true;
+        finished = true;
 
-        // Otwieramy wszystkie drzwi (dezaktywujemy je).
-        foreach (GameObject door in doors)
+        foreach (GameObject d in doors)
         {
-            door.SetActive(false);
+            d.SetActive(false);
         }
 
-        // --- NOWOŚĆ ---
-        // Sprawdzamy, czy w edytorze przypisaliśmy jakiś obiekt końcowy.
-        // Dzięki "!= null" gra nie wyrzuci błędu w zwykłych pokojach, gdzie tego nie dodamy.
         if (levelExitObject != null)
         {
-            // Aktywujemy (pokazujemy na scenie) nasz punkt wyjścia.
             levelExitObject.SetActive(true);
         }
     }
