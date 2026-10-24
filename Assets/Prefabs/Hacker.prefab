@@ -278,11 +278,12 @@ GameObject:
   m_Component:
   - component: {fileID: 822675927992218998}
   - component: {fileID: 3421435008584892514}
-  - component: {fileID: 1884450836235975226}
   - component: {fileID: 6201302831980311650}
   - component: {fileID: 8184337347784767190}
   - component: {fileID: 4444550555559606429}
   - component: {fileID: 3718768681772914108}
+  - component: {fileID: 8689164116860342968}
+  - component: {fileID: 9058287079594667745}
   m_Layer: 6
   m_Name: Hacker
   m_TagString: Player
@@ -324,7 +325,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 948136fa676f29a42aac80b0a80378a6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -332,11 +333,69 @@ Rigidbody2D:
     serializedVersion: 2
     m_Bits: 0
   m_Interpolate: 0
-  m_SleepingMode: 1
+  m_SleepingMode: 0
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!61 &1884450836235975226
-BoxCollider2D:
+--- !u!114 &6201302831980311650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3542488617131107827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0d1953825e7ea746bd3c7d8c298a9d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  speed: 10
+  animator: {fileID: 0}
+--- !u!114 &8184337347784767190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3542488617131107827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26a22bd1498f7d04e84f9cb891d425f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
+  bulletPrefab: {fileID: 5701676676790029276, guid: 4813a5f8c1da777499acdd4114fc72c2, type: 3}
+  firePoint: {fileID: 526233829476890277}
+  bulletForce: 20
+  fireRate: 0.2
+--- !u!114 &4444550555559606429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3542488617131107827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 646c75b212c0d9f498268baec0443b50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  maxHealth: 5
+  healthBarFill: {fileID: 6320505892799510203}
+--- !u!114 &3718768681772914108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3542488617131107827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ede039c6ead3ab844bed2e62c5501cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
+  deadZone: 0.1
+  aimPivot: {fileID: 8128378967068488398}
+--- !u!58 &8689164116860342968
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -370,18 +429,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
---- !u!114 &6201302831980311650
+  m_Radius: 0.5
+--- !u!114 &9058287079594667745
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -390,56 +439,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3542488617131107827}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c0d1953825e7ea746bd3c7d8c298a9d5, type: 3}
+  m_Script: {fileID: 11500000, guid: b8c1bb4f335a9464e9f8400eab7a9598, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
---- !u!114 &8184337347784767190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3542488617131107827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 26a22bd1498f7d04e84f9cb891d425f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  bulletPrefab: {fileID: 5701676676790029276, guid: 4813a5f8c1da777499acdd4114fc72c2, type: 3}
-  firePoint: {fileID: 526233829476890277}
-  bulletForce: 20
-  fireRate: 0.2
---- !u!114 &4444550555559606429
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3542488617131107827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 646c75b212c0d9f498268baec0443b50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 3
-  healthBarFill: {fileID: 6320505892799510203}
-  gameOverManager: {fileID: 0}
---- !u!114 &3718768681772914108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3542488617131107827}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ede039c6ead3ab844bed2e62c5501cca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
-  deadZone: 0.1
-  aimPivot: {fileID: 8128378967068488398}
-  bodyGraphic: {fileID: 6186683805210520278}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  hasCard: 0
+  collectedDataPackets: 0
 --- !u!1 &5728402384264534625
 GameObject:
   m_ObjectHideFlags: 0

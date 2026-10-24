@@ -275,10 +275,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 988f5e29592db9148a14055d7e29cd51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBakteria
-  speed: 1.5
+  speed: 8
   stoppingDistance: 10
   retreatDistance: 4
-  fireRate: 2
+  fireRate: 1
   bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 2519409692974314755}
 --- !u!114 &1935453935116828952
