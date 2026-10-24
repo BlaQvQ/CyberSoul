@@ -5,7 +5,7 @@ using TMPro;
 public class SystemIntegrityTimer : MonoBehaviour
 {
     [Header("Parametry Systemu")]
-    public float timeLimitSeconds = 300f;
+    public float timeLimitSeconds = 600f;
     public string hubSceneName = "Hub";
 
     [Header("Interfejs (UI)")]

@@ -20,6 +20,9 @@ public class InventoryUIManager : MonoBehaviour
     public GameObject inventoryPanel;
     public TextMeshProUGUI dataPacketText;
 
+    [Header("Status Karty Dostępu")]
+    public TextMeshProUGUI keycardStatusText;
+
     [Header("Inspekcja Danych (Zakończenie 4)")]
     public TextMeshProUGUI dataStatusText;
 
@@ -51,7 +54,7 @@ public class InventoryUIManager : MonoBehaviour
         }
     }
 
-    private void SwitchInvWindow()
+    public void SwitchInvWindow()
     {
         isInventoryOpen = !isInventoryOpen;
         if (inventoryPanel != null) inventoryPanel.SetActive(isInventoryOpen);
@@ -66,8 +69,25 @@ public class InventoryUIManager : MonoBehaviour
 
     public void UpdateUI()
     {
-        if (playerInventory != null && dataPacketText != null)
-            dataPacketText.text = "Zabezpieczone dane: " + playerInventory.collectedDataPackets;
+        if (playerInventory != null)
+        {
+            if (dataPacketText != null)
+            {
+                dataPacketText.text = "Zabezpieczone dane: " + playerInventory.collectedDataPackets;
+            }
+
+            if (keycardStatusText != null)
+            {
+                if (playerInventory.hasCard)
+                {
+                    keycardStatusText.text = "Karta dostępu: <color=green>ZDOBYTA</color>";
+                }
+                else
+                {
+                    keycardStatusText.text = "Karta dostępu: <color=white>Brak</color>";
+                }
+            }
+        }
 
         RefreshListText();
     }
@@ -90,7 +110,7 @@ public class InventoryUIManager : MonoBehaviour
 
         if (st == PacketStatus.None)
         {
-            DisplayTxt("<color=#888888>Brak nośnika. Nie zdobyłeś jeszcze tej paczki danych.</color>");
+            DisplayTxt("<color=white>Brak nośnika. Nie zdobyłeś jeszcze tej paczki danych.</color>");
             RefreshListText();
             return;
         }
@@ -99,10 +119,14 @@ public class InventoryUIManager : MonoBehaviour
         {
             float roll = Random.Range(0f, 100f);
 
-            // 15% szans na uszkodzenie pliku przy próbie odczytu
             if (roll <= 15f)
             {
+                // Trwała korupcja pliku w bieżącej sesji
                 CheckpointManager.Instance.packetStatuses[idx] = PacketStatus.Corrupted;
+
+                // NOWE: Trwała korupcja pliku w twardym zapisie checkpointa (blokada nadużywania śmierci)
+                CheckpointManager.Instance.savedPacketStatuses[idx] = PacketStatus.Corrupted;
+
                 Debug.Log($"Paczka {idx + 1} uległa uszkodzeniu podczas próby dekodowania!");
                 DisplayTxt("<color=red><b>[AWARIA SYSTEMU]</b>\nW trakcie naruszania zabezpieczeń plik uległ uszkodzeniu!</color>");
             }
@@ -125,7 +149,7 @@ public class InventoryUIManager : MonoBehaviour
                     }
                     else
                     {
-                        DisplayTxt("<color=#888888>[PLIK PUSTY]</color>");
+                        DisplayTxt("<color=white>[PLIK PUSTY]</color>");
                     }
                 }
             }
@@ -173,7 +197,7 @@ public class InventoryUIManager : MonoBehaviour
             switch (st)
             {
                 case PacketStatus.None:
-                    label = "<color=#888888>brak paczki</color>";
+                    label = "<color=white>brak paczki</color>";
                     break;
                 case PacketStatus.Clean:
                     label = "<color=green>Nieuszkodzona</color>";
@@ -183,7 +207,7 @@ public class InventoryUIManager : MonoBehaviour
                     break;
             }
 
-            strBuilder.AppendLine($"paczka{i + 1} - {label}");
+            strBuilder.AppendLine($"Paczka {i + 1} - {label}");
         }
 
         dataStatusText.text = strBuilder.ToString();

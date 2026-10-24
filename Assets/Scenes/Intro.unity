@@ -184,11 +184,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 44.75
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 36
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -254,7 +254,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -137}
-  m_SizeDelta: {x: 600, y: 50}
+  m_SizeDelta: {x: 1000, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &787168456
 GameObject:
@@ -392,6 +392,16 @@ MonoBehaviour:
   - "\u017Byczymy udanej pracy"
   - "Praca to wolno\u015B\u0107. R\xF3wno\u015B\u0107 to braterstwo. Mi\u0142o\u015B\u0107
     to lojalno\u015B\u0107."
+  - "System wprowadzania \u2014 instrukcja\nPoruszanie si\u0119: W, A, S, D\nInterakcje:
+    E lub wej\u015Bcie w odpowiedni obiekt\nWalka: Mysz (celowanie) + Lewy Przycisk
+    Myszy (strza\u0142)\nEkwipunek: I oraz mo\u017Cliwo\u015B\u0107 dekodowania danych.\n\nProcedura
+    startowa: Podejd\u017A  do krzes\u0142a za biurkiem -> Klikaj\u0105c w przycisk
+    \"Arbotica\" wchodzisz do korporacyjnej aplikacji zapoznaj\u0105c si\u0119 ze
+    szczeg\xF3\u0142ami misji do wykonania -> Przechodzisz za pomoc\u0105 drzwi do
+    prosektorium gdzie klikasz w odpowiedni numer panelu i  po chwili przesunie si\u0119
+    krzes\u0142o netrunnerskie do odpowiadaj\u0105cemu misji panelu -> Kliknij na
+    fotel netrunnerski rozpoczynaj\u0105c misj\u0119 -> Po zako\u0144czeniu pozioimu
+    przechodzisz znowu do swoje biurka oddaj\u0105c zlecenie do korporacyjnej aplikacji. "
   nextSceneName: Hub
 --- !u!1 &937402156
 GameObject:

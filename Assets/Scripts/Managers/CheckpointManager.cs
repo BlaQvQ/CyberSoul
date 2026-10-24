@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public enum PacketStatus
 {
@@ -13,9 +12,16 @@ public class CheckpointManager : MonoBehaviour
     [Header("Stan Misji")]
     public bool isMissionActive = false;
 
-    [Header("Ekwipunek Globalny")]
-    public int savedDataPackets = 0;
+    [Header("Bieżący Ekwipunek (Globalny)")]
+    public bool hasCard = false;
     public PacketStatus[] packetStatuses = new PacketStatus[5];
+
+    [Header("Zapisany Ekwipunek (Pamięć Checkpointa)")]
+    public bool savedHasCard = false;
+
+    // PRZYWRÓCONA NAZWA ZMIENNEJ: Zabezpiecza inne skrypty przed błędami
+    public int savedDataPackets = 0;
+    public PacketStatus[] savedPacketStatuses = new PacketStatus[5];
 
     public static CheckpointManager Instance;
 
@@ -50,6 +56,20 @@ public class CheckpointManager : MonoBehaviour
     {
         lastCheckpointPosition = pos;
         hasCheckpoint = true;
+
+        savedHasCard = hasCard;
+        for (int i = 0; i < packetStatuses.Length; i++)
+        {
+            savedPacketStatuses[i] = packetStatuses[i];
+        }
+
+        // NOWY KOD: Użycie FindFirstObjectByType zamiast FindObjectOfType w celu usunięcia ostrzeżeń
+        PlayerInventory inv = Object.FindFirstObjectByType<PlayerInventory>();
+        if (inv != null)
+        {
+            savedDataPackets = inv.collectedDataPackets;
+        }
+
         Debug.Log("Checkpoint zapisany na pozycji: " + pos);
     }
 
@@ -58,6 +78,38 @@ public class CheckpointManager : MonoBehaviour
         if (hasCheckpoint && plr != null)
         {
             plr.transform.position = lastCheckpointPosition;
+
+            hasCard = savedHasCard;
+            for (int i = 0; i < packetStatuses.Length; i++)
+            {
+                packetStatuses[i] = savedPacketStatuses[i];
+            }
+
+            PlayerInventory inv = plr.GetComponent<PlayerInventory>();
+            if (inv != null)
+            {
+                inv.hasCard = savedHasCard;
+                inv.collectedDataPackets = savedDataPackets;
+            }
+
+            // NOWY KOD: Użycie FindObjectsByType w celu usunięcia ostrzeżeń
+            KeyCard[] cards = Object.FindObjectsByType<KeyCard>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (KeyCard card in cards)
+            {
+                if (!savedHasCard) card.gameObject.SetActive(true);
+            }
+
+            NeuralDataPacket[] packets = Object.FindObjectsByType<NeuralDataPacket>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (NeuralDataPacket packet in packets)
+            {
+                if (packet.packetIndex >= 0 && packet.packetIndex < savedPacketStatuses.Length)
+                {
+                    if (savedPacketStatuses[packet.packetIndex] == PacketStatus.None)
+                    {
+                        packet.gameObject.SetActive(true);
+                    }
+                }
+            }
         }
     }
 

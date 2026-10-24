@@ -2,21 +2,32 @@ using UnityEngine;
 
 public class KeyCard : MonoBehaviour
 {
+    void Start()
+    {
+        // Karta sprawdza TYLKO twardy zapis z checkpointa. Ignoruje stan bieżący, 
+        // dzięki czemu zawsze pojawi się na mapie, jeśli gra nie została w porę zapisana.
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.savedHasCard)
+        {
+            gameObject.SetActive(false);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        // Sprawdzamy, czy obiekt, który wszedł w kartę, ma tag "Player"
         if (other.CompareTag("Player"))
         {
-            // Szukamy komponentu PlayerInventory na Hakerze
             PlayerInventory inventory = other.GetComponent<PlayerInventory>();
 
             if (inventory != null)
             {
-                // Zaznaczamy w ekwipunku, że gracz ma kartę
                 inventory.hasCard = true;
 
-                // Niszczymy obiekt karty ze sceny (znika z mapy)
-                Destroy(gameObject);
+                if (CheckpointManager.Instance != null)
+                {
+                    CheckpointManager.Instance.hasCard = true;
+                }
+
+                gameObject.SetActive(false);
             }
         }
     }

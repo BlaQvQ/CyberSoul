@@ -11,8 +11,19 @@ public class NetrunnerChairInteraction : MonoBehaviour
     [Header("Punkt Powrotu")]
     public Transform returnSpawnPoint;
 
+    [Header("Interfejs (UI)")]
+    public GameObject promptText;
+
     private bool plrNear = false;
     private bool loadingLevel = false;
+
+    // Nowa zmienna blokująca fotel do czasu przyjazdu
+    [HideInInspector] public bool isChairReady = false;
+
+    void Start()
+    {
+        if (promptText != null) promptText.SetActive(false);
+    }
 
     void Update()
     {
@@ -20,11 +31,15 @@ public class NetrunnerChairInteraction : MonoBehaviour
         {
             if (CheckpointManager.Instance != null && CheckpointManager.Instance.isMissionActive)
             {
-                StartCoroutine(StartJackIn());
-            }
-            else
-            {
-                Debug.Log("Brak aktywnego zlecenia. Fotel jest zablokowany.");
+                if (isChairReady) // Wymagamy, aby fotel podjechał na miejsce
+                {
+                    if (promptText != null) promptText.SetActive(false);
+                    StartCoroutine(StartJackIn());
+                }
+                else
+                {
+                    Debug.Log("Fotel nie jest gotowy! Użyj odpowiedniego panelu.");
+                }
             }
         }
     }
@@ -46,13 +61,31 @@ public class NetrunnerChairInteraction : MonoBehaviour
         SceneManager.LoadScene(levelToLoad);
     }
 
+    // Ta funkcja pozwala panelowi wymusić pokazanie [E], 
+    // jeśli gracz stoi obok fotela w momencie jego przyjazdu
+    public void RefreshPrompt()
+    {
+        if (plrNear && CheckpointManager.Instance != null && CheckpointManager.Instance.isMissionActive && !loadingLevel && isChairReady)
+        {
+            if (promptText != null) promptText.SetActive(true);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D col)
     {
-        if (col.CompareTag("Player")) plrNear = true;
+        if (col.CompareTag("Player"))
+        {
+            plrNear = true;
+            RefreshPrompt(); // Zamiast powielać kod, wywołujemy nową funkcję
+        }
     }
 
     private void OnTriggerExit2D(Collider2D col)
     {
-        if (col.CompareTag("Player")) plrNear = false;
+        if (col.CompareTag("Player"))
+        {
+            plrNear = false;
+            if (promptText != null) promptText.SetActive(false);
+        }
     }
 }
