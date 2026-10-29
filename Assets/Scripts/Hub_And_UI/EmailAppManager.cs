@@ -3,57 +3,67 @@ using UnityEngine.SceneManagement;
 
 public class EmailAppManager : MonoBehaviour
 {
-    [Header("Aplikacja Poczty")]
+    [Header("Aplikacja poczty")]
     public GameObject emailPanel;
-    public GameObject notificationIcon;
-
-    void OnEnable()
-    {
-        if (emailPanel != null) emailPanel.SetActive(false);
-
-        if (CheckpointManager.Instance != null &&
-            CheckpointManager.Instance.isMissionActive &&
-            CheckpointManager.Instance.waitingForRebelDecision &&
-            SceneManager.GetActiveScene().name == "Hub")
-        {
-            if (notificationIcon != null) notificationIcon.SetActive(true);
-        }
-        else
-        {
-            if (notificationIcon != null) notificationIcon.SetActive(false);
-        }
-    }
+    public GameObject notification;
 
     public void OpenEmailApp()
     {
-        if (notificationIcon != null && notificationIcon.activeSelf)
+        if(notification==null || !notification.activeSelf)
         {
-            if (emailPanel != null) emailPanel.SetActive(true);
-            notificationIcon.SetActive(false);
+            return;
+        }
+        if(emailPanel!=null)
+        {
+            emailPanel.SetActive(true);
+        }
+        notification.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        if (emailPanel != null)
+        {
+            emailPanel.SetActive(false);
+        }
+        CheckpointManager checkpointManager = CheckpointManager.Instance;
+        if (checkpointManager != null && checkpointManager.isMissionActive && checkpointManager.waitingForOrganizationDecision && SceneManager.GetActiveScene().name == "Hub")
+        {
+            if (notification != null)
+            {
+                notification.SetActive(true);
+            }
         }
         else
         {
-            Debug.Log("Skrzynka odbiorcza jest pusta.");
+            if (notification != null)
+            {
+                notification.SetActive(false);
+            }
         }
     }
 
-    public void AcceptRebelOffer()
+    private void AnswerOrganization(bool agree)
     {
-        if (CheckpointManager.Instance != null)
+        if(CheckpointManager.Instance!=null)
         {
-            CheckpointManager.Instance.acceptedRebelOffer = true;
-            CheckpointManager.Instance.waitingForRebelDecision = false;
+            CheckpointManager.Instance.acceptedOrganizationOffer =agree;
+            CheckpointManager.Instance.waitingForOrganizationDecision=false;
         }
-        if (emailPanel != null) emailPanel.SetActive(false);
+
+        if(emailPanel!=null)
+        {
+            emailPanel.SetActive(false);
+        }
     }
 
-    public void DeclineRebelOffer()
+    public void AcceptOrganizationOffer()
     {
-        if (CheckpointManager.Instance != null)
-        {
-            CheckpointManager.Instance.acceptedRebelOffer = false;
-            CheckpointManager.Instance.waitingForRebelDecision = false;
-        }
-        if (emailPanel != null) emailPanel.SetActive(false);
+        AnswerOrganization(true);
+    }
+
+    public void RejectOrganizationOffer()
+    {
+        AnswerOrganization(false);
     }
 }

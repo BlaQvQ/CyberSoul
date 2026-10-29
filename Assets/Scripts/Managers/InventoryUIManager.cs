@@ -1,70 +1,70 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 using System.Text;
-
-[System.Serializable]
-public struct FileContent
-{
-    [TextArea(3, 5)]
-    [Tooltip("Wpisz tu tekst, jeśli paczka ma być dokumentem tekstowym.")]
-    public string textData;
-
-    [Tooltip("Przeciągnij tu grafikę, jeśli paczka ma być obrazkiem/zdjęciem.")]
-    public Sprite imageData;
-}
+using TMPro;
 
 public class InventoryUIManager : MonoBehaviour
 {
-    [Header("Elementy Interfejsu")]
+    [Header("EkwipunekUI")]
     public GameObject inventoryPanel;
     public TextMeshProUGUI dataPacketText;
 
-    [Header("Status Karty Dostępu")]
-    public TextMeshProUGUI keycardStatusText;
+    [Header("Karta klucz do terminala")]
+    public TextMeshProUGUI keyCardBridgeStatusText;
 
-    [Header("Inspekcja Danych (Zakończenie 4)")]
-    public TextMeshProUGUI dataStatusText;
+    [Header("Stan dyskietki")]
+    public TextMeshProUGUI dataPacketStatusText;
 
-    [Header("Podgląd Treści Paczki (Pop-up)")]
+    [Header("Podgląd zawartości dyskietek")]
     public GameObject filePreviewPanel;
-    public TextMeshProUGUI previewText;
+    public TextMeshProUGUI filePreviewText;
     public Image previewImage;
 
-    [Header("Zawartość Fabularna (5 Paczek)")]
-    public FileContent[] decodedFiles = new FileContent[5];
+    [Header("Treść dyskietek")]
+    public FileContent[] openedFiles = new FileContent[5];
 
-    [Header("Odnośnik do Danych")]
+    [Header("Dane gracza w inventory")]
     public PlayerInventory playerInventory;
 
-    public static bool isInventoryOpen = false;
+    public static bool isInventoryOpen=false;
+    public const float DestroyChancePercent=15f;
 
-    void Start()
+    private void Start()
     {
-        if (inventoryPanel != null) inventoryPanel.SetActive(false);
-        if (filePreviewPanel != null) filePreviewPanel.SetActive(false);
-        isInventoryOpen = false;
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.I))
+        if(inventoryPanel!=null)
         {
-            SwitchInvWindow();
+            inventoryPanel.SetActive(false);
         }
-    }
-
-    public void SwitchInvWindow()
-    {
-        isInventoryOpen = !isInventoryOpen;
-        if (inventoryPanel != null) inventoryPanel.SetActive(isInventoryOpen);
-
-        if (!isInventoryOpen && filePreviewPanel != null)
+        if(filePreviewPanel!=null)
         {
             filePreviewPanel.SetActive(false);
         }
+        isInventoryOpen =false;
+    }
 
-        if (isInventoryOpen) UpdateUI();
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.I))
+        {
+            SwitchInventoryInWindow();
+        }
+    }
+
+    public void SwitchInventoryInWindow()
+    {
+        isInventoryOpen = !isInventoryOpen;
+        if(inventoryPanel!=null)
+        {
+            inventoryPanel.SetActive(isInventoryOpen);
+        }
+        if(isInventoryOpen)
+        {
+            UpdateUI();
+        }
+        else if(filePreviewPanel!=null)
+        {
+            filePreviewPanel.SetActive(false);
+        }
     }
 
     public void UpdateUI()
@@ -75,141 +75,123 @@ public class InventoryUIManager : MonoBehaviour
             {
                 dataPacketText.text = "Zabezpieczone dane: " + playerInventory.collectedDataPackets;
             }
-
-            if (keycardStatusText != null)
+            if (keyCardBridgeStatusText != null)
             {
-                if (playerInventory.hasCard)
+                string cardStateColor = "<color=white>Brak</color>";
+                if (playerInventory.hasBridgeKeyCard)
                 {
-                    keycardStatusText.text = "Karta dostępu: <color=green>ZDOBYTA</color>";
+                    cardStateColor = "<color=green>ZDOBYTA</color>";
                 }
-                else
-                {
-                    keycardStatusText.text = "Karta dostępu: <color=white>Brak</color>";
-                }
+                keyCardBridgeStatusText.text = "Karta dostępu: " + cardStateColor;
             }
         }
-
-        RefreshListText();
+        RefreshStatusListPacket();
     }
 
-    public void InspectDataFile(int idx)
+    public void RefreshStatusListPacket()
     {
-        if (CheckpointManager.Instance == null) return;
-        if (idx < 0 || idx >= CheckpointManager.Instance.packetStatuses.Length) return;
-
-        PacketStatus st = CheckpointManager.Instance.packetStatuses[idx];
-
-        if (filePreviewPanel != null) filePreviewPanel.SetActive(true);
-
-        if (st == PacketStatus.Corrupted)
+        if(dataPacketStatusText!=null && CheckpointManager.Instance!=null)
         {
-            DisplayTxt("<color=red><b>[BŁĄD ODCZYTU]</b>\nPlik uległ korupcji danych. Odzyskanie informacji jest niemożliwe!</color>");
-            RefreshListText();
+            PacketStatus[] pckStatuses = CheckpointManager.Instance.packetStatuses;
+            StringBuilder sb = new StringBuilder();
+            sb.AppendLine("<b>Status:</b>");
+            for(int i=0;i<pckStatuses.Length;i++)
+            {
+                sb.AppendLine($"Dyskietka {i + 1} - {StatusLabel(pckStatuses[i])}");
+            }
+            dataPacketStatusText.text = sb.ToString();
+        }
+    }
+
+    private static string StatusLabel(PacketStatus status)
+    {
+        switch(status)
+        {
+            case PacketStatus.Clean: return "<color=green>Nieuszkodzona</color>";
+            case PacketStatus.Corrupted: return "<color=red>Uszkodzona</color>";
+            default: return "<color=white>brak</color>";
+        }
+    }
+
+    public void CheckDataFile(int index)
+    {
+        CheckpointManager checkpointManager = CheckpointManager.Instance;
+        if(checkpointManager==null || index<0 || index>=checkpointManager.packetStatuses.Length)
+        {
             return;
         }
-
-        if (st == PacketStatus.None)
+        if(filePreviewPanel!=null)
         {
-            DisplayTxt("<color=white>Brak nośnika. Nie zdobyłeś jeszcze tej paczki danych.</color>");
-            RefreshListText();
+            filePreviewPanel.SetActive(true);
+        }
+        switch(checkpointManager.packetStatuses[index])
+        {
+            case PacketStatus.Corrupted: ShowText("<color=red><b>BŁĄD ODCZYTU</b>\nDysk uległ uszkodzeniu. Nie można odczytać danych!</color>");  break;
+            case PacketStatus.None: ShowText("<color=white>Brak dyskietki.</color>"); break;
+            case PacketStatus.Clean: TryDecodePacket(checkpointManager, index); break;
+        }
+        RefreshStatusListPacket();
+    }
+
+    private void ShowText(string text)
+    {
+        if(filePreviewText!=null)
+        {
+            filePreviewText.gameObject.SetActive(true);
+            filePreviewText.text = text;
+        }
+        if (previewImage!=null)
+        {
+            previewImage.gameObject.SetActive(false);
+        }
+    }
+
+    private void TryDecodePacket(CheckpointManager checkpointManager, int index)
+    {
+        if(Random.Range(0f, 100f) <= DestroyChancePercent)
+        {
+            checkpointManager.packetStatuses[index] =PacketStatus.Corrupted;
+            checkpointManager.savedPacketStatuses[index]=PacketStatus.Corrupted;
+            ShowText("<color=red><b>AWARIA SYSTEMU</b>\nW trakcie łamania zabezpieczeń plik uległ uszkodzeniu!</color>");
             return;
         }
-
-        if (st == PacketStatus.Clean)
+        if(index>=openedFiles.Length)
         {
-            float roll = Random.Range(0f, 100f);
-
-            if (roll <= 15f)
-            {
-                // Trwała korupcja pliku w bieżącej sesji
-                CheckpointManager.Instance.packetStatuses[idx] = PacketStatus.Corrupted;
-
-                // NOWE: Trwała korupcja pliku w twardym zapisie checkpointa (blokada nadużywania śmierci)
-                CheckpointManager.Instance.savedPacketStatuses[idx] = PacketStatus.Corrupted;
-
-                Debug.Log($"Paczka {idx + 1} uległa uszkodzeniu podczas próby dekodowania!");
-                DisplayTxt("<color=red><b>[AWARIA SYSTEMU]</b>\nW trakcie naruszania zabezpieczeń plik uległ uszkodzeniu!</color>");
-            }
-            else
-            {
-                Debug.Log($"Paczka {idx + 1} odszyfrowana pomyślnie.");
-
-                if (idx < decodedFiles.Length)
-                {
-                    string fileTxt = decodedFiles[idx].textData;
-                    Sprite fileImg = decodedFiles[idx].imageData;
-
-                    if (fileImg != null)
-                    {
-                        DisplayImg(fileImg);
-                    }
-                    else if (!string.IsNullOrEmpty(fileTxt))
-                    {
-                        DisplayTxt(fileTxt);
-                    }
-                    else
-                    {
-                        DisplayTxt("<color=white>[PLIK PUSTY]</color>");
-                    }
-                }
-            }
-            RefreshListText();
+            return;
+        }
+        FileContent fileContent = openedFiles[index];
+        if (fileContent.image != null)
+        {
+            ShowImage(fileContent.image);
+        }
+        else if(!string.IsNullOrEmpty(fileContent.textData))
+        {
+            ShowText(fileContent.textData);
+        }
+        else
+        {
+            ShowText("<color=white>PLIK JEST PUSTY</color>");
         }
     }
 
-    private void DisplayTxt(string msg)
+    private void ShowImage(Sprite sprite)
     {
-        if (previewText != null)
+        if(filePreviewText!=null)
         {
-            previewText.gameObject.SetActive(true);
-            previewText.text = msg;
+            filePreviewText.gameObject.SetActive(false);
         }
-        if (previewImage != null) previewImage.gameObject.SetActive(false);
-    }
-
-    private void DisplayImg(Sprite sp)
-    {
-        if (previewText != null) previewText.gameObject.SetActive(false);
-        if (previewImage != null)
+        if(previewImage!=null)
         {
             previewImage.gameObject.SetActive(true);
-            previewImage.sprite = sp;
+            previewImage.sprite=sprite;
         }
     }
 
-    public void CloseFilePreview()
+    public void ClosePreviewFile()
     {
-        if (filePreviewPanel != null) filePreviewPanel.SetActive(false);
-    }
-
-    private void RefreshListText()
-    {
-        if (dataStatusText == null || CheckpointManager.Instance == null) return;
-
-        StringBuilder strBuilder = new StringBuilder();
-        strBuilder.AppendLine("<b>Status:</b>");
-
-        for (int i = 0; i < CheckpointManager.Instance.packetStatuses.Length; i++)
+        if (filePreviewPanel != null)
         {
-            PacketStatus st = CheckpointManager.Instance.packetStatuses[i];
-            string label = "";
-
-            switch (st)
-            {
-                case PacketStatus.None:
-                    label = "<color=white>brak paczki</color>";
-                    break;
-                case PacketStatus.Clean:
-                    label = "<color=green>Nieuszkodzona</color>";
-                    break;
-                case PacketStatus.Corrupted:
-                    label = "<color=red>Uszkodzona</color>";
-                    break;
-            }
-
-            strBuilder.AppendLine($"Paczka {i + 1} - {label}");
+            filePreviewPanel.SetActive(false);
         }
-
-        dataStatusText.text = strBuilder.ToString();
     }
 }

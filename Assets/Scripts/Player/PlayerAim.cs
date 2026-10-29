@@ -5,36 +5,36 @@ public class PlayerAim : MonoBehaviour
     private Camera cam;
     public float deadZone = 0.1f;
 
-    [Header("Elementy do obracania")]
+    [Header("Obrót celownika")]
     public Transform aimPivot;
 
-    void Start()
+    private void Start()
     {
         cam = Camera.main;
     }
 
-    void Update()
+    private void Update()
     {
-        if (PauseMenu.isPaused) return;
-        if (InventoryUIManager.isInventoryOpen) return;
-
-        Vector3 mouseScreen = Input.mousePosition;
-        Vector3 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);
-
-        mouseWorld.z = 0f;
-        Vector3 myPos = transform.position;
-        myPos.z = 0f;
-
-        float dist = Vector3.Distance(mouseWorld, myPos);
-
-        if (dist > deadZone)
+        if(!(PauseMenu.isPaused || InventoryUIManager.isInventoryOpen))
         {
-            Vector3 dir = mouseWorld - transform.position;
-            float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            Vector3 mouseScreen = Input.mousePosition;
+            Vector3 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);
 
-            if (aimPivot != null)
+            mouseWorld.z = 0f;
+            Vector3 myPosition = transform.position;
+            myPosition.z = 0f;
+
+            float distance = Vector3.Distance(mouseWorld, myPosition);
+
+            if(distance > deadZone)
             {
-                aimPivot.rotation = Quaternion.Euler(0, 0, ang);
+                Vector3 direction = mouseWorld - myPosition;
+                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+                if(aimPivot != null)
+                {
+                    aimPivot.rotation = Quaternion.Euler(0f, 0f, angle);
+                }
             }
         }
     }

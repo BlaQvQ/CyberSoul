@@ -2,47 +2,46 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float speed = 5f;
+    public float moveSpeed = 5f;
 
-    private Rigidbody2D body;
+    private Rigidbody2D rgBody;
     private Vector2 moveInput;
 
-    [Header("Animacja")]
+    [Header("Animacja ruchu")]
     public Animator animator;
 
-    void Start()
+    private void Start()
     {
-        body = GetComponent<Rigidbody2D>();
+        rgBody = GetComponent<Rigidbody2D>();
     }
 
-    void Update()
+    private void Update()
     {
-        if (PauseMenu.isPaused || InventoryUIManager.isInventoryOpen)
+        if(PauseMenu.isPaused || InventoryUIManager.isInventoryOpen)
         {
             moveInput = Vector2.zero;
-
-            if (animator != null) animator.SetFloat("Predkosc", 0f);
+            if(animator != null)
+            {
+                animator.SetFloat("Speed", 0f);
+            }
             return;
         }
 
-        moveInput.x = Input.GetAxisRaw("Horizontal");
-        moveInput.y = Input.GetAxisRaw("Vertical");
-        moveInput = moveInput.normalized;
-
-        if (animator != null)
+        moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+        if(animator != null)
         {
-            animator.SetFloat("Predkosc", moveInput.sqrMagnitude);
-
-            if (moveInput.sqrMagnitude > 0)
+            animator.SetFloat("Speed", moveInput.sqrMagnitude);
+            if(moveInput.sqrMagnitude > 0)
             {
-                animator.SetFloat("KierunekX", moveInput.x);
-                animator.SetFloat("KierunekY", moveInput.y);
+                animator.SetFloat("DirectionX", moveInput.x);
+                animator.SetFloat("DirectionY", moveInput.y);
             }
         }
     }
 
     private void FixedUpdate()
     {
-        body.linearVelocity = moveInput * speed;
+        rgBody.linearVelocity = moveInput * moveSpeed;
     }
+
 }

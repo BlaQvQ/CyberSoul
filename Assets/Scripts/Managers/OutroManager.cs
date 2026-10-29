@@ -1,91 +1,88 @@
 using UnityEngine;
-using TMPro;
 using UnityEngine.SceneManagement;
+using TMPro;
 
-public class OutroManager : MonoBehaviour
+public class OutroManager : MonoBehaviour   
 {
-    [Header("UI")]
+    [Header("UI - Outro")]
+    public GameObject image;
     public TextMeshProUGUI outroText;
-    public GameObject imageToHide;
-    public string mainMenuSceneName = "MainMenu";
+    public string mainMenuScene="MainMenu";
 
-    [Header("Zakończenie 1: Złoty Pracownik")]
-    [TextArea(3, 5)] public string[] ending1Pages;
+    [Header("Zakończenie 1: Wzorowy pracownik")]
+    [TextArea(3,5)] public string[] ending1;
 
     [Header("Zakończenie 2: Degradacja")]
-    [TextArea(3, 5)] public string[] ending2Pages;
+    [TextArea(3, 5)] public string[] ending2;
 
-    [Header("Zakończenie 3: Zdrada / Wirus")]
-    [TextArea(3, 5)] public string[] ending3Pages;
+    [Header("Zakończenie 3: Zdrada")]
+    [TextArea(3,5)] public string[] ending3;
 
-    [Header("Zakończenie 4: Czyszczenie")]
-    [TextArea(3, 5)] public string[] ending4Pages;
+    [Header("Zakończenie 4: Reset umysłu")]
+    [TextArea(3,5)] public string[] ending4;
 
-    [Header("Podziękowania (Napis Końcowy)")]
-    [TextArea(3, 5)]
-    public string creditsText = "Dziękuję za zagranie w moją grę!\n\n~ Twórca";
+    [Header("Napis końcowy")]
+    public string endingText="Dziękuję za poświęcony czas w mojej grze!\n\n~ BlaQ";
 
-    private string[] activePages;
-    private int pageIdx = 0;
-    private bool creditsOn = false;
+    private string[] pages;
+    private int currentPage=0;
+    private bool showingEnding;
 
-    void Start()
+    private void Start()
     {
-        int endId = 1;
-
-        if (CheckpointManager.Instance != null)
+        int ending=1;
+        if(CheckpointManager.Instance!=null)
         {
-            endId = CheckpointManager.Instance.achievedEnding;
+            ending = CheckpointManager.Instance.achievedEnding;
         }
 
-        if (endId == 1) activePages = ending1Pages;
-        else if (endId == 2) activePages = ending2Pages;
-        else if (endId == 3) activePages = ending3Pages;
-        else if (endId == 4) activePages = ending4Pages;
-        else activePages = ending1Pages;
-
-        if (activePages.Length > 0 && outroText != null)
+        switch(ending)
         {
-            outroText.text = activePages[0];
+            case 2: pages = ending2; break;
+            case 3: pages = ending3; break;
+            case 4: pages = ending4; break;
+            default: pages = ending1; break;
         }
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if(pages.Length>0 && outroText!=null)
         {
-            NextSlide();
+            outroText.text = pages[0];
         }
     }
 
-    private void NextSlide()
+    private void Update()
     {
-        if (creditsOn)
+        if(Input.GetKeyDown(KeyCode.Space))
         {
-            SceneManager.LoadScene(mainMenuSceneName);
+            NextPage();
+        }
+    }
+
+    private void NextPage()
+    {
+        if(showingEnding)
+        {
+            SceneManager.LoadScene(mainMenuScene);
             return;
         }
-
-        pageIdx++;
-
-        if (pageIdx < activePages.Length)
+        currentPage++;
+        if (currentPage < pages.Length)
         {
-            outroText.text = activePages[pageIdx];
-        }
-        else
-        {
-            creditsOn = true;
-            outroText.text = creditsText;
-
-            if (imageToHide != null)
-            {
-                imageToHide.SetActive(false);
-            }
-
             if (outroText != null)
             {
-                outroText.alignment = TextAlignmentOptions.Center;
+                outroText.text = pages[currentPage];
             }
+            return;
+        }
+        showingEnding = true;
+        if(image!=null)
+        {
+            image.SetActive(false);
+        }
+
+        if(outroText!=null)
+        {
+            outroText.text = endingText;
+            outroText.alignment = TextAlignmentOptions.Center;
         }
     }
 }

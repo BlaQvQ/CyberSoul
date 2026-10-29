@@ -2,33 +2,29 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float damage = 1f;
-    public float lifeTime = 3f;
-
-    void Start()
+    public float damage = 1;
+    public float lifetime = 5;
+    private void Start()
     {
-        Destroy(gameObject, lifeTime);
+        Destroy(gameObject, lifetime);
     }
-
-    void OnCollisionEnter2D(Collision2D col)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (col.gameObject.CompareTag("Enemy"))
+        if(collision.gameObject.CompareTag("Enemy"))
         {
-            EnemyHealth enHp = col.gameObject.GetComponent<EnemyHealth>();
-            if (enHp != null)
+            Vector2 knockbackDirection = (collision.transform.position - transform.position).normalized;
+            BossHealth bossHealth = collision.gameObject.GetComponent<BossHealth>();
+            if(bossHealth != null)
             {
-                Vector2 kbDir = (col.transform.position - transform.position).normalized;
-                enHp.TakeDamage(damage, kbDir, 10f);
+                bossHealth.TakeDamage(damage);
             }
 
-            BossHealth bossHp = col.gameObject.GetComponent<BossHealth>();
-            if (bossHp != null)
+            EnemyHealth enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            if(enemyHealth != null)
             {
-                Vector2 kbDir = (col.transform.position - transform.position).normalized;
-                bossHp.TakeDamage(damage, kbDir, 0f);
+                enemyHealth.TakeDamage(damage, knockbackDirection, 10f);
             }
         }
-
         Destroy(gameObject);
     }
 }

@@ -1,89 +1,85 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class DoorTeleport : MonoBehaviour
 {
-    [Header("Miejsce docelowe (drugie drzwi)")]
+    [Header("Miejsce pojawienia się w drugich drzwiach")]
     public Transform destination;
 
     [Header("Kamery")]
-    public GameObject virtualCamera;
+    public GameObject cameraMachine;
 
-    [Header("Efekt Przejścia")]
+    [Header("Przejscie do nastepnych drzwi")]
     public CanvasGroup fadeScreen;
-    public float fadeSpeed = 2f;
+    public float fadeSpeed=2f;
 
-    private bool plrInTrigger = false;
-    private GameObject plrObj;
-    private bool busy = false;
+    private GameObject playerObj;
+    private bool isTeleport;
+    private bool playerInsideDoor;
 
-    void Update()
+    private void Update()
     {
-        if (plrInTrigger && Input.GetKeyDown(KeyCode.E) && !busy)
+        if(playerInsideDoor && !isTeleport && Input.GetKeyDown(KeyCode.E) && 
+            destination!=null && fadeScreen!=null)
         {
-            if (destination != null && fadeScreen != null)
-            {
-                StartCoroutine(DoTeleport());
-            }
+            StartCoroutine(Teleport());
         }
     }
 
-    private IEnumerator DoTeleport()
+    private IEnumerator Teleport()
     {
-        busy = true;
-
-        // Ściemnianie ekranu
-        while (fadeScreen.alpha < 1f)
+        isTeleport=true;
+        yield return Fade(1f);
+        playerObj.transform.position =destination.position;
+        MoveToDestination(Camera.main.transform);
+        if(cameraMachine!=null)
         {
-            fadeScreen.alpha += Time.deltaTime * fadeSpeed;
-            yield return null;
+            MoveToDestination(cameraMachine.transform);
         }
 
-        fadeScreen.alpha = 1f;
-
-        // Przeniesienie gracza i kamery w punkt docelowy
-        plrObj.transform.position = destination.position;
-        Camera.main.transform.position = new Vector3(destination.position.x, destination.position.y, Camera.main.transform.position.z);
-
-        if (virtualCamera != null)
-        {
-            virtualCamera.transform.position = new Vector3(destination.position.x, destination.position.y, virtualCamera.transform.position.z);
-        }
-
-        // Odczekanie kilku klatek na aktualizację granic kamery Cinemachine
-        for (int f = 0; f < 5; f++)
+        for(int i=0;i<5;i++)
         {
             yield return new WaitForEndOfFrame();
         }
-
         yield return new WaitForSeconds(0.1f);
+        yield return Fade(0f);
+        isTeleport=false;
+    }
 
-        // Rozjaśnianie ekranu
-        while (fadeScreen.alpha > 0f)
+    private void MoveToDestination(Transform tran)
+    {
+        tran.position = new Vector3(destination.position.x, destination.position.y, tran.position.z);
+    }
+
+    private IEnumerator Fade(float value)
+    {
+        while (!Mathf.Approximately(fadeScreen.alpha, value))
         {
-            fadeScreen.alpha -= Time.deltaTime * fadeSpeed;
+            fadeScreen.alpha = Mathf.MoveTowards(fadeScreen.alpha, value, Time.deltaTime * fadeSpeed);
             yield return null;
         }
-
-        fadeScreen.alpha = 0f;
-        busy = false;
     }
 
-    private void OnTriggerEnter2D(Collider2D col)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(!collider.CompareTag("Player"))
         {
-            plrInTrigger = true;
-            plrObj = col.gameObject;
+            return;
         }
+        playerInsideDoor=true;
+        playerObj = collider.gameObject;
     }
 
-    private void OnTriggerExit2D(Collider2D col)
+    private void OnTriggerExit2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(!collider.CompareTag("Player"))
         {
-            plrInTrigger = false;
-            if (!busy) plrObj = null;
+            return;
+        }
+        playerInsideDoor=false;
+        if(!isTeleport)
+        {
+            playerObj = null;
         }
     }
 }

@@ -2,38 +2,38 @@ using UnityEngine;
 
 public class KillZone : MonoBehaviour
 {
-    public bool isLethal = true;
-    private PlayerHealth plrInside = null;
+    public bool isDeadly=true; 
+    private PlayerHealth playerInside;
 
     private void Update()
     {
-        if (plrInside != null && isLethal)
+        if(playerInside!= null && isDeadly)
         {
-            plrInside.TakeDamage(999);
+            playerInside.TakeDamage(999);
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D col)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(collider.CompareTag("Player"))
         {
-            plrInside = col.GetComponent<PlayerHealth>();
+            playerInside = collider.GetComponent<PlayerHealth>();
         }
     }
 
-    private void OnTriggerStay2D(Collider2D col)
+    private void OnTriggerExit2D(Collider2D collider)
     {
-        if (col.CompareTag("Player") && plrInside == null)
-        {
-            plrInside = col.GetComponent<PlayerHealth>();
-        }
+        if(collider.CompareTag("Player"))
+        { 
+            playerInside=null;
+        } 
     }
 
-    private void OnTriggerExit2D(Collider2D col)
+    private void OnTriggerStay2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(playerInside==null && collider.CompareTag("Player"))
         {
-            plrInside = null;
+            playerInside=collider.GetComponent<PlayerHealth>();
         }
     }
 }

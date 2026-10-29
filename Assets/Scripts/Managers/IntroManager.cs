@@ -4,48 +4,47 @@ using TMPro;
 
 public class IntroManager : MonoBehaviour
 {
-    [Header("Elementy UI")]
+    [Header("UI story text")]
     public TextMeshProUGUI storyText;
 
-    [Header("Ustawienia Fabuły")]
+    [Header("Fabuła gry")]
     [TextArea(3, 5)]
     public string[] storyPages;
 
-    [Header("Przejście Dalej")]
-    public string nextSceneName = "Hub";
+    [Header("Następna scena")]
+    public string nextScene = "Hub";
 
-    private int pageIdx = 0;
+    private int currentPage=0;
 
-    void Start()
+    private void Start()
     {
-        if (storyPages.Length > 0 && storyText != null)
-        {
-            storyText.text = storyPages[pageIdx];
+        ShowPage();
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Space)) 
+        { 
+            NextPage(); 
         }
     }
 
-    void Update()
+    private void ShowPage()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
+        if(storyText!=null && currentPage<storyPages.Length)
         {
-            NextPage();
+            storyText.text=storyPages[currentPage];
         }
     }
 
     private void NextPage()
     {
-        pageIdx++;
-
-        if (pageIdx < storyPages.Length)
+        currentPage++;
+        if(currentPage>=storyPages.Length)
         {
-            if (storyText != null)
-            {
-                storyText.text = storyPages[pageIdx];
-            }
+            SceneManager.LoadScene(nextScene);
+            return;
         }
-        else
-        {
-            SceneManager.LoadScene(nextSceneName);
-        }
+        ShowPage();
     }
 }

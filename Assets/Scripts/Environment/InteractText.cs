@@ -1,39 +1,35 @@
 using UnityEngine;
-
 public class InteractText : MonoBehaviour
 {
-    [Header("Przypisz tutaj tekst [E]")]
-    public GameObject promptText; // Zmienna przechowująca referencję do Twojego napisu
+    [Header("Napis [E]")]
+    public GameObject promptTextE;
 
-    void Start()
+    private void Start()
     {
-        // Ta funkcja wykonuje się raz na początku gry.
-        // Upewniamy się, że obiekt tekstu jest przypisany, a następnie go wyłączamy (ukrywamy).
-        if (promptText != null)
+        SetPrompt(false);
+    }
+
+    private void SetPrompt(bool visible)
+    {
+        if(promptTextE != null)
         {
-            promptText.SetActive(false);
+            promptTextE.SetActive(visible);
         }
     }
 
-    // Ta funkcja uruchamia się automatycznie, gdy jakikolwiek obiekt wejdzie w strefę kolidera (Triggera)
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        // Sprawdzamy, czy obiekt, który wszedł w strefę, ma tag "Player" (czyli czy to nasz Haker)
-        if (collision.CompareTag("Player"))
+        if(collider.CompareTag("Player"))
         {
-            // Jeśli to gracz, włączamy widoczność tekstu [E]
-            if (promptText != null) promptText.SetActive(true);
+            SetPrompt(true);
         }
     }
 
-    // Ta funkcja uruchamia się, gdy obiekt opuści strefę kolidera (Triggera)
-    private void OnTriggerExit2D(Collider2D collision)
+    private void OnTriggerExit2D(Collider2D collider)
     {
-        // Sprawdzamy, czy strefę opuścił gracz
-        if (collision.CompareTag("Player"))
+        if(collider.CompareTag("Player"))
         {
-            // Jeśli tak, ponownie ukrywamy tekst [E]
-            if (promptText != null) promptText.SetActive(false);
+            SetPrompt(false);
         }
     }
 }

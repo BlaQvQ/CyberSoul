@@ -2,24 +2,23 @@ using UnityEngine;
 
 public class EnemyFollow : MonoBehaviour
 {
-    public float speed = 2f;
-    private Transform plr;
+    public float movementSpeed = 2f;
+    private Transform playerTransform;
 
-    void Start()
+    private void Start()
     {
-        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
-
-        if (pObj != null)
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if(playerObj != null)
         {
-            plr = pObj.transform;
+            playerTransform = playerObj.transform;
         }
     }
 
-    void Update()
+    private void Update()
     {
-        if (plr == null) return;
-
-        // Przesuwanie obiektu bezpośrednio w kierunku gracza
-        transform.position = Vector2.MoveTowards(transform.position, plr.position, speed * Time.deltaTime);
+        if(playerTransform != null)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, movementSpeed * Time.deltaTime);
+        }
     }
 }

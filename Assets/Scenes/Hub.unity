@@ -281,12 +281,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12ee4274fff736c4baaf5fc3fab40654, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CorporateMissionManager
-  mainTerminal: {fileID: 1287468279}
+  terminal: {fileID: 1287468279}
   missionOfferPanel: {fileID: 278241388}
-  submitDataButton: {fileID: 829854915}
+  submitButton: {fileID: 829854915}
   successMessagePanel: {fileID: 856044246}
-  demotionMessagePanel: {fileID: 1609752798}
-  criticalWarningPanel: {fileID: 1967458341}
+  degradationMessagePanel: {fileID: 1609752798}
+  criticalMessagePanel: {fileID: 1967458341}
   corruptionMessagePanel: {fileID: 712479901}
 --- !u!4 &79960920
 Transform:
@@ -395,6 +395,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1286971111841018263, guid: 1ba1861bf58165b4ebd6276c9b1a1c30, type: 3}
+      propertyPath: pauseMenuObjUI
+      value: 
+      objectReference: {fileID: 926655604}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1567,7 +1571,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ab84bb99b1f46f4fa612f1c19a152c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CorporateTerminalOS
-  corporateMissionWindow: {fileID: 1445557729}
+  corporateScreenMission: {fileID: 1445557729}
   buttonAccept: {fileID: 278241388}
   buttonSubmit: {fileID: 829854915}
 --- !u!1 &436826410
@@ -2513,14 +2517,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
   isMissionActive: 0
-  savedDataPackets: 0
+  hasBridgeKeyCard: 0
   packetStatuses: 0000000000000000000000000000000000000000
-  bossDefeated: 0
-  acceptedRebelOffer: 0
+  savedHasBridgeKeyCard: 0
+  savedDataPackets: 0
+  savedPacketStatuses: 0000000000000000000000000000000000000000
+  acceptedOrganizationOffer: 0
+  waitingForOrganizationDecision: 0
   achievedEnding: 0
-  waitingForRebelDecision: 0
+  bossDefeated: 0
   lastCheckpointPosition: {x: 0, y: 0}
   hasCheckpoint: 0
+  levelCompleted: 0
   isReturningFromMission: 0
   hubReturnPosition: {x: 0, y: 0}
   chairReturnPosition: {x: 0, y: 0, z: 0}
@@ -3167,7 +3175,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 368755722}
         m_TargetAssemblyTypeName: CorporateTerminalOS, Assembly-CSharp
-        m_MethodName: LaunchCorporateApp
+        m_MethodName: StartCorporationApp
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10203,6 +10211,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 822906492}
   m_SourcePrefab: {fileID: 100100000, guid: b5970d90f603cc145a4637cf8489b970, type: 3}
+--- !u!1 &926655604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2065863341750467240, guid: 1ba1861bf58165b4ebd6276c9b1a1c30, type: 3}
+  m_PrefabInstance: {fileID: 142851633}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &943444596
 GameObject:
   m_ObjectHideFlags: 0
@@ -20163,11 +20176,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd91bc47d57862b4581cfea13398c01b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NetrunnerChairInteraction
-  levelToLoad: Level_1
+  loadLevel: Level_1
   connectionDelay: 1.5
-  returnSpawnPoint: {fileID: 1461224165}
+  returnToSpawnPoint: {fileID: 0}
   promptText: {fileID: 1181473739}
-  isChairReady: 0
+  chairReady: 0
 --- !u!1 &1224060223
 GameObject:
   m_ObjectHideFlags: 0
@@ -20818,7 +20831,7 @@ MonoBehaviour:
   corporateSystemInterface: {fileID: 368755717}
   panelDesktop: {fileID: 1484230200}
   panelCorporateApp: {fileID: 1445557729}
-  hackerMovementScript: {fileID: 1650121855}
+  hackerMovementManage: {fileID: 1650121855}
 --- !u!114 &1287468280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20831,7 +20844,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44fdd4e69faed8942bf791a89017feb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractText
-  promptText: {fileID: 1547409239}
+  promptTextE: {fileID: 1547409239}
 --- !u!1 &1289307853
 GameObject:
   m_ObjectHideFlags: 0
@@ -21176,7 +21189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EmailAppManager
   emailPanel: {fileID: 2024104147}
-  notificationIcon: {fileID: 680776671}
+  notification: {fileID: 680776671}
 --- !u!1 &1516580996
 GameObject:
   m_ObjectHideFlags: 0
@@ -21647,10 +21660,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 574f2f75fc403c14d8845cb017f56744, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MorguePanelInteraction
-  missionManager: {fileID: 79960919}
   netrunnerChair: {fileID: 1188101048}
-  chairMoveSpeed: 5
-  chairOffsetX: 2
+  corporateMissionManager: {fileID: 79960919}
+  chairMovementSpeed: 5
+  chairPlace: 2
   promptText: {fileID: 1046858660}
 --- !u!1 &1609752798
 GameObject:
@@ -22801,7 +22814,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorTeleport
   destination: {fileID: 1870298729}
-  virtualCamera: {fileID: 822906488}
+  cameraMachine: {fileID: 822906488}
   fadeScreen: {fileID: 1678994347}
   fadeSpeed: 2
 --- !u!1 &1870298726
@@ -22956,7 +22969,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorTeleport
   destination: {fileID: 1853100314}
-  virtualCamera: {fileID: 822906488}
+  cameraMachine: {fileID: 822906488}
   fadeScreen: {fileID: 1678994347}
   fadeSpeed: 2
 --- !u!1 &1877426871

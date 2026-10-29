@@ -2,39 +2,41 @@ using UnityEngine;
 
 public class NeuralDataPacket : MonoBehaviour
 {
-    [Header("Ustawienia Paczki")]
+    [Header("Dyskietka - numer dyskietki")]
     public int packetIndex = 0;
 
-    void Start()
+    private void Start()
     {
-        // Analogicznie do klucza - paczka uzależnia swoje zniknięcie wyłącznie 
-        // od niepodważalnego, zapisanego postępu misji, naprawiając konflikt startowy.
-        if (CheckpointManager.Instance != null && packetIndex >= 0 && packetIndex < CheckpointManager.Instance.savedPacketStatuses.Length)
+        CheckpointManager manager = CheckpointManager.Instance;
+        if(manager!=null && IndexValid(manager.savedPacketStatuses) &&
+            manager.savedPacketStatuses[packetIndex] != PacketStatus.None)
         {
-            if (CheckpointManager.Instance.savedPacketStatuses[packetIndex] != PacketStatus.None)
-            {
-                gameObject.SetActive(false);
-            }
+            gameObject.SetActive(false);
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D col)
+    private bool IndexValid(PacketStatus[] statuses)
     {
-        if (col.CompareTag("Player"))
+        return packetIndex >= 0 && packetIndex < statuses.Length;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collider)
+    {
+        if(!collider.CompareTag("Player"))
         {
-            PlayerInventory inv = col.GetComponent<PlayerInventory>();
-
-            if (inv != null)
-            {
-                inv.AddDataPacket();
-
-                if (CheckpointManager.Instance != null && packetIndex >= 0 && packetIndex < CheckpointManager.Instance.packetStatuses.Length)
-                {
-                    CheckpointManager.Instance.packetStatuses[packetIndex] = PacketStatus.Clean;
-                }
-
-                gameObject.SetActive(false);
-            }
+            return;
         }
+        if(!collider.TryGetComponent(out PlayerInventory inventory))
+        {
+            return;
+        }
+
+        inventory.AddDataPacket();
+        CheckpointManager manager = CheckpointManager.Instance;
+        if (manager != null && IndexValid(manager.packetStatuses))
+        {
+            manager.packetStatuses[packetIndex] = PacketStatus.Clean;
+        }
+        gameObject.SetActive(false);
     }
 }

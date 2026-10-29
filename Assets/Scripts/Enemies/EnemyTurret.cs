@@ -2,48 +2,39 @@ using UnityEngine;
 
 public class EnemyTurret : MonoBehaviour
 {
-    [Header("Ustawienia Ataku")]
-    public GameObject bulletPrefab;
+    [Header("Ustawienia ataku wieżyczki")]
     public Transform firePoint;
-    public Transform turretHead;
-    public float fireRate = 1.5f;
+    public Transform turretHeadGun;
+    public GameObject bulletPrefab;
     public float attackRange = 10f;
+    public float fireRate = 1.5f;
 
-    private float shotTimer = 0f;
-    private Transform plr;
+    private Transform player;
+    private float nextTimeToShoot;
 
-    void Start()
+    private void Start()
     {
-        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
-        if (pObj != null)
+        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
+        if(playerObject != null)
         {
-            plr = pObj.transform;
+            player = playerObject.transform;
         }
     }
 
-    void Update()
+    private void Update()
     {
-        if (plr == null) return;
-
-        float dist = Vector2.Distance(transform.position, plr.position);
-
-        if (dist <= attackRange)
+        if(player == null || Vector2.Distance(transform.position, player.position) > attackRange)
         {
-            // Obracamy samą głowicę wieżyczki w stronę gracza
-            Vector2 dir = plr.position - turretHead.position;
-            float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-            turretHead.rotation = Quaternion.Euler(0, 0, ang);
-
-            if (Time.time >= shotTimer)
-            {
-                Fire();
-                shotTimer = Time.time + fireRate;
-            }
+            return;
         }
-    }
 
-    void Fire()
-    {
-        Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+         Vector2 toPlayer = player.position - turretHeadGun.position;
+         turretHeadGun.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg);
+         if (Time.time >= nextTimeToShoot)
+         {
+             Instantiate(bulletPrefab, firePoint.position, turretHeadGun.rotation);
+             nextTimeToShoot = Time.time + fireRate;
+         }
+
     }
 }

@@ -2,33 +2,28 @@ using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
-    [Header("Wizualia (opcjonalnie)")]
     public SpriteRenderer spriteRenderer;
     public Sprite activeSprite;
+    public Transform spawnPoint;
 
-    [Header("Gdzie odrodzić gracza? (Opcjonalnie)")]
-    public Transform customSpawnPoint;
-
-    private bool triggered = false;
-
-    void OnTriggerEnter2D(Collider2D col)
+    void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(!collider.CompareTag("Player"))
         {
-            if (CheckpointManager.Instance != null)
+            return;
+        }
+        if(CheckpointManager.Instance!=null)
+        {
+            Vector2 respawnPosition = transform.position;
+            if(spawnPoint!=null)
             {
-                Vector2 pos = customSpawnPoint != null ? customSpawnPoint.position : transform.position;
-                CheckpointManager.Instance.SetCheckpoint(pos);
+                respawnPosition = spawnPoint.position;
             }
-
-            triggered = true;
-
-            if (spriteRenderer != null && activeSprite != null)
-            {
-                spriteRenderer.sprite = activeSprite;
-            }
-
-            Debug.Log("Ostatni aktywny checkpoint nadpisany!");
+            CheckpointManager.Instance.SetCheckpoint(respawnPosition);
+        }
+        if(activeSprite!=null && spriteRenderer != null)
+        {
+            spriteRenderer.sprite=activeSprite;
         }
     }
 }

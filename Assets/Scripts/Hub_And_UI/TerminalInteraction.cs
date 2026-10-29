@@ -2,63 +2,60 @@ using UnityEngine;
 
 public class TerminalInteraction : MonoBehaviour
 {
-    [Header("Główny ekran systemu korporacyjnego")]
     public GameObject corporateSystemInterface;
-
-    [Header("Wymuszanie Pulpitu po starcie")]
     public GameObject panelDesktop;
     public GameObject panelCorporateApp;
+    public MonoBehaviour hackerMovementManage;
+    private bool playerNear;
 
-    [Header("Sterowanie Hakera (Do zablokowania)")]
-    public MonoBehaviour hackerMovementScript;
-
-    private bool canUseTerm = false;
-
-    void Update()
+    private void Update()
     {
-        if (canUseTerm && Input.GetKeyDown(KeyCode.E))
+        if(!playerNear || !Input.GetKeyDown(KeyCode.E) || corporateSystemInterface==null)
         {
-            if (corporateSystemInterface != null)
-            {
-                corporateSystemInterface.SetActive(true);
+            return;
+        }
 
-                if (panelDesktop != null) panelDesktop.SetActive(true);
-                if (panelCorporateApp != null) panelCorporateApp.SetActive(false);
-
-                if (hackerMovementScript != null)
-                {
-                    hackerMovementScript.enabled = false;
-                }
-            }
+        corporateSystemInterface.SetActive(true);
+        if(panelDesktop!=null)
+        {
+            panelDesktop.SetActive(true);
+        }
+        if(panelCorporateApp!=null)
+        {
+            panelCorporateApp.SetActive(false);
+        }
+        if(hackerMovementManage!=null)
+        {
+            hackerMovementManage.enabled =false;
         }
     }
 
     public void DisconnectFromSystem()
     {
-        if (corporateSystemInterface != null)
+        if(corporateSystemInterface==null)
         {
-            corporateSystemInterface.SetActive(false);
-
-            if (hackerMovementScript != null)
-            {
-                hackerMovementScript.enabled = true;
-            }
+            return;
+        }
+        corporateSystemInterface.SetActive(false);
+        if(hackerMovementManage!=null)
+        {
+            hackerMovementManage.enabled = true;
         }
     }
 
-    void OnTriggerEnter2D(Collider2D col)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(collider.CompareTag("Player"))
         {
-            canUseTerm = true;
+            playerNear =true;
         }
     }
 
-    void OnTriggerExit2D(Collider2D col)
+    private void OnTriggerExit2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(collider.CompareTag("Player"))
         {
-            canUseTerm = false;
+            playerNear =false;
         }
     }
 }

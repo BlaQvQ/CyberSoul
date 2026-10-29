@@ -1,100 +1,90 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class MorguePanelInteraction : MonoBehaviour
 {
-    [Header("Powiązania Systemowe")]
-    public CorporateMissionManager missionManager;
     public Transform netrunnerChair;
-    public float chairMoveSpeed = 5f;
-
-    [Header("Ustawienia Parkowania")]
-    public float chairOffsetX = 2f;
-
-    [Header("Interfejs (UI)")]
+    public CorporateMissionManager corporateMissionManager;
+    public float chairMovementSpeed = 5f;
+    public float chairPlace =2f;
     public GameObject promptText;
+    private bool playerInRange=false;
+    private bool chairInMoving = false;
+    private bool panelUsed = false;
 
-    private bool plrInRange = false;
-    private bool chairBusy = false;
-
-    // Nowa zmienna, dzięki której panel użyjemy tylko raz
-    private bool isPanelUsed = false;
-
-    void Start()
+    private void Start()
     {
-        if (promptText != null) promptText.SetActive(false);
-    }
-
-    void Update()
-    {
-        // Sprawdzamy dodatkowo !isPanelUsed
-        if (plrInRange && Input.GetKeyDown(KeyCode.E) && !chairBusy && !isPanelUsed)
+        if(promptText!=null)
         {
-            if (missionManager != null && CheckpointManager.Instance.isMissionActive)
-            {
-                isPanelUsed = true; // Zaznaczamy, że panel został użyty
-                if (promptText != null) promptText.SetActive(false);
-
-                StartCoroutine(SlideChairRoutine());
-            }
+            promptText.SetActive(false);
         }
     }
 
-    private IEnumerator SlideChairRoutine()
+    private void Update()
     {
-        chairBusy = true;
-
-        Vector3 destPos = new Vector3(
-            transform.position.x + chairOffsetX,
-            netrunnerChair.position.y,
-            netrunnerChair.position.z
-        );
-
-        while (Vector3.Distance(netrunnerChair.position, destPos) > 0.01f)
+        if (!playerInRange || chairInMoving || panelUsed || !Input.GetKeyDown(KeyCode.E))
         {
-            netrunnerChair.position = Vector3.MoveTowards(
-                netrunnerChair.position,
-                destPos,
-                chairMoveSpeed * Time.deltaTime
-            );
+            return;
+        }
+        if(corporateMissionManager==null || !MissionActive())
+        {
+            return;
+        }
+        panelUsed = true;
+        if(promptText!=null)
+        {
+            promptText.SetActive(false);
+        }
+        StartCoroutine(MoveChair());
+    }
+
+    private static bool MissionActive()
+    {
+        return CheckpointManager.Instance!=null && CheckpointManager.Instance.isMissionActive;
+    }
+
+    private IEnumerator MoveChair()
+    {
+        chairInMoving = true;
+        Vector3 place = new Vector3(transform.position.x + chairPlace, netrunnerChair.position.y, netrunnerChair.position.z);
+        while(Vector3.Distance(netrunnerChair.position, place)>0.01f)
+        {
+            netrunnerChair.position = Vector3.MoveTowards(netrunnerChair.position, place, chairMovementSpeed * Time.deltaTime);
             yield return null;
         }
 
-        netrunnerChair.position = destPos;
-        chairBusy = false;
-
-        // ---- NOWA LOGIKA: Odblokowanie fotela po dojechaniu ----
-        if (netrunnerChair != null)
+        netrunnerChair.position = place;
+        chairInMoving = false;
+        if(netrunnerChair.TryGetComponent(out NetrunnerChairInteraction chair))
         {
-            NetrunnerChairInteraction chairScript = netrunnerChair.GetComponent<NetrunnerChairInteraction>();
-            if (chairScript != null)
-            {
-                chairScript.isChairReady = true; // Zezwalamy na wejście do misji
-                chairScript.RefreshPrompt(); // Jeśli gracz stoi przy fotelu, pojawia się nagle [E]
-            }
+            chair.chairReady = true;
+            chair.RefreshPrompt();
         }
     }
 
-    void OnTriggerEnter2D(Collider2D col)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(!collider.CompareTag("Player"))
         {
-            plrInRange = true;
-
-            // Pokazujemy [E] na panelu TYLKO jeśli nie był jeszcze użyty
-            if (CheckpointManager.Instance != null && CheckpointManager.Instance.isMissionActive && !chairBusy && !isPanelUsed)
-            {
-                if (promptText != null) promptText.SetActive(true);
-            }
+            return;
+        }
+        playerInRange =true;
+        if(MissionActive() && !chairInMoving && !panelUsed && promptText!=null)
+        {
+            promptText.SetActive(true);
         }
     }
 
-    void OnTriggerExit2D(Collider2D col)
+    private void OnTriggerExit2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(!collider.CompareTag("Player"))
         {
-            plrInRange = false;
-            if (promptText != null) promptText.SetActive(false);
+            return;
+        }
+        playerInRange =false;
+        if(promptText!=null)
+        {
+            promptText.SetActive(false);
         }
     }
 }

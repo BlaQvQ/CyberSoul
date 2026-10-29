@@ -1,84 +1,111 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class BridgeTerminal : MonoBehaviour
 {
-    [Header("Ustawienia Mostu i Przepaści")]
+    [Header("Most i jego ustawienia")]
     public GameObject bridgeObject;
-    public GameObject killZoneObject;
     public float timeOn = 2f;
     public float timeOff = 2f;
 
-    [Header("Interfejs (UI)")]
-    public GameObject promptText;
+    [Header("Strefa śmierci")]
+    public GameObject killZoneObject;
 
-    private bool used = false;
-    private bool plrNear = false;
-    private PlayerInventory plrInv;
-    private KillZone pitZone;
+    [Header("Tekst nad terminalem")]
+    public GameObject promptTextE;
 
-    void Start()
+    private PlayerInventory playerInventory;
+    private bool activated;
+    private bool playerNear;
+    private KillZone hole;
+
+    private void Start()
     {
-        if (bridgeObject != null) bridgeObject.SetActive(false);
-        if (promptText != null) promptText.SetActive(false);
-
-        if (killZoneObject != null)
+        if(killZoneObject!=null)
         {
             killZoneObject.SetActive(true);
-            pitZone = killZoneObject.GetComponent<KillZone>();
-
-            if (pitZone != null) pitZone.isLethal = true;
-        }
-    }
-
-    void Update()
-    {
-        if (plrNear && !used && Input.GetKeyDown(KeyCode.E))
-        {
-            if (plrInv != null && plrInv.hasCard)
+            hole = killZoneObject.GetComponent<KillZone>();
+            if(hole!=null)
             {
-                used = true;
-                if (promptText != null) promptText.SetActive(false);
-                StartCoroutine(BridgeLoop());
+                hole.isDeadly = true;
             }
         }
-    }
-
-    private void OnTriggerEnter2D(Collider2D col)
-    {
-        if (col.CompareTag("Player") && !used)
+        if (bridgeObject != null)
         {
-            plrNear = true;
-            plrInv = col.GetComponent<PlayerInventory>();
-            if (promptText != null) promptText.SetActive(true);
+            bridgeObject.SetActive(false);
+        }
+        if (promptTextE != null)
+        {
+            promptTextE.SetActive(false);
         }
     }
 
-    private void OnTriggerExit2D(Collider2D col)
+    private void Update()
     {
-        if (col.CompareTag("Player"))
+        if (!playerNear || activated || !Input.GetKeyDown(KeyCode.E))
         {
-            plrNear = false;
-            plrInv = null;
-            if (promptText != null) promptText.SetActive(false);
+            return;
         }
+        if (playerInventory == null || !playerInventory.hasBridgeKeyCard)
+        {
+            return;
+        }
+        activated = true;
+        if(promptTextE != null)
+        {
+            promptTextE.SetActive(false);
+        }
+        StartCoroutine(BridgeLoop());
     }
 
     private IEnumerator BridgeLoop()
     {
-        while (true)
+        while(true)
         {
-            // Most włączony - wyłączamy obrażenia od przepaści
-            if (bridgeObject != null) bridgeObject.SetActive(true);
-            if (pitZone != null) pitZone.isLethal = false;
-
+            SetBridge(true);
             yield return new WaitForSeconds(timeOn);
-
-            // Most wyłączony - przepaść znowu zabija
-            if (bridgeObject != null) bridgeObject.SetActive(false);
-            if (pitZone != null) pitZone.isLethal = true;
-
+            SetBridge(false);
             yield return new WaitForSeconds(timeOff);
+        }
+    }
+
+    private void SetBridge(bool use)
+    {
+        if(bridgeObject!=null)
+        {
+            bridgeObject.SetActive(use);
+        }
+        if (hole != null)
+        {
+            hole.isDeadly = !use;
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(!collision.CompareTag("Player") || activated)
+        {
+            return;
+        }
+        playerNear = true;
+        playerInventory = collision.GetComponent<PlayerInventory>();
+        if(promptTextE!=null)
+        {
+            promptTextE.SetActive(true);
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if(!collision.CompareTag("Player"))
+        {
+            return;
+        }
+        playerNear = false;
+        playerInventory = null;
+        if (promptTextE !=null)
+        {
+            promptTextE.SetActive(false);
         }
     }
 }

@@ -4,33 +4,25 @@ public class EnemyBullet : MonoBehaviour
 {
     public float speed = 10f;
     public float damage = 1f;
-    public float lifeTime = 3f;
+    public float lifeTime = 5f;
 
-    void Start()
+    private void Start()
     {
-        Rigidbody2D body = GetComponent<Rigidbody2D>();
-
-        if (body != null)
+        Rigidbody2D rgBody = GetComponent<Rigidbody2D>();
+        if (rgBody != null)
         {
-            // Nadajemy stałą prędkość do przodu względem obrotu pocisku
-            body.linearVelocity = transform.right * speed;
+            rgBody.linearVelocity = transform.right * speed;
         }
 
         Destroy(gameObject, lifeTime);
     }
 
-    void OnCollisionEnter2D(Collision2D col)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (col.gameObject.CompareTag("Player"))
+        if (collision.gameObject.CompareTag("Player") && collision.gameObject.TryGetComponent(out PlayerHealth playerHealth))
         {
-            PlayerHealth plrHp = col.gameObject.GetComponent<PlayerHealth>();
-
-            if (plrHp != null)
-            {
-                plrHp.TakeDamage(damage);
-            }
+            playerHealth.TakeDamage(damage);
         }
-
         Destroy(gameObject);
     }
 }

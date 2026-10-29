@@ -3,31 +3,28 @@ using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
+    [Header("Ekran przegranej")]
     public GameObject gameOverPanel;
+    [Header("Powrót")]
+    public string hubScene = "Hub";
 
-    [Header("Ustawienia Powrotu")]
-    public string hubSceneName = "Hub";
 
     public void ShowGameOver()
     {
-        if (gameOverPanel != null)
+        if(gameOverPanel!=null)
         {
             gameOverPanel.SetActive(true);
-            Debug.Log("SYSTEM: Panel Game Over włączony.");
         }
-
-        Time.timeScale = 0f;
+        Time.timeScale=0f; 
     }
 
     public void ReturnToHub()
     {
-        Time.timeScale = 1f;
-
-        if (CheckpointManager.Instance != null)
+        Time.timeScale=1f; 
+        if(CheckpointManager.Instance!=null)
         {
-            CheckpointManager.Instance.isReturningFromMission = true;
-        }
-
-        SceneManager.LoadScene(hubSceneName);
+            CheckpointManager.Instance.isReturningFromMission=true; 
+        }  
+        SceneManager.LoadScene(hubScene);  
     }
 }

@@ -4,51 +4,48 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int maxHealth = 3;
-    private int hp;
+    public float fullHealth = 3f;
     public Image healthBarFill;
+    private float currentHealth;
+    private bool isDead = false;
 
-    void Start()
+    private void Start()
     {
-        hp = maxHealth;
-        RefreshHpUI();
+        currentHealth = fullHealth;
+        UpdateHealthBar();
 
-        if (CheckpointManager.Instance != null)
+        if(CheckpointManager.Instance != null && CheckpointManager.Instance.hasCheckpoint)
         {
-            if (CheckpointManager.Instance.hasCheckpoint)
-            {
-                Debug.Log("Teleportuję gracza na pozycję: " + CheckpointManager.Instance.lastCheckpointPosition);
-                transform.position = CheckpointManager.Instance.lastCheckpointPosition;
-            }
+            transform.position = CheckpointManager.Instance.lastCheckpointPosition;
         }
     }
 
-    public void TakeDamage(float dmg)
+    public void TakeDamage(float damage)
     {
-        hp -= (int)dmg;
-        RefreshHpUI();
-
-        if (hp <= 0)
+        if(isDead)
         {
-            OnDeath();
+            return;
+        }
+        currentHealth -= damage;
+        UpdateHealthBar();
+
+        if(currentHealth <= 0)
+        {
+            isDead = true;
+            RespawnPlayer();
         }
     }
 
-    void RefreshHpUI()
+    void UpdateHealthBar()
     {
-        if (healthBarFill != null)
+        if(healthBarFill != null)
         {
-            healthBarFill.fillAmount = (float)hp / maxHealth;
+            healthBarFill.fillAmount = currentHealth / fullHealth;
         }
     }
 
     public void RespawnPlayer()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    void OnDeath()
-    {
-        RespawnPlayer();
     }
 }

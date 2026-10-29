@@ -1,122 +1,104 @@
+using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 public class BossCombat : MonoBehaviour
 {
-    [Header("Główne Ustawienia Ataku")]
+    [Header("Boss: Atak")]
     public Transform firePoint;
+    public float attackBossCooldown = 3f;
     public GameObject bulletPrefab;
-    public float attackCooldown = 3f;
 
-    [Header("Atak 360 Stopni")]
-    public int projectiles360 = 12;
+    [Header("Boss: Atak typu 360 stopni")]
+    public int bullets360 = 12;
 
-    [Header("Atak Wachlarzem (Shotgun)")]
-    public int projectilesShotgun = 5;
-    public float spreadAngle = 60f;
+    [Header("Boss: Atak typu shotgun")]
+    public int bulletsShotgun = 5;
+    public float shotgunShootAngle = 60f;
 
-    [Header("Rzucanie Spawnerami")]
+    [Header("Boss: Atak typu wypuszczanie spawnerów")]
     public GameObject spawnerPrefab;
-    public float spawnerCooldown = 10f;
-    public float throwSpeed = 12f;
+    public float bossSpawnerCooldown = 10f;
+    public int maxActiveBossSpawners = 2;
+    public float throwSpeedBossSpawner = 12f;
 
-    public int maxActiveSpawners = 2;
-    private List<GameObject> spawnedList = new List<GameObject>();
+    private readonly List<GameObject> activeBossSpawners = new List<GameObject>();
+    private Transform playerTransform;
+    private bool isAttacking;
 
-    private Transform plr;
-    private bool atkActive = false;
-
-    void OnEnable()
+    private void OnEnable()
     {
-        atkActive = false;
+        isAttacking=false;
 
-        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
-        if (pObj != null)
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if(playerObj!=null)
         {
-            plr = pObj.transform;
+            playerTransform = playerObj.transform;
         }
 
-        StartCoroutine(SpawnerThrowLoop());
+        StartCoroutine(ThrowBossSpawners());
     }
 
-    void Update()
+    private void Update()
     {
-        if (plr == null || atkActive) return;
-
-        StartCoroutine(DoRandomAtk());
-    }
-
-    private IEnumerator DoRandomAtk()
-    {
-        atkActive = true;
-
-        // Losujemy jeden z dwóch ataków (0 lub 1)
-        int rndAtk = Random.Range(0, 2);
-
-        if (rndAtk == 0)
+        if(playerTransform == null || isAttacking)
         {
-            ShootCircle();
+            return;
+        }
+
+        StartCoroutine(Attack());
+    }
+
+    private IEnumerator Attack()
+    {
+        isAttacking=true;
+        if(Random.Range(0, 2)==0)
+        {
+            Shoot360();
         }
         else
         {
-            ShootSpread();
+            ShootShotgun();
         }
-
-        yield return new WaitForSeconds(attackCooldown);
-        atkActive = false;
+        yield return new WaitForSeconds(attackBossCooldown);
+        isAttacking = false;
     }
 
-    private void ShootCircle()
+    private void Shoot360()
     {
-        // Wyliczamy odstęp kątowy między pociskami
-        float step = 360f / projectiles360;
-        float ang = 0f;
-
-        for (int i = 0; i < projectiles360; i++)
+        float angleSteps = 360f / bullets360;
+        for (int i = 0; i < bullets360; i++)
         {
-            Quaternion rot = Quaternion.Euler(0, 0, ang);
-            Instantiate(bulletPrefab, firePoint.position, rot);
-            ang += step;
+            Instantiate(bulletPrefab, firePoint.position, Quaternion.Euler(0, 0, angleSteps * i));
         }
     }
 
-    private void ShootSpread()
+    private void ShootShotgun()
     {
-        // Kierunek i kąt bazowy w stronę gracza
-        Vector2 dirToPlr = plr.position - firePoint.position;
-        float mainAng = Mathf.Atan2(dirToPlr.y, dirToPlr.x) * Mathf.Rad2Deg;
-        float startAng = mainAng - (spreadAngle / 2f);
-        float step = spreadAngle / Mathf.Max(1, projectilesShotgun - 1);
-
-        for (int i = 0; i < projectilesShotgun; i++)
+        Vector2 shootToPlayer = playerTransform.position - firePoint.position;
+        float baseAngle = Mathf.Atan2(shootToPlayer.y, shootToPlayer.x) * Mathf.Rad2Deg;
+        float startAngle = baseAngle-shotgunShootAngle/2f;
+        float angleSteps=shotgunShootAngle/Mathf.Max(1, bulletsShotgun - 1);
+        for(int i=0; i<bulletsShotgun; i++)
         {
-            float ang = startAng + (step * i);
-            Quaternion rot = Quaternion.Euler(0, 0, ang);
-            Instantiate(bulletPrefab, firePoint.position, rot);
+            Instantiate(bulletPrefab, firePoint.position, Quaternion.Euler(0,0,startAngle+angleSteps*i));
         }
     }
 
-    private IEnumerator SpawnerThrowLoop()
+    private IEnumerator ThrowBossSpawners()
     {
-        while (true)
+        while(true)
         {
-            yield return new WaitForSeconds(spawnerCooldown);
-
-            // Usuwamy z listy zniszczone wcześniej spawnery
-            spawnedList.RemoveAll(s => s == null);
-
-            // Rzucamy nowy spawner tylko poniżej limitu
-            if (spawnerPrefab != null && spawnedList.Count < maxActiveSpawners)
+            yield return new WaitForSeconds(bossSpawnerCooldown);
+            activeBossSpawners.RemoveAll(spawner => spawner == null);
+            if(spawnerPrefab != null && activeBossSpawners.Count<maxActiveBossSpawners)
             {
-                GameObject newSpawner = Instantiate(spawnerPrefab, firePoint.position, Quaternion.identity);
-                spawnedList.Add(newSpawner);
-
-                Rigidbody2D rb = newSpawner.GetComponent<Rigidbody2D>();
-                if (rb != null)
+                GameObject bossSpawner = Instantiate(spawnerPrefab, firePoint.position, Quaternion.identity);
+                activeBossSpawners.Add(bossSpawner);
+                if(bossSpawner.TryGetComponent(out Rigidbody2D bossSpawnerBody))
                 {
-                    Vector2 rndDir = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)).normalized;
-                    rb.linearVelocity = rndDir * throwSpeed;
+                    Vector2 direction = new Vector2(Random.Range(-1f,1f),Random.Range(-1f,1f)).normalized;
+                    bossSpawnerBody.linearVelocity=direction*throwSpeedBossSpawner;
                 }
             }
         }

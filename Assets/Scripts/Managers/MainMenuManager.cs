@@ -8,9 +8,9 @@ public class MainMenuManager : MonoBehaviour
         SceneManager.LoadScene("Intro");
     }
 
-    public void QuitGame()
+    public void QuitGame()  
     {
-        Debug.Log("Wychodzę z gry!");
+        Debug.Log("Wychodzę z gry...");
         Application.Quit();
     }
 }

@@ -3,89 +3,84 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    [Header("Interfejs pauzy")]
-    public GameObject pauseMenuUI;
+    [Header("UI pauzy")]
+    public GameObject pauseMenuObjUI;
 
-    [Header("Ustawienia scen")]
+    [Header("Sceny gry")]
     public string mainMenuSceneName = "MainMenu";
 
     public static bool isPaused = false;
 
-    // Zmienna przechowująca referencję do skryptu ekwipunku
-    private InventoryUIManager invManager;
+    private InventoryUIManager inventoryUIManager;
 
-    void Start()
+    private void Start()
     {
-        if (pauseMenuUI != null)
+        if(pauseMenuObjUI!=null) 
         {
-            pauseMenuUI.SetActive(false);
+            pauseMenuObjUI.SetActive(false);
         }
-
-        // Automatycznie szukamy menedżera ekwipunku na scenie przy starcie gry
-        invManager = Object.FindFirstObjectByType<InventoryUIManager>();
+        inventoryUIManager = Object.FindFirstObjectByType<InventoryUIManager>();
     }
 
-    void Update()
+    private void Update()
     {
-        // Wykrywamy wciśnięcie klawisza ESC
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if(!Input.GetKeyDown(KeyCode.Escape))
         {
-            // 1. Najpierw sprawdzamy, czy ekwipunek jest aktualnie otwarty
-            if (InventoryUIManager.isInventoryOpen && invManager != null)
-            {
-                // Jeśli tak, zamykamy TYLKO ekwipunek wywołując jego publiczną metodę
-                invManager.SwitchInvWindow();
-
-                // Używamy return, aby przerwać dalsze wykonywanie kodu - gra nie zostanie zapauzowana
-                return;
-            }
-
-            // 2. Jeśli ekwipunek był zamknięty, kod przechodzi dalej i normalnie obsługuje pauzę
-            if (isPaused)
-            {
-                Resume();
-            }
-            else
-            {
-                FreezeGame();
-            }
+            return;
         }
+        if(InventoryUIManager.isInventoryOpen && inventoryUIManager!=null)
+        {
+            inventoryUIManager.SwitchInventoryInWindow();
+            return;
+        }
+
+        if(isPaused)
+        {
+            Resume();
+        }
+        else
+        {
+            Pause();
+        }
+    }
+
+    private void Pause()
+    {
+        SetPaused(true);
     }
 
     public void Resume()
     {
-        if (pauseMenuUI != null)
-        {
-            pauseMenuUI.SetActive(false);
-        }
-        // Przywracamy normalny upływ czasu w grze
-        Time.timeScale = 1f;
-        isPaused = false;
+        SetPaused(false);
     }
 
-    void FreezeGame()
+    private void SetPaused(bool paused)
     {
-        if (pauseMenuUI != null)
+        if(pauseMenuObjUI!=null)
         {
-            pauseMenuUI.SetActive(true);
+            pauseMenuObjUI.SetActive(paused);
         }
-        // Zatrzymujemy czas w grze (pauza środowiska i postaci)
-        Time.timeScale = 0f;
-        isPaused = true;
+        if (paused)
+        {
+            Time.timeScale = 0f;
+        }
+        else
+        {
+            Time.timeScale = 1f;
+        }
+        isPaused = paused;
     }
 
     public void LoadMenu()
     {
-        // Zawsze upewniamy się, że po wyjściu do menu czas znów płynie normalnie
-        Time.timeScale = 1f;
+        Time.timeScale=1f;
         isPaused = false;
-
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
     public void QuitGame()
     {
-        Debug.Log("Wyłączanie gry...");
+        Debug.Log("Wyłączenie gry...");
         Application.Quit();
     }
 }

@@ -2,33 +2,31 @@ using UnityEngine;
 
 public class KeyCard : MonoBehaviour
 {
-    void Start()
+    private void Start()
     {
-        // Karta sprawdza TYLKO twardy zapis z checkpointa. Ignoruje stan bieżący, 
-        // dzięki czemu zawsze pojawi się na mapie, jeśli gra nie została w porę zapisana.
-        if (CheckpointManager.Instance != null && CheckpointManager.Instance.savedHasCard)
+        if(CheckpointManager.Instance!=null &&
+            CheckpointManager.Instance.savedHasBridgeKeyCard)
         {
             gameObject.SetActive(false);
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (other.CompareTag("Player"))
+        if(!collider.CompareTag("Player"))
         {
-            PlayerInventory inventory = other.GetComponent<PlayerInventory>();
-
-            if (inventory != null)
-            {
-                inventory.hasCard = true;
-
-                if (CheckpointManager.Instance != null)
-                {
-                    CheckpointManager.Instance.hasCard = true;
-                }
-
-                gameObject.SetActive(false);
-            }
+            return;
         }
+        if(!collider.TryGetComponent(out PlayerInventory inventory))
+        {
+            return;
+        }
+        inventory.hasBridgeKeyCard=true;
+        if(CheckpointManager.Instance!=null)
+        {
+            CheckpointManager.Instance.hasBridgeKeyCard = true;
+        }
+        gameObject.SetActive(false);
     }
+
 }

@@ -1,76 +1,68 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class RoomManager : MonoBehaviour
 {
-    [Header("Ustawienia Pokoju")]
+    [Header("Główna Soma")]
     public GameObject[] doors;
     public GameObject enemyPrefab;
     public Transform[] spawnPoints;
-    public int enemiesToSpawn = 5;
+    public int enemiesToSpawn=5;
 
-    private bool started = false;
-    private bool finished = false;
-    private List<GameObject> roomMobs = new List<GameObject>();
-
-    [Header("Zakończenie Poziomu (tylko dla ostatniego pokoju)")]
+    [Header("Wyjście z poziomu")]
     public GameObject levelExitObject;
 
-    void OnTriggerEnter2D(Collider2D col)
+    private readonly List<GameObject> aliveEnemies = new List<GameObject>();
+    private bool battleStarted;
+    private bool roomCleared;
+
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player") && !started)
+        if(collider.CompareTag("Player") && !battleStarted)
         {
             StartBattle();
         }
     }
 
-    void StartBattle()
+    private void StartBattle()
     {
-        started = true;
-
-        foreach (GameObject d in doors)
+        battleStarted = true;
+        SetDoors(true);
+        List<Transform> unusedPoints = new List<Transform>(spawnPoints);
+        int count=Mathf.Min(enemiesToSpawn,unusedPoints.Count);
+        for(int i=0;i<count;i++)
         {
-            d.SetActive(true);
-        }
-
-        List<Transform> freePoints = new List<Transform>(spawnPoints);
-
-        for (int i = 0; i < enemiesToSpawn; i++)
-        {
-            if (freePoints.Count == 0) break;
-
-            int idx = Random.Range(0, freePoints.Count);
-            Transform pt = freePoints[idx];
-            freePoints.RemoveAt(idx);
-
-            GameObject mob = Instantiate(enemyPrefab, pt.position, Quaternion.identity);
-            roomMobs.Add(mob);
+            int select=Random.Range(0,unusedPoints.Count);   
+            aliveEnemies.Add(Instantiate(enemyPrefab,unusedPoints[select].position,Quaternion.identity));
+            unusedPoints.RemoveAt(select);
         }
     }
 
-    void Update()
+    private void SetDoors(bool closed)
     {
-        if (started && !finished)
+        foreach(GameObject door in doors)
         {
-            roomMobs.RemoveAll(m => m == null);
+            door.SetActive(closed);
+        }
+    }
 
-            if (roomMobs.Count == 0)
+    private void Update()
+    {
+        if(battleStarted && !roomCleared)
+        {
+            aliveEnemies.RemoveAll(enemy => enemy==null);
+            if(aliveEnemies.Count == 0)
             {
                 OpenRoom();
             }
         }
     }
 
-    void OpenRoom()
+    private void OpenRoom()
     {
-        finished = true;
-
-        foreach (GameObject d in doors)
-        {
-            d.SetActive(false);
-        }
-
-        if (levelExitObject != null)
+        roomCleared=true;
+        SetDoors(false);
+        if(levelExitObject!=null)
         {
             levelExitObject.SetActive(true);
         }

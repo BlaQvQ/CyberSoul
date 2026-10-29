@@ -3,64 +3,54 @@ using UnityEngine.UI;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public float maxHealth = 3f;
+    public float maxHealthEnemy = 3f;
     public float damageToPlayer = 1f;
-    public bool diesOnContact = false;
-
-    private float curHp;
+    public bool diesOnCollisionWithPlayer = false;
     public Image healthBarFill;
+    private float currentHealthEnemy;
 
-    void Start()
+    private void Start()
     {
-        curHp = maxHealth;
+        currentHealthEnemy = maxHealthEnemy;
     }
 
-    public void TakeDamage(float dmg, Vector2 hitDir = default, float kb = 0f)
+    public void TakeDamage(float damageAmount, Vector2 hitDirection = default, float knockbackForce = 0f)
     {
-        curHp -= dmg;
-
+        currentHealthEnemy -= damageAmount;
         if (healthBarFill != null)
         {
-            healthBarFill.fillAmount = curHp / maxHealth;
+            healthBarFill.fillAmount = currentHealthEnemy / maxHealthEnemy;
         }
 
-        // Odrzut przy trafieniu
-        if (kb > 0f)
+        if (knockbackForce > 0f && TryGetComponent(out Rigidbody2D rgBody))
         {
-            Rigidbody2D body = GetComponent<Rigidbody2D>();
-            if (body != null)
-            {
-                body.linearVelocity = Vector2.zero;
-                body.AddForce(hitDir * kb, ForceMode2D.Impulse);
-            }
+            rgBody.linearVelocity = Vector2.zero;
+            rgBody.AddForce(hitDirection * knockbackForce, ForceMode2D.Impulse);
         }
 
-        if (curHp <= 0)
+        if (currentHealthEnemy <= 0)
         {
-            KillEnemy();
+            Die();
         }
     }
 
-    void OnCollisionEnter2D(Collision2D col)
-    {
-        if (col.gameObject.CompareTag("Player"))
-        {
-            PlayerHealth plrHp = col.gameObject.GetComponent<PlayerHealth>();
-
-            if (plrHp != null)
-            {
-                plrHp.TakeDamage(damageToPlayer);
-            }
-
-            if (diesOnContact)
-            {
-                KillEnemy();
-            }
-        }
-    }
-
-    void KillEnemy()
+    private void Die()
     {
         Destroy(gameObject);
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            if(collision.gameObject.TryGetComponent(out PlayerHealth playerHealth))
+            {
+                playerHealth.TakeDamage(damageToPlayer);
+            }
+            if(diesOnCollisionWithPlayer)
+            {
+                Die();
+            }
+        }
     }
 }

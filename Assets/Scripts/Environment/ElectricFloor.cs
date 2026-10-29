@@ -4,89 +4,70 @@ using System.Collections.Generic;
 
 public class ElectricFloor : MonoBehaviour
 {
-    [Header("Ustawienia Czasu (w sekundach)")]
-    public float idleTime = 3f;
+    [Header("Czasy faz rażenia w sekundach")]
+    public float noneShockTime = 3f;
     public float warningTime = 1f;
     public float shockTime = 2f;
 
-    [Header("Ustawienia Obrażeń")]
-    public float damage = 1f;
-    public float damageTickRate = 0.5f;
+    [Header("Obrażenia podłogi")]
+    public float damageFloor = 1f;
+    public float damageStepsShock = 0.5f;
 
-    private SpriteRenderer rend;
-    private bool activeShock = false;
+    private readonly Dictionary<Collider2D, float> nextTimeToDamage = new Dictionary<Collider2D, float>();
+    private SpriteRenderer spriteRenderer;
+    private bool isShock;
+    private static readonly Color NoneShockColor = new Color(0f,0.5f,1f,0f); 
+    private static readonly Color WarningColor = new Color(0f,0.5f,1f,0.3f);
+    private static readonly Color ShockTimeColor = new Color(0f,1f,1f,0.8f);
 
-    private Color colOff = new Color(0f, 0.5f, 1f, 0f);
-    private Color colWarn = new Color(0f, 0.5f, 1f, 0.3f);
-    private Color colOn = new Color(0f, 1f, 1f, 0.8f);
-
-    private Dictionary<Collider2D, float> dmgTimers = new Dictionary<Collider2D, float>();
-
-    void Start()
+    private void Start()
     {
-        rend = GetComponent<SpriteRenderer>();
-        rend.color = colOff;
-
-        StartCoroutine(FloorLoop());
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer.color = NoneShockColor;
+        StartCoroutine(Loop());
     }
 
-    IEnumerator FloorLoop()
+    private IEnumerator Loop()
     {
-        while (true)
+        while(true)
         {
-            // Wyłączona pułapka
-            activeShock = false;
-            rend.color = colOff;
-            yield return new WaitForSeconds(idleTime);
+            isShock=false;
+            spriteRenderer.color = NoneShockColor;
+            yield return new WaitForSeconds(noneShockTime);
 
-            // Faza ostrzeżenia
-            rend.color = colWarn;
+            spriteRenderer.color = WarningColor;
             yield return new WaitForSeconds(warningTime);
 
-            // Aktywne rażenie prądem
-            activeShock = true;
-            rend.color = colOn;
+            isShock=true;
+            spriteRenderer.color = ShockTimeColor;
             yield return new WaitForSeconds(shockTime);
         }
     }
 
-    void OnTriggerStay2D(Collider2D col)
+    private void OnTriggerStay2D(Collider2D collider)
     {
-        if (!activeShock) return;
-
-        if (!dmgTimers.ContainsKey(col))
+        if(isShock)
         {
-            dmgTimers[col] = 0f;
-        }
-
-        if (Time.time >= dmgTimers[col])
-        {
-            dmgTimers[col] = Time.time + damageTickRate;
-
-            if (col.CompareTag("Enemy"))
+            nextTimeToDamage.TryGetValue(collider, out float next);
+            if(Time.time < next)
             {
-                EnemyHealth enHp = col.GetComponent<EnemyHealth>();
-                if (enHp != null)
-                {
-                    enHp.TakeDamage(damage, Vector2.zero, 0f);
-                }
+                return;
             }
-            else if (col.CompareTag("Player"))
+
+            nextTimeToDamage[collider] = Time.time + damageStepsShock;
+            if(collider.CompareTag("Enemy") && collider.TryGetComponent(out EnemyHealth enemy))
             {
-                PlayerHealth plrHp = col.GetComponent<PlayerHealth>();
-                if (plrHp != null)
-                {
-                    plrHp.TakeDamage(damage);
-                }
+                enemy.TakeDamage(damageFloor);
+            }
+            else if(collider.CompareTag("Player") && collider.TryGetComponent(out PlayerHealth player))
+            {
+                player.TakeDamage(damageFloor);
             }
         }
     }
 
-    void OnTriggerExit2D(Collider2D col)
+    private void OnTriggerExit2D(Collider2D collider)
     {
-        if (dmgTimers.ContainsKey(col))
-        {
-            dmgTimers.Remove(col);
-        }
+        nextTimeToDamage.Remove(collider);
     }
 }

@@ -278,7 +278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
   nextSceneName: Hub
-  statsUI: {fileID: 467288497}
+  statusObjUI: {fileID: 467288497}
 --- !u!114 &2882697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -291,7 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44fdd4e69faed8942bf791a89017feb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractText
-  promptText: {fileID: 1250237346}
+  promptTextE: {fileID: 1250237346}
 --- !u!1 &64657185
 GameObject:
   m_ObjectHideFlags: 0
@@ -1162,11 +1162,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d5b8c26993f204db2084bd6c3cd78d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurret
-  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 1247590450}
-  turretHead: {fileID: 1697278070}
-  fireRate: 1.5
+  turretHeadGun: {fileID: 1697278070}
+  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   attackRange: 10
+  fireRate: 1.5
 --- !u!114 &166720861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1179,9 +1179,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 6
+  maxHealthEnemy: 3
   damageToPlayer: 1
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1142778017}
 --- !u!61 &166720862
 BoxCollider2D:
@@ -1451,9 +1451,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1452734917}
 --- !u!61 &181748705
 BoxCollider2D:
@@ -1517,12 +1517,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 1802303380}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!1 &183947688
@@ -2957,7 +2957,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 360467086}
   activeSprite: {fileID: 0}
-  customSpawnPoint: {fileID: 227920936}
+  spawnPoint: {fileID: 227920936}
 --- !u!1 &373414714
 GameObject:
   m_ObjectHideFlags: 0
@@ -3163,11 +3163,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d5b8c26993f204db2084bd6c3cd78d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurret
-  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 771163394}
-  turretHead: {fileID: 1245809856}
-  fireRate: 1.5
+  turretHeadGun: {fileID: 1245809856}
+  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   attackRange: 10
+  fireRate: 1.5
 --- !u!114 &391765873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3180,9 +3180,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 6
+  maxHealthEnemy: 3
   damageToPlayer: 1
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 444573135}
 --- !u!61 &391765874
 BoxCollider2D:
@@ -3503,7 +3503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 400692373}
   activeSprite: {fileID: 0}
-  customSpawnPoint: {fileID: 1370449465}
+  spawnPoint: {fileID: 1370449465}
 --- !u!60 &400692372
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4023,10 +4023,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BridgeTerminal
   bridgeObject: {fileID: 969090379}
-  killZoneObject: {fileID: 896102765}
   timeOn: 6
   timeOff: 1.5
-  promptText: {fileID: 430957133}
+  killZoneObject: {fileID: 896102765}
+  promptTextE: {fileID: 430957133}
 --- !u!58 &432119691
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -91818,11 +91818,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d5b8c26993f204db2084bd6c3cd78d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurret
-  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 1022428459}
-  turretHead: {fileID: 912520768}
-  fireRate: 1.5
+  turretHeadGun: {fileID: 912520768}
+  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   attackRange: 10
+  fireRate: 1.5
 --- !u!114 &650575914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -91835,9 +91835,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 6
+  maxHealthEnemy: 3
   damageToPlayer: 1
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1958724857}
 --- !u!61 &650575915
 BoxCollider2D:
@@ -96237,11 +96237,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aefd32a5fffd8744ae0d7ecdb24f0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElectricFloor
-  idleTime: 3
+  noneShockTime: 3
   warningTime: 1
   shockTime: 2
-  damage: 1
-  damageTickRate: 0.5
+  damageFloor: 1
+  damageStepsShock: 0.5
 --- !u!61 &764337494
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -96514,9 +96514,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 977589393}
 --- !u!61 &805926017
 BoxCollider2D:
@@ -96580,12 +96580,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 745876946}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!1 &807525118
@@ -97407,7 +97407,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00a1d60b550640640a7ec65d7ec4e279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillZone
-  isLethal: 1
+  isDeadly: 1
 --- !u!1 &912520767
 GameObject:
   m_ObjectHideFlags: 0
@@ -97734,7 +97734,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 940100447}
   activeSprite: {fileID: 0}
-  customSpawnPoint: {fileID: 814764594}
+  spawnPoint: {fileID: 814764594}
 --- !u!1 &959615166
 GameObject:
   m_ObjectHideFlags: 0
@@ -97765,7 +97765,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverManager
   gameOverPanel: {fileID: 607085291}
-  hubSceneName: Hub
+  hubScene: Hub
 --- !u!4 &959615168
 Transform:
   m_ObjectHideFlags: 0
@@ -156851,7 +156851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00a1d60b550640640a7ec65d7ec4e279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillZone
-  isLethal: 1
+  isDeadly: 1
 --- !u!1 &1056052922
 GameObject:
   m_ObjectHideFlags: 0
@@ -156898,11 +156898,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aefd32a5fffd8744ae0d7ecdb24f0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElectricFloor
-  idleTime: 3
+  noneShockTime: 3
   warningTime: 1
   shockTime: 2
-  damage: 1
-  damageTickRate: 0.5
+  damageFloor: 1
+  damageStepsShock: 0.5
 --- !u!61 &1056052925
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -157137,12 +157137,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 588069265}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!4 &1065468846
@@ -157233,9 +157233,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1463667924}
 --- !u!61 &1065468849
 BoxCollider2D:
@@ -157970,7 +157970,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00a1d60b550640640a7ec65d7ec4e279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KillZone
-  isLethal: 1
+  isDeadly: 1
 --- !u!1 &1197051269
 GameObject:
   m_ObjectHideFlags: 0
@@ -158213,9 +158213,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 373414716}
 --- !u!61 &1227634760
 BoxCollider2D:
@@ -158279,12 +158279,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 1370267976}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!1 &1234152453
@@ -158838,7 +158838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 1290945416}
   activeSprite: {fileID: 0}
-  customSpawnPoint: {fileID: 1270059264}
+  spawnPoint: {fileID: 1270059264}
 --- !u!60 &1290945415
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -159135,11 +159135,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d5b8c26993f204db2084bd6c3cd78d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurret
-  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 495085894}
-  turretHead: {fileID: 1832411224}
-  fireRate: 1.5
+  turretHeadGun: {fileID: 1832411224}
+  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   attackRange: 10
+  fireRate: 1.5
 --- !u!114 &1305166029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159152,9 +159152,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 6
+  maxHealthEnemy: 3
   damageToPlayer: 1
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 508412148}
 --- !u!61 &1305166030
 BoxCollider2D:
@@ -159424,9 +159424,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1066060593}
 --- !u!61 &1314653484
 BoxCollider2D:
@@ -159490,12 +159490,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 669413704}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!1 &1343371435
@@ -159544,11 +159544,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aefd32a5fffd8744ae0d7ecdb24f0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElectricFloor
-  idleTime: 3
+  noneShockTime: 3
   warningTime: 1
   shockTime: 2
-  damage: 1
-  damageTickRate: 0.5
+  damageFloor: 1
+  damageStepsShock: 0.5
 --- !u!61 &1343371438
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -160112,35 +160112,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryUIManager
   inventoryPanel: {fileID: 385035489}
   dataPacketText: {fileID: 2083103760}
-  keycardStatusText: {fileID: 1677263281}
-  dataStatusText: {fileID: 323216653}
+  keyCardBridgeStatusText: {fileID: 1677263281}
+  dataPacketStatusText: {fileID: 323216653}
   filePreviewPanel: {fileID: 1999614644}
-  previewText: {fileID: 1146431639}
+  filePreviewText: {fileID: 1146431639}
   previewImage: {fileID: 1157063744}
-  decodedFiles:
-  - textData: "- Uwierz nam, \u017Ce nie warto si\u0119 do tego wtr\u0105ca\u0107.\n-
-      Czy wy nie macie za grosz sumienia?! Nawet ty Tom?\n- Takie s\u0105 procedury.\n-
-      Sr............"
-    imageData: {fileID: 0}
-  - textData: "- Ta sprawa mo\u017Ce pogr\u0105\u017Cy\u0107 zarz\u0105d, trzeba
-      to zbada\u0107.\n- Sprawa jest bardzo delikatna. Prosimy aby\u015B zachowa\u0142a
-      wszelk\u0105 ostro\u017Cno\u015B\u0107.\n- Dam sobie rad\u0119. Nie mar...
-      si\u0119. Zaw ... sze by\u0142am ostro\u017C.... na."
-    imageData: {fileID: 0}
+  openedFiles:
   - textData: 
-    imageData: {fileID: 2102063452065244185, guid: 0e52a3c6ceffd4b4eaa8b247c921e6e5, type: 3}
-  - textData: "- ... om\xF3wimy to na nast\u0119pnym spotkaniu. Kaza\u0142em Riverowi
-      odstawi\u0107 ci\u0119 do domu.\n- Dzi\u0119ki, ale dojd\u0119 sama.\n- Sara,
-      nie wiesz w jakie ty sprawy si\u0119 pakujesz.\n- Wiem \u017Ce jeste\u015B
-      w to umoczony i kazali ci pewnie aby\u015B si\u0119 mn\u0105 zaj\u0105\u0142
-      ale wierz mi, poradz\u0119 sobie. Do zobacznia n.... pnym .... em.\n- \u017Be..j
-      Sara. "
-    imageData: {fileID: 0}
-  - textData: "- Witaj Saro, \u0142apiesz dzisiaj nasz\u0105 taryf\u0119?\n- Nie
-      dzi\u0119ki. \n- A czekaj! Mam co\u015B dla ciebie.\n- Rozdawali w kantynie
-      darmowe napoje energetyzuj\u0105ce, pomy\u015Bla\u0142em o tobie i wzi\u0105\u0142em
-      ich z kilka sztuk.\n- Dzi\u0119ki. Do zobacz...ia!\n- Mi\u0142...o wi...ru! "
-    imageData: {fileID: 0}
+    image: {fileID: 0}
+  - textData: 
+    image: {fileID: 0}
+  - textData: 
+    image: {fileID: 0}
+  - textData: 
+    image: {fileID: 0}
+  - textData: 
+    image: {fileID: 0}
   playerInventory: {fileID: 2084142762}
 --- !u!1 &1394795568
 GameObject:
@@ -160561,9 +160548,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1219602670}
 --- !u!61 &1477272063
 BoxCollider2D:
@@ -160627,12 +160614,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 499010666}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!1 &1483622926
@@ -160665,9 +160652,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffb8ab4fdb80f254d83877811c8b3ee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossArenaManager
-  arenaBarriers: {fileID: 1664306652}
   bossObject: {fileID: 1551087141}
   bossHealthUI: {fileID: 858356873}
+  arenaBarriers: {fileID: 1664306652}
 --- !u!4 &1483622928
 Transform:
   m_ObjectHideFlags: 0
@@ -161031,15 +161018,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8835e53f3743e854aaa5913f5b11c320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMovement
-  moveSpeed: 11
+  movementSpeed: 4
   stoppingDistance: 9
   retreatDistance: 7
-  dashTriggerDistance: 4
   dashSpeed: 50
   dashDuration: 0.35
+  dashTriggerDistance: 4
   dashCooldown: 2
-  avoidanceRadius: 4
-  avoidanceStrength: 3
+  avoidRadius: 2.5
+  avoidForce: 3
   spawnerLayer:
     serializedVersion: 2
     m_Bits: 1024
@@ -161056,15 +161043,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossCombat
   firePoint: {fileID: 1922089727}
+  attackBossCooldown: 3
   bulletPrefab: {fileID: 5701676676790029276, guid: 417bf17fcbfe4f94e801eeadc32a07ce, type: 3}
-  attackCooldown: 3
-  projectiles360: 24
-  projectilesShotgun: 10
-  spreadAngle: 60
+  bullets360: 12
+  bulletsShotgun: 5
+  shotgunShootAngle: 60
   spawnerPrefab: {fileID: 6764715335451036891, guid: b932dd3377393bd46802cde294a6bbf3, type: 3}
-  spawnerCooldown: 10
-  throwSpeed: 12
-  maxActiveSpawners: 2
+  bossSpawnerCooldown: 10
+  maxActiveBossSpawners: 2
+  throwSpeedBossSpawner: 12
 --- !u!114 &1551087148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161077,12 +161064,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1661f37dcd4fc7e4a9f998fd057fd2d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealth
-  maxHealth: 150
+  maxHealthBoss: 100
   healthSlider: {fileID: 858356875}
   bossHealthUI: {fileID: 858356873}
   levelExitObject: {fileID: 2882692}
   arenaDoors: {fileID: 1664306652}
-  damageToPlayer: 2
+  collisionDamageToPlayer: 2
 --- !u!1 &1554825516
 GameObject:
   m_ObjectHideFlags: 0
@@ -161540,7 +161527,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 1636283477}
   activeSprite: {fileID: 0}
-  customSpawnPoint: {fileID: 823028802}
+  spawnPoint: {fileID: 823028802}
 --- !u!60 &1636283476
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -239263,9 +239250,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 6
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 239185579}
 --- !u!61 &1745357206
 BoxCollider2D:
@@ -239329,12 +239316,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 1807730346}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!1 &1770027304
@@ -239730,11 +239717,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d5b8c26993f204db2084bd6c3cd78d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurret
-  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 841909684}
-  turretHead: {fileID: 2131086437}
-  fireRate: 1.5
+  turretHeadGun: {fileID: 2131086437}
+  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   attackRange: 10
+  fireRate: 1.5
 --- !u!114 &1806503371
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239747,9 +239734,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 6
+  maxHealthEnemy: 3
   damageToPlayer: 1
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1832604988}
 --- !u!61 &1806503372
 BoxCollider2D:
@@ -240601,11 +240588,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aefd32a5fffd8744ae0d7ecdb24f0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElectricFloor
-  idleTime: 3
+  noneShockTime: 3
   warningTime: 1
   shockTime: 2
-  damage: 1
-  damageTickRate: 0.5
+  damageFloor: 1
+  damageStepsShock: 0.5
 --- !u!61 &1891886034
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -240771,17 +240758,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
   isMissionActive: 0
-  hasCard: 0
+  hasBridgeKeyCard: 0
   packetStatuses: 0000000000000000000000000000000000000000
-  savedHasCard: 0
+  savedHasBridgeKeyCard: 0
   savedDataPackets: 0
   savedPacketStatuses: 0000000000000000000000000000000000000000
-  bossDefeated: 0
-  acceptedRebelOffer: 0
+  acceptedOrganizationOffer: 0
+  waitingForOrganizationDecision: 0
   achievedEnding: 0
-  waitingForRebelDecision: 0
+  bossDefeated: 0
+  levelLeftTime: 0
   lastCheckpointPosition: {x: 0, y: 0}
   hasCheckpoint: 0
+  levelCompleted: 0
   isReturningFromMission: 0
   hubReturnPosition: {x: 0, y: 0}
   chairReturnPosition: {x: 0, y: 0, z: 0}
@@ -241184,8 +241173,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SystemIntegrityTimer
   timeLimitSeconds: 600
-  hubSceneName: Hub
-  timerText: {fileID: 1984518571}
+  hubScene: Hub
+  clockTextTimer: {fileID: 1984518571}
   gameOverManager: {fileID: 959615167}
 --- !u!4 &1975822912
 Transform:
@@ -242715,11 +242704,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0d5b8c26993f204db2084bd6c3cd78d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurret
-  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 1161068456}
-  turretHead: {fileID: 1063490084}
-  fireRate: 1.5
+  turretHeadGun: {fileID: 1063490084}
+  bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   attackRange: 10
+  fireRate: 1.5
 --- !u!114 &2138982508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242732,9 +242721,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 6
+  maxHealthEnemy: 3
   damageToPlayer: 1
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 711592188}
 --- !u!61 &2138982509
 BoxCollider2D:
@@ -243143,11 +243132,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1286971111841018263, guid: 1ba1861bf58165b4ebd6276c9b1a1c30, type: 3}
+      propertyPath: pauseMenuObjUI
+      value: 
+      objectReference: {fileID: 8267804795217242906}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ba1861bf58165b4ebd6276c9b1a1c30, type: 3}
+--- !u!1 &8267804795217242906 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2065863341750467240, guid: 1ba1861bf58165b4ebd6276c9b1a1c30, type: 3}
+  m_PrefabInstance: {fileID: 8267804795217242905}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

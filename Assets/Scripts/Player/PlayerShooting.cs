@@ -2,37 +2,34 @@ using UnityEngine;
 
 public class PlayerShooting : MonoBehaviour
 {
-    public GameObject bulletPrefab;
     public Transform firePoint;
-    public float bulletForce = 20f;
     public float fireRate = 0.2f;
+    public float bulletForce = 20f;
+    public GameObject bulletPrefab;
 
-    private float nextShot = 0f;
+    private float nextTimeToShoot = 0f;
 
-    void Update()
+    private void Update()
     {
-        if (Time.timeScale == 0f) return;
-        if (PauseMenu.isPaused) return;
-        if (InventoryUIManager.isInventoryOpen) return;
-
-        if (Input.GetMouseButton(0))
+        if (Time.timeScale == 0f || PauseMenu.isPaused || InventoryUIManager.isInventoryOpen)
         {
-            if (Time.time >= nextShot)
-            {
-                FireProjectile();
-                nextShot = Time.time + fireRate;
-            }
+            return;
+        }
+
+        if(Input.GetMouseButton(0) && Time.time >= nextTimeToShoot)
+        {
+            Shoot();
+            nextTimeToShoot = Time.time + fireRate;
         }
     }
 
-    void FireProjectile()
+    private void Shoot()
     {
-        GameObject proj = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-        Rigidbody2D body = proj.GetComponent<Rigidbody2D>();
-
-        if (body != null)
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        Rigidbody2D rgBody = bullet.GetComponent<Rigidbody2D>();
+        if (rgBody != null)
         {
-            body.AddForce(firePoint.right * bulletForce, ForceMode2D.Impulse);
+            rgBody.AddForce(firePoint.right * bulletForce, ForceMode2D.Impulse);
         }
     }
 }

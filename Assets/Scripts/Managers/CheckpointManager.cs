@@ -9,117 +9,114 @@ public enum PacketStatus
 
 public class CheckpointManager : MonoBehaviour
 {
-    [Header("Stan Misji")]
+    public static CheckpointManager Instance;
+
+    [Header("Misja")]
     public bool isMissionActive = false;
 
-    [Header("Bieżący Ekwipunek (Globalny)")]
-    public bool hasCard = false;
+    [Header("Bieżący ekwipunek")]
+    public bool hasBridgeKeyCard = false;
     public PacketStatus[] packetStatuses = new PacketStatus[5];
 
-    [Header("Zapisany Ekwipunek (Pamięć Checkpointa)")]
-    public bool savedHasCard = false;
-
-    // PRZYWRÓCONA NAZWA ZMIENNEJ: Zabezpiecza inne skrypty przed błędami
+    [Header("Zapisany ekwipunek")]
+    public bool savedHasBridgeKeyCard = false;
     public int savedDataPackets = 0;
     public PacketStatus[] savedPacketStatuses = new PacketStatus[5];
 
-    public static CheckpointManager Instance;
-
-    [Header("Zakończenia i Wybory")]
-    public bool bossDefeated = false;
-    public bool acceptedRebelOffer = false;
+    [Header("Zakończenia i wybory")]
+    public bool acceptedOrganizationOffer = false;
+    public bool waitingForOrganizationDecision = false;
     public int achievedEnding = 0;
-    public bool waitingForRebelDecision = false;
+    public bool bossDefeated = false;
 
-    [HideInInspector]
+    public float levelLeftTime = 0f;
     public Vector2 lastCheckpointPosition;
     public bool hasCheckpoint = false;
-
+    public bool levelCompleted = false;
     public bool isReturningFromMission = false;
     public Vector2 hubReturnPosition;
     public Vector3 chairReturnPosition;
 
-    void Awake()
+    private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
+        if(Instance!=null)
         {
             Destroy(gameObject);
+            return;
         }
+        Instance = this;  
+        DontDestroyOnLoad(gameObject);
     }
 
-    public void SetCheckpoint(Vector2 pos)
+    public void SetCheckpoint(Vector2 position)
     {
-        lastCheckpointPosition = pos;
+        lastCheckpointPosition = position;   
         hasCheckpoint = true;
-
-        savedHasCard = hasCard;
-        for (int i = 0; i < packetStatuses.Length; i++)
+        savedHasBridgeKeyCard = hasBridgeKeyCard;
+        System.Array.Copy(packetStatuses, savedPacketStatuses, packetStatuses.Length);
+        PlayerInventory playerInventory = Object.FindFirstObjectByType<PlayerInventory>();
+        if (playerInventory != null)
         {
-            savedPacketStatuses[i] = packetStatuses[i];
+            savedDataPackets = playerInventory.collectedDataPackets;
         }
-
-        // NOWY KOD: Użycie FindFirstObjectByType zamiast FindObjectOfType w celu usunięcia ostrzeżeń
-        PlayerInventory inv = Object.FindFirstObjectByType<PlayerInventory>();
-        if (inv != null)
-        {
-            savedDataPackets = inv.collectedDataPackets;
-        }
-
-        Debug.Log("Checkpoint zapisany na pozycji: " + pos);
+        //SaveInventory();
     }
 
-    public void MovePlayerToCheatpoint(GameObject plr)
+    //public void SaveInventory()
+    //{
+    //    savedHasBridgeKeyCard = hasBridgeKeyCard;
+    //    System.Array.Copy(packetStatuses, savedPacketStatuses, packetStatuses.Length);
+    //    PlayerInventory playerInventory = Object.FindFirstObjectByType<PlayerInventory>();
+    //    if(playerInventory!=null)
+    //    {
+    //        savedDataPackets = playerInventory.collectedDataPackets;
+    //    }
+    //}
+
+    public void MovePlayerToCheckpoint(GameObject playerObj)
     {
-        if (hasCheckpoint && plr != null)
+        if(!hasCheckpoint || playerObj==null)
         {
-            plr.transform.position = lastCheckpointPosition;
+            return;
+        }
+        playerObj.transform.position=lastCheckpointPosition;
+        hasBridgeKeyCard = savedHasBridgeKeyCard;
+        System.Array.Copy(savedPacketStatuses, packetStatuses, packetStatuses.Length);
+        if(playerObj.TryGetComponent(out PlayerInventory inventory))
+        {
+            inventory.hasBridgeKeyCard = savedHasBridgeKeyCard;
+            inventory.collectedDataPackets = savedDataPackets;
+        }
 
-            hasCard = savedHasCard;
-            for (int i = 0; i < packetStatuses.Length; i++)
+        if(!savedHasBridgeKeyCard)
+        {
+            KeyCard[] cards=Object.FindObjectsByType<KeyCard>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach(KeyCard card in cards)
             {
-                packetStatuses[i] = savedPacketStatuses[i];
+                card.gameObject.SetActive(true);
             }
-
-            PlayerInventory inv = plr.GetComponent<PlayerInventory>();
-            if (inv != null)
+        }
+        NeuralDataPacket[] packets = Object.FindObjectsByType<NeuralDataPacket>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach(NeuralDataPacket packet in packets)
+        {
+            int index =packet.packetIndex;
+            if(index>=0&&index<savedPacketStatuses.Length && savedPacketStatuses[index] == PacketStatus.None)
             {
-                inv.hasCard = savedHasCard;
-                inv.collectedDataPackets = savedDataPackets;
-            }
-
-            // NOWY KOD: Użycie FindObjectsByType w celu usunięcia ostrzeżeń
-            KeyCard[] cards = Object.FindObjectsByType<KeyCard>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            foreach (KeyCard card in cards)
-            {
-                if (!savedHasCard) card.gameObject.SetActive(true);
-            }
-
-            NeuralDataPacket[] packets = Object.FindObjectsByType<NeuralDataPacket>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            foreach (NeuralDataPacket packet in packets)
-            {
-                if (packet.packetIndex >= 0 && packet.packetIndex < savedPacketStatuses.Length)
-                {
-                    if (savedPacketStatuses[packet.packetIndex] == PacketStatus.None)
-                    {
-                        packet.gameObject.SetActive(true);
-                    }
-                }
+                packet.gameObject.SetActive(true);
             }
         }
     }
 
     public int GetCorruptedCount()
     {
-        int badCnt = 0;
-        foreach (var st in packetStatuses)
+        int count = 0;
+        foreach(PacketStatus status in packetStatuses)
         {
-            if (st == PacketStatus.Corrupted) badCnt++;
+            if(status==PacketStatus.Corrupted)
+            {
+                count++;
+            }
         }
-        return badCnt;
+        return count;
     }
 }

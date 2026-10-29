@@ -2,45 +2,64 @@ using UnityEngine;
 
 public class CorporateTerminalOS : MonoBehaviour
 {
-    [Header("Aplikacje Terminala")]
-    public GameObject corporateMissionWindow;
+    [Header("Aplikacje w terminalu")]
+    public GameObject corporateScreenMission;
 
-    [Header("Przyciski")]
+    [Header("Przyciski do akceptacji i wysłania danych")]
     public GameObject buttonAccept;
     public GameObject buttonSubmit;
 
-    public void LaunchCorporateApp()
+    public void StartCorporationApp()
     {
-        if (corporateMissionWindow != null)
+        if (corporateScreenMission != null)
         {
-            corporateMissionWindow.SetActive(true);
-
+            corporateScreenMission.SetActive(true);
             if (CheckpointManager.Instance != null)
             {
-                bool missionOn = CheckpointManager.Instance.isMissionActive;
-                int pktCount = CheckpointManager.Instance.savedDataPackets;
-
-                if (missionOn && pktCount > 0)
+                bool missionStart =CheckpointManager.Instance.isMissionActive;
+                bool levelCompleted =CheckpointManager.Instance.levelCompleted=true;
+                if (missionStart && levelCompleted)
                 {
-                    if (buttonAccept != null) buttonAccept.SetActive(false);
-                    if (buttonSubmit != null) buttonSubmit.SetActive(true);
+                    if (buttonAccept != null)
+                    {
+                        buttonAccept.SetActive(false);
+                    }
+                    if (buttonSubmit != null)
+                    {
+                        buttonSubmit.SetActive(true);
+                    }
                 }
-                else if (missionOn)
+                else if (missionStart)
                 {
-                    if (buttonAccept != null) buttonAccept.SetActive(false);
-                    if (buttonSubmit != null) buttonSubmit.SetActive(false);
+                    if (buttonAccept != null)
+                    {
+                        buttonAccept.SetActive(false);
+                    }
+                    if (buttonSubmit != null)
+                    {
+                        buttonSubmit.SetActive(false);
+                    }
                 }
                 else
                 {
-                    if (buttonAccept != null) buttonAccept.SetActive(true);
-                    if (buttonSubmit != null) buttonSubmit.SetActive(false);
+                    if (buttonAccept != null)
+                    {
+                        buttonAccept.SetActive(true);
+                    }
+                    if (buttonSubmit != null)
+                    {
+                        buttonSubmit.SetActive(false);
+                    }
                 }
             }
         }
     }
 
-    public void CloseCorporateApp()
+    public void CloseCorporationApp()
     {
-        if (corporateMissionWindow != null) corporateMissionWindow.SetActive(false);
+        if(corporateScreenMission!=null)
+        {
+            corporateScreenMission.SetActive(false);
+        }
     }
 }

@@ -1,126 +1,115 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class BossMovement : MonoBehaviour
+public class BossMovement : MonoBehaviour 
 {
-    [Header("Parametry Zwykłego Ruchu (Jak u Bakterii)")]
-    public float moveSpeed = 4f;
+    [Header("Ruchy Bossa")]
+    public float movementSpeed = 4f;
     public float stoppingDistance = 8f;
     public float retreatDistance = 5f;
 
-    [Header("Parametry Awaryjnego Odskoku (Dash)")]
-    public float dashTriggerDistance = 2.5f;
-    public float dashSpeed = 15f;
+    [Header("Ruchy odskoków Bossa")]
+    public float dashSpeed = 10f;
     public float dashDuration = 0.2f;
+    public float dashTriggerDistance = 2.5f;
     public float dashCooldown = 2f;
 
-    [Header("Pole Odpychające (Omijanie Spawnerów)")]
-    public float avoidanceRadius = 2.5f;
-    public float avoidanceStrength = 3f;
+    [Header("Omijanie spawnerów przez Bossa, które sam wyrzuca")]
+    public float avoidRadius = 2.5f;
+    public float avoidForce = 3f;
     public LayerMask spawnerLayer;
 
-    private Transform plr;
-    private Rigidbody2D body;
-    private bool dashing = false;
-    private bool dashReady = true;
+    private Transform playerTransform;
+    private Rigidbody2D rgBody;
+    private bool isDashing;
+    private bool canDash = true;
+    private Vector2 targetVelocity;
 
-    private Vector2 targetVel;
-
-    void Start()
+    private void Start()
     {
-        body = GetComponent<Rigidbody2D>();
-        body.gravityScale = 0f;
-        body.freezeRotation = true;
+        rgBody = GetComponent<Rigidbody2D>();
+        rgBody.gravityScale = 0f;
+        rgBody.freezeRotation = true;
 
-        GameObject pObj = GameObject.FindGameObjectWithTag("Player");
-        if (pObj != null)
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if(playerObj != null)
         {
-            plr = pObj.transform;
+            playerTransform = playerObj.transform;
         }
     }
 
-    void Update()
+    private void Update()
     {
-        if (plr == null || dashing) return;
-
-        float dist = Vector2.Distance(transform.position, plr.position);
-        Vector2 dirAway = (transform.position - plr.position).normalized;
-
-        // Odskok, gdy gracz podejdzie za blisko
-        if (dist < dashTriggerDistance && dashReady)
+        if (playerTransform == null || isDashing)
         {
-            StartCoroutine(DoDash(dirAway));
             return;
         }
 
-        // Obliczanie bazowego wektora ruchu
-        Vector2 moveVel = Vector2.zero;
-
-        if (dist < retreatDistance)
+        float distanceToPlayer = Vector2.Distance(transform.position, playerTransform.position);
+        Vector2 awayFromPlayer = (transform.position - playerTransform.position).normalized;
+        if (distanceToPlayer < dashTriggerDistance && canDash)
         {
-            moveVel = dirAway * moveSpeed;
-        }
-        else if (dist > stoppingDistance)
-        {
-            moveVel = -dirAway * moveSpeed;
+            StartCoroutine(Dash(awayFromPlayer));
+            return;
         }
 
-        // Omijanie spawnerów na mapie
-        Vector2 pushVel = Vector2.zero;
-        Collider2D[] foundSpawners = Physics2D.OverlapCircleAll(transform.position, avoidanceRadius, spawnerLayer);
-
-        foreach (Collider2D col in foundSpawners)
+        Vector2 moveVelocity = Vector2.zero;
+        if (distanceToPlayer < retreatDistance)
         {
-            Vector2 awayVec = (Vector2)transform.position - (Vector2)col.transform.position;
-            float spawnerDist = awayVec.magnitude;
+            moveVelocity = awayFromPlayer * movementSpeed;
 
-            if (spawnerDist > 0f)
+        }
+        else if (distanceToPlayer > stoppingDistance)
+        {
+            moveVelocity = -awayFromPlayer * movementSpeed;
+        }
+        targetVelocity=Vector2.ClampMagnitude(moveVelocity + AvoidSpawner(), movementSpeed);
+
+    }
+
+    private IEnumerator Dash(Vector2 direction)
+    {
+        isDashing=true;
+        canDash = false;
+        rgBody.linearVelocity = direction * dashSpeed;
+        yield return new WaitForSeconds(dashDuration);
+
+        rgBody.linearVelocity=Vector2.zero;
+        isDashing=false;
+        yield return new WaitForSeconds(dashCooldown);
+        canDash = true;
+    }
+
+    private Vector2 AvoidSpawner()
+    {
+        Vector2 pushSpewner = Vector2.zero;
+        Collider2D[] foundSpawners = Physics2D.OverlapCircleAll(transform.position, avoidRadius, spawnerLayer);
+        foreach (Collider2D spawner in foundSpawners)
+        {
+            Vector2 away = (Vector2)transform.position - (Vector2)spawner.transform.position;
+            float spawnerDistance = away.magnitude;
+            if(spawnerDistance > 0f)
             {
-                pushVel += (awayVec.normalized / spawnerDist);
+                pushSpewner += (away.normalized / spawnerDistance);
             }
         }
 
-        if (pushVel != Vector2.zero)
-        {
-            pushVel = pushVel.normalized * avoidanceStrength;
-        }
-
-        targetVel = moveVel + pushVel;
-
-        // Limit maksymalnej prędkości
-        if (targetVel.magnitude > moveSpeed)
-        {
-            targetVel = targetVel.normalized * moveSpeed;
-        }
+        return pushSpewner == Vector2.zero ? pushSpewner : pushSpewner.normalized * avoidForce;
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-        if (dashing) return;
-
-        body.linearVelocity = targetVel;
-    }
-
-    private IEnumerator DoDash(Vector2 dashDir)
-    {
-        dashing = true;
-        dashReady = false;
-
-        body.linearVelocity = dashDir * dashSpeed;
-
-        yield return new WaitForSeconds(dashDuration);
-
-        body.linearVelocity = Vector2.zero;
-        dashing = false;
-
-        yield return new WaitForSeconds(dashCooldown);
-        dashReady = true;
+        if(isDashing)
+        {
+            return;
+        }
+        rgBody.linearVelocity = targetVelocity;
     }
 
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, avoidanceRadius);
+        Gizmos.DrawWireSphere(transform.position, avoidRadius);
     }
 }

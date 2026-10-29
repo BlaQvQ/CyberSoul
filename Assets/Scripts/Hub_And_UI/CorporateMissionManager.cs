@@ -1,110 +1,113 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class CorporateMissionManager : MonoBehaviour
 {
-    [Header("Połączenie z Terminalem")]
-    public TerminalInteraction mainTerminal;
+    [Header("Terminal komputerowy")]
+    public TerminalInteraction terminal;
 
-    [Header("Interfejs Zlecenia")]
+    [Header("Zlecenie misji")]
     public GameObject missionOfferPanel;
-    public GameObject submitDataButton;
+    public GameObject submitButton;
 
     public GameObject successMessagePanel;
-    public GameObject demotionMessagePanel;
-    public GameObject criticalWarningPanel;
-
-    [Header("Zakończenie 4")]
+    public GameObject degradationMessagePanel;
+    public GameObject criticalMessagePanel;
     public GameObject corruptionMessagePanel;
 
-    public void AcceptMission()
+    private void Hide(GameObject panel)
     {
-        if (CheckpointManager.Instance != null)
+        if(panel!=null)
         {
-            CheckpointManager.Instance.isMissionActive = true;
-            CheckpointManager.Instance.waitingForRebelDecision = false;
-        }
-
-        if (missionOfferPanel != null) missionOfferPanel.SetActive(false);
-        if (successMessagePanel != null) successMessagePanel.SetActive(false);
-        if (demotionMessagePanel != null) demotionMessagePanel.SetActive(false);
-        if (criticalWarningPanel != null) criticalWarningPanel.SetActive(false);
-        if (corruptionMessagePanel != null) corruptionMessagePanel.SetActive(false);
-
-        if (mainTerminal != null) mainTerminal.DisconnectFromSystem();
-    }
-
-    public void SubmitDataPackets()
-    {
-        if (CheckpointManager.Instance != null && CheckpointManager.Instance.isMissionActive)
-        {
-            StartCoroutine(CheckEndingSequence());
+            panel.SetActive(false);
         }
     }
 
-    private IEnumerator CheckEndingSequence()
+    public void AcceptMission()  
     {
-        if (submitDataButton != null) submitDataButton.SetActive(false);
+        CheckpointManager checkpointManager=CheckpointManager.Instance;  
+        if(checkpointManager!=null) 
+        {
+            checkpointManager.isMissionActive =true;
+            checkpointManager.waitingForOrganizationDecision=false;
+        }
+        Hide(missionOfferPanel);
+        Hide(successMessagePanel);
+        Hide(degradationMessagePanel);
+        Hide(criticalMessagePanel);
+        Hide(corruptionMessagePanel);
+        if(terminal!=null)
+        {
+            terminal.DisconnectFromSystem();
+        }
+    }
 
-        int collectedCnt = CheckpointManager.Instance.savedDataPackets;
-        bool isBossKilled = CheckpointManager.Instance.bossDefeated;
-        bool rebelSide = CheckpointManager.Instance.acceptedRebelOffer;
-        int badFiles = CheckpointManager.Instance.GetCorruptedCount();
+    private IEnumerator ShowPanel(GameObject panel, float seconds)
+    {
+        if(panel!=null)
+        {
+            panel.SetActive(true);
+        }
+        yield return new WaitForSeconds(seconds);
+    }
 
-        Debug.Log("Przesyłanie danych do analizy...");
+    private IEnumerator SetEnding()
+    {
+        CheckpointManager checkpointManager = CheckpointManager.Instance;
+        Hide(submitButton);
+        bool sidedWithOrganization =checkpointManager.acceptedOrganizationOffer;
+        int corruptedPackets =checkpointManager.GetCorruptedCount();
+        bool fullSuccess =checkpointManager.savedDataPackets >= 5 && checkpointManager.bossDefeated;
         yield return new WaitForSeconds(2.0f);
 
-        // Zakończenie 3 - zdrada korporacji
-        if (rebelSide)
+        if(sidedWithOrganization)
         {
-            CheckpointManager.Instance.achievedEnding = 3;
-            Debug.LogWarning("KRYTYCZNY BŁĄD SYSTEMU! WYKRYTO ZŁOŚLIWY KOD!");
-
-            for (int i = 0; i < 10; i++)
+            checkpointManager.achievedEnding =3;
+            for(int i=0;i<10;i++)
             {
-                if (criticalWarningPanel != null)
+                if(criticalMessagePanel!=null)
                 {
-                    criticalWarningPanel.SetActive(!criticalWarningPanel.activeSelf);
+                    criticalMessagePanel.SetActive(!criticalMessagePanel.activeSelf);
                 }
                 yield return new WaitForSeconds(0.4f);
             }
         }
-        // Zakończenie 4 - uszkodzone pakiety danych
-        else if (badFiles > 0)
+        else if(corruptedPackets>0)
         {
-            CheckpointManager.Instance.achievedEnding = 4;
-            Debug.LogWarning("Wykryto uszkodzone dane! Rozpoczynanie kwarantanny systemu...");
-
-            if (corruptionMessagePanel != null) corruptionMessagePanel.SetActive(true);
-            yield return new WaitForSeconds(4.0f);
+            checkpointManager.achievedEnding=4;
+            yield return ShowPanel(corruptionMessagePanel, 4.0f);
         }
-        // Zakończenie 1 - pełny sukces
-        else if (collectedCnt >= 5 && isBossKilled)
+        else if(fullSuccess)
         {
-            CheckpointManager.Instance.achievedEnding = 1;
-            if (successMessagePanel != null) successMessagePanel.SetActive(true);
-            yield return new WaitForSeconds(4.0f);
+            checkpointManager.achievedEnding=1;
+            yield return ShowPanel(successMessagePanel, 4.0f);
         }
-        // Zakończenie 2 - niepełne wykonanie zadania
         else
         {
-            CheckpointManager.Instance.achievedEnding = 2;
-            if (demotionMessagePanel != null) demotionMessagePanel.SetActive(true);
-            yield return new WaitForSeconds(4.0f);
+            checkpointManager.achievedEnding= 2;
+            yield return ShowPanel(degradationMessagePanel, 4.0f);
         }
+        checkpointManager.savedDataPackets=0;
+        checkpointManager.isMissionActive =false;
+        checkpointManager.bossDefeated =false;
+        checkpointManager.levelCompleted = false;
+        checkpointManager.acceptedOrganizationOffer =false;
 
-        // Reset flag przed przejściem do sceny Outro
-        CheckpointManager.Instance.savedDataPackets = 0;
-        CheckpointManager.Instance.isMissionActive = false;
-        CheckpointManager.Instance.bossDefeated = false;
-        CheckpointManager.Instance.acceptedRebelOffer = false;
-
-        for (int i = 0; i < CheckpointManager.Instance.packetStatuses.Length; i++)
+        for(int i=0;i<checkpointManager.packetStatuses.Length;i++)
         {
-            CheckpointManager.Instance.packetStatuses[i] = PacketStatus.None;
+            checkpointManager.packetStatuses[i] = PacketStatus.None;
         }
 
         SceneManager.LoadScene("Outro");
+
+    }
+
+    public void SubmitDataToCorporation()
+    {
+        if(CheckpointManager.Instance!=null && CheckpointManager.Instance.isMissionActive)
+        {
+            StartCoroutine(SetEnding());
+        }
     }
 }

@@ -3,70 +3,66 @@ using UnityEngine.SceneManagement;
 
 public class LevelExit : MonoBehaviour
 {
-    [Header("Ustawienia Przejścia")]
+    [Header("Przejście do następnej sceny hub")]
     public string nextSceneName = "Hub";
 
-    [Header("Podsumowanie Poziomu (Przyszłość)")]
-    public GameObject statsUI;
+    [Header("Podsumowanie poziomu")]
+    public GameObject statusObjUI;
 
-    private bool canExit = false;
+    private bool playerExit;
 
-    void Update()
+    private void Update()
     {
-        if (canExit && Input.GetKeyDown(KeyCode.E))
+        if(playerExit && Input.GetKeyDown(KeyCode.E))
         {
-            TriggerExit();
+            Exit();
         }
     }
 
-    void OnMouseDown()
+    private void Exit()
     {
-        if (canExit)
-        {
-            TriggerExit();
-        }
-    }
-
-    private void TriggerExit()
-    {
-        if (statsUI != null)
-        {
-            statsUI.SetActive(true);
-            Time.timeScale = 0f;
-        }
-        else
+        if(statusObjUI==null)
         {
             LoadNextLevel();
+            return;
         }
+        statusObjUI.SetActive(true);
+        Time.timeScale=0f;
     }
 
     public void LoadNextLevel()
     {
-        Time.timeScale = 1f;
-
-        if (CheckpointManager.Instance != null)
+        Time.timeScale=1f;
+        if(CheckpointManager.Instance!=null)
         {
-            CheckpointManager.Instance.isReturningFromMission = true;
-            CheckpointManager.Instance.hasCheckpoint = false;
+            CheckpointManager.Instance.isReturningFromMission=true;
+            CheckpointManager.Instance.hasCheckpoint=false;
+            CheckpointManager.Instance.levelCompleted = true;
         }
-
         SceneManager.LoadScene(nextSceneName);
     }
 
-    private void OnTriggerEnter2D(Collider2D col)
+    private void OnMouseDown()
     {
-        if (col.CompareTag("Player"))
+        if(playerExit)
         {
-            canExit = true;
-            Debug.Log("Jesteś na wyjściu. Naciśnij E lub kliknij w trójkąt!");
+            Exit();
         }
     }
 
-    private void OnTriggerExit2D(Collider2D col)
+    private void OnTriggerEnter2D(Collider2D collider)
     {
-        if (col.CompareTag("Player"))
+        if(collider.CompareTag("Player"))
         {
-            canExit = false;
+            playerExit = true;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collider)
+    {
+        if(collider.CompareTag("Player"))
+        {
+            playerExit=false;
         }
     }
 }

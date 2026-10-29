@@ -2,23 +2,23 @@ using UnityEngine;
 
 public class HubManager : MonoBehaviour
 {
-    void Start()
+    private void Start()
     {
-        if (CheckpointManager.Instance != null && CheckpointManager.Instance.isReturningFromMission)
+        CheckpointManager checkpointManager = CheckpointManager.Instance;
+        if(checkpointManager==null || !checkpointManager.isReturningFromMission)
         {
-            GameObject plrObj = GameObject.FindGameObjectWithTag("Player");
-            if (plrObj != null)
-            {
-                plrObj.transform.position = CheckpointManager.Instance.hubReturnPosition;
-            }
-
-            GameObject chairObj = GameObject.Find("Chair_Netrunner");
-            if (chairObj != null)
-            {
-                chairObj.transform.position = CheckpointManager.Instance.chairReturnPosition;
-            }
-
-            CheckpointManager.Instance.isReturningFromMission = false;
+            return;
         }
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if(playerObj!=null)
+        {
+            playerObj.transform.position = checkpointManager.hubReturnPosition;
+        }
+        GameObject chairObj = GameObject.Find("Chair_Netrunner");
+        if(chairObj!=null)
+        {
+            chairObj.transform.position = checkpointManager.chairReturnPosition;
+        }
+        checkpointManager.isReturningFromMission = false;
     }
 }

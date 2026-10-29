@@ -338,12 +338,12 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 6332804999869711590}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
   checkRadius: 0.6
-  obstacleLayer:
+  checkLayer:
     serializedVersion: 2
     m_Bits: 1
 --- !u!61 &1329662527301041315
@@ -404,9 +404,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 5
+  maxHealthEnemy: 3
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 8972133800705372385}
 --- !u!212 &816356717291337206
 SpriteRenderer:

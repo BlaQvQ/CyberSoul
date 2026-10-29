@@ -2,73 +2,79 @@ using UnityEngine;
 
 public class BossArenaManager : MonoBehaviour
 {
-    [Header("Elementy Areny")]
-    public GameObject arenaBarriers;
-    public GameObject bossObject;
+    [Header("Obiekty na arenie")]
+    public GameObject bossObject; 
     public GameObject bossHealthUI;
-
+    public GameObject arenaBarriers;
     private bool isClosed = false;
-    private Vector3 bossStartPos;
+    private Vector3 bossStartPosition;
 
-    void Start()
+    private void Start()   
     {
-        if (bossObject != null)
+        if(bossObject !=null)
         {
-            bossStartPos = bossObject.transform.position;
+            bossStartPosition = bossObject.transform.position;
             bossObject.SetActive(false);
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D col)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (CheckpointManager.Instance != null && CheckpointManager.Instance.bossDefeated)
+        if(CheckpointManager.Instance!=null && CheckpointManager.Instance.bossDefeated)
         {
             return;
         }
 
-        if (col.CompareTag("Player") && !isClosed)
+        if(collision.CompareTag("Player") && !isClosed)
         {
             isClosed = true;
-
-            if (arenaBarriers != null) arenaBarriers.SetActive(true);
-            if (bossObject != null) bossObject.SetActive(true);
+            if(arenaBarriers!=null)
+            {
+                arenaBarriers.SetActive(true);
+            }
+            if(bossObject!= null)
+            {
+                bossObject.SetActive(true);
+            }
             if (bossHealthUI != null) bossHealthUI.SetActive(true);
-
-            Debug.Log("Kwarantanna aktywna! Boss wkracza na arenę.");
         }
     }
 
-    public void ResetArena()
+    public void ResetArenaBoss()  
     {
-        if (CheckpointManager.Instance != null && CheckpointManager.Instance.bossDefeated)
+        if(CheckpointManager.Instance!=null && CheckpointManager.Instance.bossDefeated)   
         {
             return;
+        }
+
+        if(arenaBarriers !=null) 
+        {
+            arenaBarriers.SetActive(false);   
+        }
+        if (bossHealthUI!=null) 
+        {
+            bossHealthUI.SetActive(false);  
         }
 
         isClosed = false;
-
-        if (arenaBarriers != null) arenaBarriers.SetActive(false);
-        if (bossHealthUI != null) bossHealthUI.SetActive(false);
-
-        if (bossObject != null)
+        if (bossObject != null) 
         {
             bossObject.SetActive(false);
-            bossObject.transform.position = bossStartPos;
+            bossObject.transform.position = bossStartPosition;
         }
-
         EnemyHealth[] allEnemies = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
-        foreach (EnemyHealth enemy in allEnemies)
+        foreach(EnemyHealth enemy in allEnemies)
         {
-            if (Vector2.Distance(transform.position, enemy.transform.position) < 30f)
+            if(Vector2.Distance(transform.position, enemy.transform.position) < 30f)
             {
                 Destroy(enemy.gameObject);
             }
         }
 
         EnemySpawner[] allSpawners = FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None);
-        foreach (EnemySpawner spawner in allSpawners)
+        foreach(EnemySpawner spawner in allSpawners)
         {
-            if (Vector2.Distance(transform.position, spawner.transform.position) < 30f)
+            if(Vector2.Distance(transform.position, spawner.transform.position) < 30f)
             {
                 Destroy(spawner.gameObject);
             }
