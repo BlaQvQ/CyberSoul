@@ -22,7 +22,7 @@ public class EnemyHealth : MonoBehaviour
             healthBarFill.fillAmount = currentHealthEnemy / maxHealthEnemy;
         }
 
-        if (knockbackForce > 0f && TryGetComponent(out Rigidbody2D rgBody))
+        if (knockbackForce > 0f  && TryGetComponent(out Rigidbody2D rgBody) && rgBody.bodyType == RigidbodyType2D.Dynamic)
         {
             rgBody.linearVelocity = Vector2.zero;
             rgBody.AddForce(hitDirection * knockbackForce, ForceMode2D.Impulse);

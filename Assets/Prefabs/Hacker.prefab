@@ -348,7 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d1953825e7ea746bd3c7d8c298a9d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 10
+  moveSpeed: 10
   animator: {fileID: 0}
 --- !u!114 &8184337347784767190
 MonoBehaviour:
@@ -362,10 +362,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26a22bd1498f7d04e84f9cb891d425f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
-  bulletPrefab: {fileID: 5701676676790029276, guid: 4813a5f8c1da777499acdd4114fc72c2, type: 3}
   firePoint: {fileID: 526233829476890277}
-  bulletForce: 20
   fireRate: 0.2
+  bulletForce: 20
+  bulletPrefab: {fileID: 5701676676790029276, guid: 4813a5f8c1da777499acdd4114fc72c2, type: 3}
 --- !u!114 &4444550555559606429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,7 +378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 646c75b212c0d9f498268baec0443b50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 5
+  fullHealth: 999
   healthBarFill: {fileID: 6320505892799510203}
 --- !u!114 &3718768681772914108
 MonoBehaviour:
@@ -442,7 +442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8c1bb4f335a9464e9f8400eab7a9598, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
-  hasCard: 0
+  hasBridgeKeyCard: 0
   collectedDataPackets: 0
 --- !u!1 &5728402384264534625
 GameObject:

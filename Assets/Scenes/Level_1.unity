@@ -727,7 +727,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1388131863}
         m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-        m_MethodName: InspectDataFile
+        m_MethodName: CheckDataFile
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -860,7 +860,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1388131863}
         m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-        m_MethodName: InspectDataFile
+        m_MethodName: CheckDataFile
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -91294,7 +91294,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1388131863}
         m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-        m_MethodName: CloseFilePreview
+        m_MethodName: ClosePreviewFile
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -92441,7 +92441,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1388131863}
         m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-        m_MethodName: InspectDataFile
+        m_MethodName: CheckDataFile
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -160118,16 +160118,16 @@ MonoBehaviour:
   filePreviewText: {fileID: 1146431639}
   previewImage: {fileID: 1157063744}
   openedFiles:
-  - textData: 
+  - textData: dsfdkjljhgfdsagsh
+    image: {fileID: 0}
+  - textData: gfhjkl;kjhgfdsghjk
+    image: {fileID: 0}
+  - textData: dfhjgfdkjl
+    image: {fileID: 0}
+  - textData: sdfhjgfdsafkj
     image: {fileID: 0}
   - textData: 
-    image: {fileID: 0}
-  - textData: 
-    image: {fileID: 0}
-  - textData: 
-    image: {fileID: 0}
-  - textData: 
-    image: {fileID: 0}
+    image: {fileID: 2102063452065244185, guid: 0e52a3c6ceffd4b4eaa8b247c921e6e5, type: 3}
   playerInventory: {fileID: 2084142762}
 --- !u!1 &1394795568
 GameObject:
@@ -160214,7 +160214,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1388131863}
         m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-        m_MethodName: InspectDataFile
+        m_MethodName: CheckDataFile
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -240509,7 +240509,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1388131863}
         m_TargetAssemblyTypeName: InventoryUIManager, Assembly-CSharp
-        m_MethodName: InspectDataFile
+        m_MethodName: CheckDataFile
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
