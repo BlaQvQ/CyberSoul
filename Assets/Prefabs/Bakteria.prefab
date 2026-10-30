@@ -275,12 +275,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 988f5e29592db9148a14055d7e29cd51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBakteria
-  speed: 8
+  movementSpeed: 5
   stoppingDistance: 10
   retreatDistance: 4
-  fireRate: 1
   bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 2519409692974314755}
+  fireRate: 1
 --- !u!114 &1935453935116828952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,9 +293,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 3
+  maxHealthEnemy: 3
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 3638526515379742394}
 --- !u!114 &1721712551408936442
 MonoBehaviour:

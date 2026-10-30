@@ -2075,16 +2075,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Wys\u0142uchaj naszego g\u0142osu. Jeste\u015Bmy Axiom. Dane kt\xF3re
-    zdoby\u0142e\u015B dotyczy\u0142y morderstwa kt\xF3re dokona\u0142 pracownik
-    firmy pod wp\u0142ywem narkotyk\xF3w na sze\u015Bcioletnim ch\u0142opcu. Okaza\u0142o
-    si\u0119 \u017Ce tym dzieckiem jest Thomas Kingslayer, kt\xF3rego ojciec jest
-    burmistrzem miasta. Sara mia\u0142a zebra\u0107 i ukry\u0107 wszystkie dane,
-    lecz zgodzi\u0142a si\u0119 je przekaza\u0107. Od tego czasu s\u0142uch o niej
-    zagin\u0105\u0142. \nPozw\xF3l nam j\u0105 pom\u015Bci\u0107 przesy\u0142aj\u0105c
-    dane przez bezpieczne \u0142\u0105cze, a ci kt\xF3rzy s\u0105 za ten czyn odpowiedzialni
-    spotka sprawiedliwa kara.\n\nNie musisz nam ufa\u0107, lecz zaufaj idei.\n\n\n
-    \n\n"
+  m_text: "Wys\u0142uchaj naszego g\u0142osu. Jeste\u015Bmy Axiom. Dane, kt\xF3re
+    zdoby\u0142e\u015B, dotycz\u0105 morderstwa, kt\xF3rego pracownik firmy pod wp\u0142ywem
+    narkotyk\xF3w dokona\u0142 na sze\u015Bcioletnim ch\u0142opcu. Okaza\u0142o si\u0119,
+    \u017Ce tym dzieckiem by\u0142 Williama Kingslayer, syn burmistrza miasta. Sara
+    mia\u0142a na polecenie firmy zebra\u0107 i ukry\u0107 wszystkie dane, ale zgodzi\u0142a
+    si\u0119 przekaza\u0107 je nam. Od tego czasu s\u0142uch o niej zagin\u0105\u0142,
+    a cia\u0142o do kt\xF3rego si\u0119 podpi\u0105\u0142e\u015B nale\u017Cy do Sary.\n\nPrze\u015Blij
+    nam dane przez bezpieczne \u0142\u0105cze, aby jej czyny nie posz\u0142y na marne,
+    a ci kt\xF3rzy s\u0105 odpowiedzialni za te zbrodnie doniesie sprawiedliwa kara.\n\nNie
+    musisz nam ufa\u0107. Zaufaj idei.\nWolno\u015B\u0107 to niewola. R\xF3wno\u015B\u0107
+    to segregacja. Lojalno\u015B\u0107 to zdrada."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -19112,6 +19113,10 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 2049172675}
+    - target: {fileID: 6201302831980311650, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
+      propertyPath: moveSpeed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6320505892799510203, guid: 3557982a847341d46b68ea7d242349f6, type: 3}
       propertyPath: m_Enabled
       value: 0

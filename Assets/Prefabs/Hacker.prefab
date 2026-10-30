@@ -348,7 +348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d1953825e7ea746bd3c7d8c298a9d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 10
+  moveSpeed: 7
   animator: {fileID: 0}
 --- !u!114 &8184337347784767190
 MonoBehaviour:
@@ -378,7 +378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 646c75b212c0d9f498268baec0443b50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  fullHealth: 999
+  fullHealth: 5
   healthBarFill: {fileID: 6320505892799510203}
 --- !u!114 &3718768681772914108
 MonoBehaviour:

@@ -160118,16 +160118,29 @@ MonoBehaviour:
   filePreviewText: {fileID: 1146431639}
   previewImage: {fileID: 1157063744}
   openedFiles:
-  - textData: dsfdkjljhgfdsagsh
+  - textData: "- Uwierz nam, \u017Ce nie warto si\u0119 do tego wtr\u0105ca\u0107.\n-
+      Czy wy nie macie za grosz sumienia?! Nawet ty, Tom?\n- Takie s\u0105 procedury.\r\n-
+      Sr... na ...cedu... ."
     image: {fileID: 0}
-  - textData: gfhjkl;kjhgfdsghjk
-    image: {fileID: 0}
-  - textData: dfhjgfdkjl
-    image: {fileID: 0}
-  - textData: sdfhjgfdsafkj
+  - textData: "-  Ta sprawa mo\u017Ce pogr\u0105\u017Cy\u0107 zarz\u0105d, trzeba
+      to zbada\u0107.\n- Sprawa jest bardzo delikatna. Prosimy, aby\u015B zachowa\u0142a
+      wszelk\u0105 ostro\u017Cno\u015B\u0107.\n- Dam sobie rad\u0119. Nie mar...
+      si\u0119. Zaw ... sze by\u0142am ostro\u017C.... na."
     image: {fileID: 0}
   - textData: 
     image: {fileID: 2102063452065244185, guid: 0e52a3c6ceffd4b4eaa8b247c921e6e5, type: 3}
+  - textData: "- ... om\xF3wimy to na nast\u0119pnym spotkaniu. Kaza\u0142em Riverowi
+      odstawi\u0107 ci\u0119 do domu.\n- Dzi\u0119ki, ale dojd\u0119 sama.\n- Sara,
+      nie wiesz, w jakie ty sprawy si\u0119 pakujesz.\n- Wiem, \u017Ce jeste\u015B
+      w to umoczony i kazali ci pewnie, aby\u015B si\u0119 mn\u0105 zaj\u0105\u0142,
+      ale wierz mi, poradz\u0119 sobie. Do zobaczenia n.... pnym .... em.\n- \u017Be..j,
+      Sara."
+    image: {fileID: 0}
+  - textData: "- Witaj, Saro, \u0142apiesz dzisiaj nasz\u0105 taryf\u0119?\n- Nie,
+      dzi\u0119ki.\n- A czekaj! Mam co\u015B dla ciebie. Rozdawali w kantynie darmowe
+      napoje energetyzuj\u0105ce, pomy\u015Bla\u0142em o tobie i wzi\u0105\u0142em
+      kilka sztuk.\n- Dzi\u0119ki. Do zobacz...ia!\n- Mi\u0142...o wi...ru!"
+    image: {fileID: 0}
   playerInventory: {fileID: 2084142762}
 --- !u!1 &1394795568
 GameObject:
@@ -161018,7 +161031,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8835e53f3743e854aaa5913f5b11c320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossMovement
-  movementSpeed: 4
+  movementSpeed: 6
   stoppingDistance: 9
   retreatDistance: 7
   dashSpeed: 50
