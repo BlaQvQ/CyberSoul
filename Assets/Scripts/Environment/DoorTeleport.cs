@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Cinemachine;
 using System.Collections;
 
 public class DoorTeleport : MonoBehaviour
@@ -35,6 +36,10 @@ public class DoorTeleport : MonoBehaviour
         if(cameraMachine!=null)
         {
             MoveToDestination(cameraMachine.transform);
+            if(cameraMachine.TryGetComponent(out CinemachineVirtualCameraBase virtualCamera))
+            {
+                virtualCamera.PreviousStateIsValid =false;
+            }
         }
 
         for(int i=0;i<5;i++)
