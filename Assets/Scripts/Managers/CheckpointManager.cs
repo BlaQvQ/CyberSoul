@@ -59,19 +59,7 @@ public class CheckpointManager : MonoBehaviour
         {
             savedDataPackets = playerInventory.collectedDataPackets;
         }
-        //SaveInventory();
     }
-
-    //public void SaveInventory()
-    //{
-    //    savedHasBridgeKeyCard = hasBridgeKeyCard;
-    //    System.Array.Copy(packetStatuses, savedPacketStatuses, packetStatuses.Length);
-    //    PlayerInventory playerInventory = Object.FindFirstObjectByType<PlayerInventory>();
-    //    if(playerInventory!=null)
-    //    {
-    //        savedDataPackets = playerInventory.collectedDataPackets;
-    //    }
-    //}
 
     public void MovePlayerToCheckpoint(GameObject playerObj)
     {
