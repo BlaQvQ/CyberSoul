@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4986951228247681288}
   - component: {fileID: 7628617842152802312}
   - component: {fileID: 922650041070501674}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: EnemyHealthBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,15 +59,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 66e74303ac0da6f48b9f4b46581dd833, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -85,7 +85,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8397590443597435745}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -120,7 +120,7 @@ GameObject:
   - component: {fileID: 7271625051613622925}
   - component: {fileID: 5664664407385048114}
   - component: {fileID: 4152675444003250035}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Spawner_Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -160,10 +160,14 @@ MonoBehaviour:
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   spawnPoint: {fileID: 8397590443597435745}
-  activationRange: 12
-  spawnRate: 4
-  initialBurstCount: 4
+  spawnActivationRadius: 12
+  spawnInterval: 4
   maxEnemies: 6
+  initialEnemiesCount: 4
+  checkRadius: 0.6
+  checkLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!61 &7271625051613622925
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -222,9 +226,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 10
+  maxHealthEnemy: 3
   damageToPlayer: 0
-  diesOnContact: 0
+  diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 3156362774557081394}
 --- !u!212 &4152675444003250035
 SpriteRenderer:
@@ -275,8 +279,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: a448a16437396ce4f8a000c719bde68c, type: 3}
-  m_Color: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 0c371dfe6a9eabd478fe0620d9839222, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -297,7 +301,7 @@ GameObject:
   - component: {fileID: 4966056744753349221}
   - component: {fileID: 1890144852848173183}
   - component: {fileID: 2533227134657973571}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -398,7 +402,7 @@ GameObject:
   - component: {fileID: 4227087100328190402}
   - component: {fileID: 8053852460887391944}
   - component: {fileID: 3156362774557081394}
-  m_Layer: 3
+  m_Layer: 10
   m_Name: EnemyHealthFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -445,14 +449,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 1, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7482667652216324306, guid: a448a16437396ce4f8a000c719bde68c, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8d722e5e161375041b678d68e9f7efe0, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1

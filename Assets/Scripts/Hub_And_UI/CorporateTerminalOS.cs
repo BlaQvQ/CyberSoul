@@ -17,7 +17,7 @@ public class CorporateTerminalOS : MonoBehaviour
             if (CheckpointManager.Instance != null)
             {
                 bool missionStart =CheckpointManager.Instance.isMissionActive;
-                bool levelCompleted =CheckpointManager.Instance.levelCompleted=true;
+                bool levelCompleted =CheckpointManager.Instance.levelCompleted;
                 if (missionStart && levelCompleted)
                 {
                     if (buttonAccept != null)

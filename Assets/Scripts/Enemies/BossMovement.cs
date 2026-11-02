@@ -6,6 +6,7 @@ public class BossMovement : MonoBehaviour
 {
     [Header("Ruchy Bossa")]
     public float movementSpeed = 4f;
+    public float backMovementSpeed = 5f;
     public float stoppingDistance = 8f;
     public float retreatDistance = 5f;
 
@@ -75,7 +76,7 @@ public class BossMovement : MonoBehaviour
         Vector2 moveVelocity = Vector2.zero;
         if (distanceToPlayer < retreatDistance)
         {
-            moveVelocity = awayFromPlayer * movementSpeed;
+            moveVelocity = awayFromPlayer * backMovementSpeed;
 
         }
         else if (distanceToPlayer > stoppingDistance)

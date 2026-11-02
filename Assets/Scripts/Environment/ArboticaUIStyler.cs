@@ -22,7 +22,19 @@ public static class ArboticaUIStyler
         ("UI_Zamknij", new Vector4(4, 4, 4, 4)),
         ("UI_Linia", Vector4.zero),
         ("UI_Znak_wodny", Vector4.zero),
+        ("UI_Zdrowie_Ramka", new Vector4(4, 4, 4, 4)),
+        ("UI_Zdrowie_Ramka_Boss", new Vector4(12, 6, 12, 6)),
+        ("UI_Zdrowie_Gracz", Vector4.zero),
+        ("UI_Zdrowie_Wrog", Vector4.zero),
+        ("Dysk_Miasto", Vector4.zero),
     };
+
+    [MenuItem("Narzedzia/Styl UI Arbotica/Przygotuj grafiki")]
+    private static void PrepareOnly()
+    {
+        PrepareSprites();
+        Debug.Log("Grafiki UI maja ustawiony import i krawedzie 9-slice.");
+    }
 
     [MenuItem("Narzedzia/Styl UI Arbotica/Zastosuj w otwartej scenie")]
     private static void ApplyToScene()

@@ -105,7 +105,7 @@ public class CorporateMissionManager : MonoBehaviour
 
     public void SubmitDataToCorporation()
     {
-        if(CheckpointManager.Instance!=null && CheckpointManager.Instance.isMissionActive)
+        if(CheckpointManager.Instance!=null && CheckpointManager.Instance.levelCompleted && CheckpointManager.Instance.isMissionActive)
         {
             StartCoroutine(SetEnding());
         }

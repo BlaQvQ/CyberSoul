@@ -5,6 +5,11 @@ public class MainMenuManager : MonoBehaviour
 {
     public void StartGame()
     {
+        if(CheckpointManager.Instance!=null)
+        {
+            Destroy(CheckpointManager.Instance.gameObject);
+            CheckpointManager.Instance=null;
+        }
         SceneManager.LoadScene("Intro");
     }
 
