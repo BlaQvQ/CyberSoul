@@ -2,26 +2,29 @@ using UnityEngine;
 
 public class EnemyBacteria : MonoBehaviour
 {
-    [Header("Ustawienia ruchu Bakterii")]
     public float movementSpeed = 4f;
     public float stoppingDistance = 6f;
     public float retreatDistance = 4f;
-
-    [Header("Ustawienia ataku Bakterii")]
     public GameObject bulletPrefab;
     public Transform firePoint;
     public float fireRate = 2f;
-
+    public Animator animator;
     private Transform playerTransform;
     private float nextTimeToShoot;
+    private float firePointDistance;
 
     private void Start()
     {
+        if(animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
         if (playerObj != null)
         {
             playerTransform=playerObj.transform;
         }
+        firePointDistance = Vector2.Distance(firePoint.position, transform.position);
     }
 
     private void Update()
@@ -32,9 +35,15 @@ public class EnemyBacteria : MonoBehaviour
         }
 
         Vector2 toPlayer=playerTransform.position - transform.position;
-        transform.rotation=Quaternion.Euler(0, 0, Mathf.Atan2(toPlayer.y, toPlayer.x) * Mathf.Rad2Deg);
-        float distance=toPlayer.magnitude;
-        if(distance > stoppingDistance)
+        Vector2 direction = toPlayer.normalized;
+        float distance = toPlayer.magnitude;
+        firePoint.position = (Vector2)transform.position + direction * firePointDistance;
+        if(animator!=null)
+        {
+            animator.SetFloat("DirectionX", direction.x);
+            animator.SetFloat("DirectionY", direction.y);
+        }
+        if (distance > stoppingDistance)
         {
             transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, movementSpeed * Time.deltaTime);
         }
@@ -52,8 +61,8 @@ public class EnemyBacteria : MonoBehaviour
 
     private void Shoot()
     {
-        Vector2 bacteriumAim=playerTransform.position - firePoint.position;
-        Quaternion rotation = Quaternion.Euler(0,0, Mathf.Atan2(bacteriumAim.y, bacteriumAim.x) * Mathf.Rad2Deg);
+        Vector2 bacteriaAim=playerTransform.position - firePoint.position;
+        Quaternion rotation = Quaternion.Euler(0,0, Mathf.Atan2(bacteriaAim.y, bacteriaAim.x) * Mathf.Rad2Deg);
         Instantiate(bulletPrefab, firePoint.position, rotation);
     }
 }

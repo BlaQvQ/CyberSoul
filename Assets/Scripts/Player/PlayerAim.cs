@@ -15,7 +15,7 @@ public class PlayerAim : MonoBehaviour
 
     private void Update()
     {
-        if(!(PauseMenu.isPaused || InventoryUIManager.isInventoryOpen))
+        if(!(Time.timeScale==0f || PauseMenu.isPaused || InventoryUIManager.isInventoryOpen))
         {
             Vector3 mouseScreen = Input.mousePosition;
             Vector3 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);

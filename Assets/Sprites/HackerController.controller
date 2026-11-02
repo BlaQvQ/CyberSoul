@@ -86,20 +86,20 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: cdc39b3f78f9d9247a654b72aadca296, type: 2}
+    m_Motion: {fileID: 7400000, guid: 881e84c46877a62448c0050c663ce435, type: 2}
     m_Threshold: 0
-    m_Position: {x: 0, y: 1}
+    m_Position: {x: 0, y: -1}
     m_TimeScale: 1
     m_CycleOffset: 0
     m_DirectBlendParameter: KierunekX
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 881e84c46877a62448c0050c663ce435, type: 2}
+    m_Motion: {fileID: 7400000, guid: cdc39b3f78f9d9247a654b72aadca296, type: 2}
     m_Threshold: 0.33333334
-    m_Position: {x: 0, y: -1}
+    m_Position: {x: 0, y: 1}
     m_TimeScale: 1
     m_CycleOffset: 0
-    m_DirectBlendParameter: KierunekX
+    m_DirectBlendParameter: DirectionX
     m_Mirror: 0
   - serializedVersion: 2
     m_Motion: {fileID: 7400000, guid: 607f1d122fc34c145a1cbfe96e8f4dbd, type: 2}
@@ -107,7 +107,7 @@ BlendTree:
     m_Position: {x: -1, y: 0}
     m_TimeScale: 1
     m_CycleOffset: 0
-    m_DirectBlendParameter: KierunekX
+    m_DirectBlendParameter: DirectionX
     m_Mirror: 0
   - serializedVersion: 2
     m_Motion: {fileID: 7400000, guid: 29983a40db810a348b06f22b5b26e717, type: 2}
@@ -115,7 +115,7 @@ BlendTree:
     m_Position: {x: 1, y: 0}
     m_TimeScale: 1
     m_CycleOffset: 0
-    m_DirectBlendParameter: KierunekX
+    m_DirectBlendParameter: DirectionX
     m_Mirror: 0
   m_BlendParameter: DirectionX
   m_BlendParameterY: DirectionY

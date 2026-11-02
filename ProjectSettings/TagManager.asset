@@ -18,8 +18,8 @@ TagManager:
   - Enemy
   - EnemyProjectile
   - Spawner
-  - 
-  - 
+  - PlayerHitbox
+  - EnemyBullet
   - 
   - 
   - 
