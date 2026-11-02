@@ -24,12 +24,12 @@ public class EnemyFollow : MonoBehaviour
         if(playerTransform != null)
         {
             transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, movementSpeed * Time.deltaTime);
-        }
-        if(animator != null)
-        {
-            Vector2 direction = (playerTransform.position - transform.position).normalized;
-            animator.SetFloat("DirectionX", direction.x);
-            animator.SetFloat("DirectionY", direction.y);
+            if (animator != null)
+            {
+                Vector2 direction = (playerTransform.position - transform.position).normalized;
+                animator.SetFloat("DirectionX", direction.x);
+                animator.SetFloat("DirectionY", direction.y);
+            }
         }
     }
 }

@@ -2501,11 +2501,11 @@ MonoBehaviour:
     \u017Ce tym dzieckiem by\u0142 William Kingslayer, syn burmistrza miasta. Sara
     mia\u0142a na polecenie firmy zebra\u0107 i ukry\u0107 wszystkie dane, ale zgodzi\u0142a
     si\u0119 przekaza\u0107 je nam. Od tego czasu s\u0142uch o niej zagin\u0105\u0142,
-    a cia\u0142o do kt\xF3rego si\u0119 podpi\u0105\u0142e\u015B nale\u017Cy do Sary.\n\nPrze\u015Blij
-    nam dane przez bezpieczne \u0142\u0105cze, aby jej czyny nie posz\u0142y na marne,
-    a ci kt\xF3rzy s\u0105 odpowiedzialni za te zbrodnie, dosi\u0119gnie sprawiedliwa
-    kara.\n\nNie musisz nam ufa\u0107. Zaufaj idei.\nWolno\u015B\u0107 to niewola.
-    R\xF3wno\u015B\u0107 to segregacja. Lojalno\u015B\u0107 to zdrada."
+    a cia\u0142o, do kt\xF3rego si\u0119 podpi\u0105\u0142e\u015B, nale\u017Cy do
+    Sary.\n\nPrze\u015Blij nam dane przez bezpieczne \u0142\u0105cze, aby jej czyny
+    nie posz\u0142y na marne, a ci kt\xF3rzy s\u0105 odpowiedzialni za te zbrodnie,
+    dosi\u0119gnie sprawiedliwa kara.\n\nNie musisz nam ufa\u0107. Zaufaj idei.\nWolno\u015B\u0107
+    to niewola. R\xF3wno\u015B\u0107 to segregacja. Lojalno\u015B\u0107 to zdrada."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
   m_sharedMaterial: {fileID: 4613332740839394556, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
@@ -16977,9 +16977,9 @@ MonoBehaviour:
   m_text: "Cel: Ekstrakcja danych. Obiekt znajduje si\u0119 w prosektorium, schowek
     nr 3 (Panel_3). \nOczekiwana ilo\u015B\u0107 danych: 5 paczek.\nLimit czasu:
     Krytyczny.\nUwaga operacyjna: Sektory aksonu i somy s\u0105 odizolowane. Aby
-    aktywowa\u0107 terminal mostu i przej\u015B\u0107 dalej, musisz zlokalizowa\u0107
+    aktywowa\u0107 terminal mostu i przej\u015B\u0107 dalej, musicie zlokalizowa\u0107
     kart\u0119 dost\u0119pu nadan\u0105 administratorowi.\nPo pokonaniu przeciwnika
-    udajesz si\u0119 do punktu ekstrakcji, kt\xF3ry jest na \u015Brodku somy.\nNaruszenie
+    udajecie si\u0119 do punktu ekstrakcji, kt\xF3ry jest na \u015Brodku somy.\nNaruszenie
     integralno\u015Bci danych grozi naruszeniem protoko\u0142u!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6b600f1dbe934384d8424008c827f252, type: 2}

@@ -22,7 +22,7 @@ public class SystemTimer : MonoBehaviour
     {
         timeRunning=true;
         timeLeft=timeLimitSeconds;
-        if(CheckpointManager.Instance.levelLeftTime>0f && CheckpointManager.Instance!=null)
+        if(CheckpointManager.Instance != null && CheckpointManager.Instance.levelLeftTime>0f)
         {
             timeLeft =CheckpointManager.Instance.levelLeftTime;
         }
@@ -69,13 +69,17 @@ public class SystemTimer : MonoBehaviour
     private void TimeEnd()
     {
         timeRunning = false;
-        if(CheckpointManager.Instance!=null)
+        CheckpointManager checkpointManager = CheckpointManager.Instance;
+        if(checkpointManager!= null)
         {
-            CheckpointManager.Instance.savedDataPackets=0;
-            CheckpointManager.Instance.isReturningFromMission=true;
+            checkpointManager.savedDataPackets = 0;
+            checkpointManager.savedHasBridgeKeyCard = false;
+            System.Array.Fill(checkpointManager.savedPacketStatuses, PacketStatus.None);
+            checkpointManager.hasCheckpoint = false;
+            checkpointManager.bossDefeated = false;
+            checkpointManager.isReturningFromMission = true;
         }
-
-        if(gameOverManager!=null)
+        if(gameOverManager!= null)  
         {
             gameOverManager.ShowGameOver();
         }

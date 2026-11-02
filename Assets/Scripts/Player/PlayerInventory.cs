@@ -26,15 +26,15 @@ public class PlayerInventory : MonoBehaviour
         collectedDataPackets++;
     }
 
-    public void ClearDataPackets()
-    {
-        collectedDataPackets = 0;
+    //public void ClearDataPackets()
+    //{
+    //    collectedDataPackets = 0;
 
-        if(CheckpointManager.Instance != null)
-        {
-            CheckpointManager.Instance.savedDataPackets = 0;
-            CheckpointManager.Instance.savedHasBridgeKeyCard = false;
-            System.Array.Fill(CheckpointManager.Instance.savedPacketStatuses, PacketStatus.None);
-        }
-    }
+    //    if(CheckpointManager.Instance != null)
+    //    {
+    //        CheckpointManager.Instance.savedDataPackets = 0;
+    //        CheckpointManager.Instance.savedHasBridgeKeyCard = false;
+    //        System.Array.Fill(CheckpointManager.Instance.savedPacketStatuses, PacketStatus.None);
+    //    }
+    //}
 }

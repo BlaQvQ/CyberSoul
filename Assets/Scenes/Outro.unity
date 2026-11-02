@@ -384,8 +384,8 @@ MonoBehaviour:
   mainMenuScene: MainMenu
   ending1:
   - "Dane zosta\u0142y zabezpieczone"
-  - "Zlecenie zostaje zamkni\u0119ta."
-  - "Twoja praca zosta\u0142a doceniona"
+  - "Zlecenie zostaje zamkni\u0119te"
+  - "Wasza praca zosta\u0142a doceniona"
   - "Liczymy na dalsz\u0105 wzorow\u0105 wsp\xF3\u0142prac\u0119"
   - "Praca to wolno\u015B\u0107\nR\xF3wno\u015B\u0107 to braterstwo\nMi\u0142o\u015B\u0107
     to lojalno\u015B\u0107"
@@ -398,16 +398,17 @@ MonoBehaviour:
   - Wykryto nieautoryzowany kontakt spoza firmy
   - "Cz\u0119\u015B\u0107 danych opu\u015Bci\u0142a sie\u0107 firmy, zanim po\u0142\u0105czenie
     zosta\u0142o przerwane"
-  - "Zostajesz zatrzymany do czasu z\u0142o\u017Cenia wyja\u015Bnie\u0144."
-  - "Tw\xF3j dalszy los jest nieznany."
+  - "Zostajecie zatrzymani do czasu z\u0142o\u017Cenia wyja\u015Bnie\u0144."
+  - Wasz dalszy los jest nieznany.
   - "Praca to wolno\u015B\u0107\nR\xF3wno\u015B\u0107 to braterstwo\nMi\u0142o\u015B\u0107
     to lojalno\u015B\u0107"
   ending4:
   - "Pakiety danych zosta\u0142y poddane kwarantannie i pomy\u015Blnie oczyszczone
     ze z\u0142o\u015Bliwego kodu"
   - "Informujemy, \u017Ce w ramach standardowych procedur bezpiecze\u0144stwa firmy,
-    pa\u0144ski bufor pami\u0119ci kr\xF3tkotrwa\u0142ej zosta\u0142 wyformatowany"
-  - "Kosztami procedury medycznej obci\u0105\u017Cono pa\u0144skie saldo ulepsze\u0144"
+    wasz bufor pami\u0119ci kr\xF3tkotrwa\u0142ej zosta\u0142 wyformatowany"
+  - "Kosztami procedury medycznej obci\u0105\u017Cono obci\u0105\u017Cono wasze saldo
+    ubezpieczeniowe"
   - "Praca to wolno\u015B\u0107\nR\xF3wno\u015B\u0107 to braterstwo\nMi\u0142o\u015B\u0107
     to lojalno\u015B\u0107"
   endingText: "Dzi\u0119kuj\u0119 za po\u015Bwi\u0119cony czas w mojej grze!\n\n~

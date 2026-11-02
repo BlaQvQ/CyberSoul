@@ -78,10 +78,10 @@ public class BossHealth : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void ResetHealth()
-    {
-        currentHealthBoss=maxHealthBoss;
-        RefreshHpBar();
-    }
+    //public void ResetHealth()
+    //{
+    //    currentHealthBoss=maxHealthBoss;
+    //    RefreshHpBar();
+    //}
 
 }
