@@ -1,0 +1,50 @@
+2026-11-03 Koniec
+2026-11-02 Obecnie koniec
+2026-11-02 W chuj zmian. Prawie koniec z grafiką
+2026-11-01 CAMERA DZIAŁA
+2026-11-01 Koniec tła i statycznych animacji
+2026-11-01 sdada
+2026-11-01 Zabawa w Hubv1
+2026-11-01 Test spritów
+2026-11-01 Zabawa w sprity
+2026-10-30 Savev2
+2026-10-30 Savev1
+2026-10-29 Refaktoryzaja kodu i podpinanie
+2026-10-24 Boss, wirus, bakteria, haker
+2026-10-24 Naprawa systemu zapisu, ekwipunku i logiki interakcji
+2026-10-22 Refaktoryzacja kodu, naprawa mechanik Bossa i resetu poziomu
+2026-10-16 Dodano animacje postaci i poprawiono ruch
+2026-10-16 Zrobiony kontroler Hakera i tworzenie animacji Hakera w Hubie
+2026-10-15 Dodanie systemu teleportacji drzwi i poprawa granic kamery
+2026-10-15 Dodanie Zakończenia 4 (Formatowanie pamięci) oraz systemu podglądu plików
+2026-10-14 Wdrożenie Menu Pauzy i nowej logiki śmierci/kary za czas
+2026-10-13 Wdrożenie 3 zakończeń, systemu poczty oraz kinowego Outro
+2026-10-13 Menu oraz z panelami
+2026-10-13 sdad
+2026-10-12 Zamknięcie głównej pętli gry (Core Loop) i system oddawania danych
+2026-10-12 Zaktalizowanie aplikacji w komputerze
+2026-10-10 Naprawa hierarchii Checkpointów i Paczek Danych
+2026-10-10 Naprawa licznika czasu i renderowania ekranu Game Over
+2026-10-08 Nowe rzeczy
+2026-10-07 Implementacja terminala korporacyjnego i interakcji z fotelem
+2026-10-07 Stworzenie aplikacji korporacyjnej i całego przyjmowania zleceń i wychodzenia z systemu. Tworzenie przesuwającego się fotela
+2026-10-06 Dodanie systemu interakcji z terminalem
+2026-10-05 Dodanie działającego systemu checkpointów i końca levelu
+2026-10-04 Aktualizajca bossa(Dodanie spawnerów, paska zdrowia i strzelania jak shotgun))
+2026-10-04 Dodanie systemu losowych ataków Bossa (360 i Shotgun)
+2026-10-03 Dodanie kwarantanny areny i podstawowego ruchu Bossa
+2026-10-02 Dodanie mechaniki uszkodzonego mostu, karty dostępu i stref śmierci
+2026-10-01 Rozdzielenie obrotu Hakera, dokończenie prosektorium i natychmiastowy teleport
+2026-09-29 Naprawa fizyki ruchu Hakera i konfiguracja kolorów kafelków
+2026-09-28 Cos
+2026-09-28 Dodanie inteligentnego spawnera wrogów
+2026-09-27 Podłoga pułapka
+2026-09-15 Dodanie nowego przeciwnika: Stacjonarna Wieżyczka (Turret)
+2026-09-14 Dodanie wroga dystansowego (Bakteria), pocisków wroga i systemu odrzutu
+2026-09-10 Dodane :)
+2026-09-06 Level1_Part4
+2026-09-06 Level1_Part3
+2026-08-26 Tworzenie pierwszego poziomu (Part 2)
+2026-08-25 Tworzenie pierwszego poziomu (Part 1)
+2026-08-25 Dodanie scen do Build Settings
+2026-08-25 Initial commit

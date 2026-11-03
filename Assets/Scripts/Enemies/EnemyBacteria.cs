@@ -12,9 +12,13 @@ public class EnemyBacteria : MonoBehaviour
     private Transform playerTransform;
     private float nextTimeToShoot;
     private float firePointDistance;
+    public float acceleration = 30f;
+    private Rigidbody2D rgBody;
+    private Vector2 directionVelocity;
 
     private void Start()
     {
+        rgBody = GetComponent<Rigidbody2D>();
         if(animator == null)
         {
             animator = GetComponent<Animator>();
@@ -31,6 +35,7 @@ public class EnemyBacteria : MonoBehaviour
     {
         if (playerTransform == null)
         {
+            directionVelocity = Vector2.zero;
             return;
         }
 
@@ -43,13 +48,14 @@ public class EnemyBacteria : MonoBehaviour
             animator.SetFloat("DirectionX", direction.x);
             animator.SetFloat("DirectionY", direction.y);
         }
+        directionVelocity=Vector2.zero;
         if (distance > stoppingDistance)
         {
-            transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, movementSpeed * Time.deltaTime);
+            directionVelocity = direction * movementSpeed;
         }
         else if (distance < retreatDistance)
         {
-            transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, -movementSpeed * Time.deltaTime);
+            directionVelocity = -direction * movementSpeed;
         }
 
         if(Time.time >= nextTimeToShoot && distance <= stoppingDistance)
@@ -57,6 +63,10 @@ public class EnemyBacteria : MonoBehaviour
             Shoot();
             nextTimeToShoot = Time.time + fireRate;
         }
+    }
+    private void FixedUpdate()
+    {
+        rgBody.linearVelocity = Vector2.MoveTowards(rgBody.linearVelocity, directionVelocity, acceleration * Time.fixedDeltaTime);
     }
 
     private void Shoot()

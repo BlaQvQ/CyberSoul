@@ -1,3 +1,4 @@
+using Unity.AppUI.Core;
 using UnityEngine;
 
 public class EnemyFollow : MonoBehaviour
@@ -5,10 +6,14 @@ public class EnemyFollow : MonoBehaviour
     public float movementSpeed = 2f;
     private Transform playerTransform;
     public Animator animator;
+    public Vector2 directionVelocity;
+    public float acceleration = 30f;
+    public Rigidbody2D rgBody;
 
     private void Start()
     {
-        if(animator == null)
+        rgBody = GetComponent<Rigidbody2D>();
+        if (animator == null)
         {
             animator = GetComponent<Animator>();
         }
@@ -23,13 +28,24 @@ public class EnemyFollow : MonoBehaviour
     {
         if(playerTransform != null)
         {
-            transform.position = Vector2.MoveTowards(transform.position, playerTransform.position, movementSpeed * Time.deltaTime);
+            if(playerTransform==null)
+            {
+                directionVelocity = Vector2.zero;
+                return;
+            }
+            Vector2 toPlayer=playerTransform.position - transform.position;
+            Vector2 direction =toPlayer.normalized;
+            directionVelocity = direction * movementSpeed;
             if (animator != null)
             {
-                Vector2 direction = (playerTransform.position - transform.position).normalized;
                 animator.SetFloat("DirectionX", direction.x);
                 animator.SetFloat("DirectionY", direction.y);
             }
         }
+    }
+
+    private void FixedUpdate() 
+    {
+        rgBody.linearVelocity =Vector2.MoveTowards(rgBody.linearVelocity, directionVelocity, acceleration * Time.fixedDeltaTime);
     }
 }
