@@ -1,4 +1,3 @@
-using Unity.AppUI.Core;
 using UnityEngine;
 
 public class EnemyFollow : MonoBehaviour
