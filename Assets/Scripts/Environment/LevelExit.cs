@@ -35,6 +35,7 @@ public class LevelExit : MonoBehaviour
         Time.timeScale=1f;
         if(CheckpointManager.Instance!=null)
         {
+            CheckpointManager.Instance.SetCheckpoint(transform.position);
             CheckpointManager.Instance.isReturningFromMission=true;
             CheckpointManager.Instance.hasCheckpoint=false;
             CheckpointManager.Instance.levelCompleted = true;

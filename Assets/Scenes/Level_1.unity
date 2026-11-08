@@ -3735,7 +3735,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c69c5404f01d8eb4fb50e7d69c1e81c9, type: 3}
+  m_Sprite: {fileID: 7299488795216426239, guid: caead65cb35638f468640a63d7e6c6ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3775,7 +3775,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 360467086}
-  activeSprite: {fileID: -7959903396461508407, guid: 8aa63e88d7c3b9442ac0e421f33a8451, type: 3}
+  activeSprite: {fileID: 0}
   spawnPoint: {fileID: 227920936}
   messageDisplayDuration: 2
   checkpointMessage: {fileID: 1951803888}
@@ -22895,7 +22895,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 400692373}
-  activeSprite: {fileID: -7959903396461508407, guid: 8aa63e88d7c3b9442ac0e421f33a8451, type: 3}
+  activeSprite: {fileID: 0}
   spawnPoint: {fileID: 1370449465}
   messageDisplayDuration: 2
   checkpointMessage: {fileID: 1870340974}
@@ -22948,7 +22948,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c69c5404f01d8eb4fb50e7d69c1e81c9, type: 3}
+  m_Sprite: {fileID: 7299488795216426239, guid: caead65cb35638f468640a63d7e6c6ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110720,7 +110720,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Po\u0142\u0105czenie przerwane. Dane utracone."
+  m_text: "Po\u0142\u0105czenie przerwane.\nDane utracone."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
   m_sharedMaterial: {fileID: 4613332740839394556, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
@@ -116111,6 +116111,12 @@ MonoBehaviour:
   shockTime: 2
   damageFloor: 1
   damageStepsShock: 0.5
+  noneShockSprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
+  warningSprite: {fileID: 847205306637470710, guid: aeaa23010c836ea498666f23199a617a, type: 3}
+  shockSprites:
+  - {fileID: -5685448009735564414, guid: 944191d8030c6a3418bc8bfef61ad1a5, type: 3}
+  - {fileID: -4343789821285032208, guid: dc1eea2238d93b74cb0d5ee4c784cd37, type: 3}
+  shockFrameTime: 0.1
 --- !u!61 &764337494
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -116147,9 +116153,9 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0.25, y: 0.25, z: 0.25, w: 0.25}
+    border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.32, y: 0.32}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 2
@@ -116206,7 +116212,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 721690cf6a6e0d14aa50f608a9953689, type: 3}
+  m_Sprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -116946,6 +116952,143 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &868752063
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 868752064}
+  - component: {fileID: 868752066}
+  - component: {fileID: 868752065}
+  m_Layer: 5
+  m_Name: ControlsHint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &868752064
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868752063}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2019732881}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 20, y: 20}
+  m_SizeDelta: {x: 600, y: 50}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &868752065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868752063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: '[Esc] Pauza i sterowanie'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
+  m_sharedMaterial: {fileID: 4613332740839394556, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4278226175
+  m_fontColor: {r: 1, g: 0.5490196, b: 0, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &868752066
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868752063}
+  m_CullTransparentMesh: 1
 --- !u!1 &870650383
 GameObject:
   m_ObjectHideFlags: 0
@@ -117514,7 +117657,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c69c5404f01d8eb4fb50e7d69c1e81c9, type: 3}
+  m_Sprite: {fileID: 7299488795216426239, guid: caead65cb35638f468640a63d7e6c6ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -117554,7 +117697,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 940100447}
-  activeSprite: {fileID: -7959903396461508407, guid: 8aa63e88d7c3b9442ac0e421f33a8451, type: 3}
+  activeSprite: {fileID: 0}
   spawnPoint: {fileID: 814764594}
   messageDisplayDuration: 2
   checkpointMessage: {fileID: 65723716}
@@ -176746,6 +176889,12 @@ MonoBehaviour:
   shockTime: 2
   damageFloor: 1
   damageStepsShock: 0.5
+  noneShockSprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
+  warningSprite: {fileID: 847205306637470710, guid: aeaa23010c836ea498666f23199a617a, type: 3}
+  shockSprites:
+  - {fileID: -5685448009735564414, guid: 944191d8030c6a3418bc8bfef61ad1a5, type: 3}
+  - {fileID: -4343789821285032208, guid: dc1eea2238d93b74cb0d5ee4c784cd37, type: 3}
+  shockFrameTime: 0.1
 --- !u!61 &1056052925
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -176782,9 +176931,9 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0.25, y: 0.25, z: 0.25, w: 0.25}
+    border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.32, y: 0.32}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 2
@@ -176841,7 +176990,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 721690cf6a6e0d14aa50f608a9953689, type: 3}
+  m_Sprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -178943,7 +179092,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 1290945416}
-  activeSprite: {fileID: -7959903396461508407, guid: 8aa63e88d7c3b9442ac0e421f33a8451, type: 3}
+  activeSprite: {fileID: 0}
   spawnPoint: {fileID: 1270059264}
   messageDisplayDuration: 2
   checkpointMessage: {fileID: 161103364}
@@ -178996,7 +179145,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c69c5404f01d8eb4fb50e7d69c1e81c9, type: 3}
+  m_Sprite: {fileID: 7299488795216426239, guid: caead65cb35638f468640a63d7e6c6ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -179645,6 +179794,12 @@ MonoBehaviour:
   shockTime: 2
   damageFloor: 1
   damageStepsShock: 0.5
+  noneShockSprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
+  warningSprite: {fileID: 847205306637470710, guid: aeaa23010c836ea498666f23199a617a, type: 3}
+  shockSprites:
+  - {fileID: -5685448009735564414, guid: 944191d8030c6a3418bc8bfef61ad1a5, type: 3}
+  - {fileID: -4343789821285032208, guid: dc1eea2238d93b74cb0d5ee4c784cd37, type: 3}
+  shockFrameTime: 0.1
 --- !u!61 &1343371438
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -179681,9 +179836,9 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0.25, y: 0.25, z: 0.25, w: 0.25}
+    border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.32, y: 0.32}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 2
@@ -179740,7 +179895,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 721690cf6a6e0d14aa50f608a9953689, type: 3}
+  m_Sprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -181504,12 +181659,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -181686,7 +181841,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Checkpoint
   spriteRenderer: {fileID: 1636283477}
-  activeSprite: {fileID: -7959903396461508407, guid: 8aa63e88d7c3b9442ac0e421f33a8451, type: 3}
+  activeSprite: {fileID: 0}
   spawnPoint: {fileID: 823028802}
   messageDisplayDuration: 2
   checkpointMessage: {fileID: 29481598}
@@ -181739,7 +181894,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c69c5404f01d8eb4fb50e7d69c1e81c9, type: 3}
+  m_Sprite: {fileID: 7299488795216426239, guid: caead65cb35638f468640a63d7e6c6ab, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -260971,6 +261126,12 @@ MonoBehaviour:
   shockTime: 2
   damageFloor: 1
   damageStepsShock: 0.5
+  noneShockSprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
+  warningSprite: {fileID: 847205306637470710, guid: aeaa23010c836ea498666f23199a617a, type: 3}
+  shockSprites:
+  - {fileID: -5685448009735564414, guid: 944191d8030c6a3418bc8bfef61ad1a5, type: 3}
+  - {fileID: -4343789821285032208, guid: dc1eea2238d93b74cb0d5ee4c784cd37, type: 3}
+  shockFrameTime: 0.1
 --- !u!61 &1891886034
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -261007,9 +261168,9 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
-    border: {x: 0.25, y: 0.25, z: 0.25, w: 0.25}
+    border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 0.32, y: 0.32}
     newSize: {x: 4, y: 4}
     adaptiveTilingThreshold: 0.5
     drawMode: 2
@@ -261066,7 +261227,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 721690cf6a6e0d14aa50f608a9953689, type: 3}
+  m_Sprite: {fileID: -4023862453024730306, guid: 8f7d8bf02ad7fcb4ba5e479fdcda248c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -261866,7 +262027,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1677c3c7db760b4d87878ad0072e099, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SystemIntegrityTimer
-  timeLimitSeconds: 600
+  timeLimitSeconds: 720
   hubScene: Hub
   clockTextTimer: {fileID: 1984518571}
   gameOverManager: {fileID: 959615167}
@@ -262134,6 +262295,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1984518573}
+  - {fileID: 868752064}
   - {fileID: 1654547194}
   - {fileID: 405848951}
   m_Father: {fileID: 0}
@@ -262172,12 +262334,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96

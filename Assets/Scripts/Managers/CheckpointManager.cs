@@ -72,8 +72,8 @@ public class CheckpointManager : MonoBehaviour
         {
             savedDestroyObject.Clear();
         }
-        savedDestroyObject.Clear();
-        savedDestroyObject.AddRange(destroyObject);
+        destroyObject.Clear();
+        destroyObject.AddRange(savedDestroyObject);
     }
     private void OnDestroy()
     {

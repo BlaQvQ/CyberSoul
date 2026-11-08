@@ -56,7 +56,7 @@ public class CorporateMissionManager : MonoBehaviour
     {
         CheckpointManager checkpointManager = CheckpointManager.Instance;
         Hide(submitButton);
-        bool sidedWithOrganization =checkpointManager.acceptedOrganizationOffer;
+        bool sidedWithOrganization =checkpointManager.acceptedOrganizationOffer && checkpointManager.savedDataPackets > 0;
         int corruptedPackets =checkpointManager.GetCorruptedCount();
         bool fullSuccess =checkpointManager.savedDataPackets >= 5 && checkpointManager.bossDefeated;
         yield return new WaitForSeconds(2.0f);

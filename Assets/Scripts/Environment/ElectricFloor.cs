@@ -10,18 +10,19 @@ public class ElectricFloor : MonoBehaviour
 
     public float damageFloor = 1f;
     public float damageStepsShock = 0.5f;
+    public Sprite noneShockSprite;
+    public Sprite warningSprite;
+    public Sprite[] shockSprites;
+    public float shockFrameTime = 0.1f;
 
     private readonly Dictionary<Collider2D, float> nextTimeToDamage = new Dictionary<Collider2D, float>();
     private SpriteRenderer spriteRenderer;
     private bool isShock;
-    private static readonly Color NoneShockColor = new Color(1f,1f,1f,0.5f); 
-    private static readonly Color WarningColor = new Color(0f,0.5f,1f,0.3f);
-    private static readonly Color ShockTimeColor = new Color(0f,1f,1f,0.8f);
 
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        spriteRenderer.color = NoneShockColor;
+        spriteRenderer.color = Color.white;
         StartCoroutine(Loop());
     }
 
@@ -30,15 +31,19 @@ public class ElectricFloor : MonoBehaviour
         while(true)
         {
             isShock=false;
-            spriteRenderer.color = NoneShockColor;
+            spriteRenderer.sprite = noneShockSprite;
             yield return new WaitForSeconds(noneShockTime);
-
-            spriteRenderer.color = WarningColor;
+            spriteRenderer.sprite = warningSprite;
             yield return new WaitForSeconds(warningTime);
-
             isShock=true;
-            spriteRenderer.color = ShockTimeColor;
-            yield return new WaitForSeconds(shockTime);
+            float shockEnd = Time.time + shockTime;
+            int frame =0;
+            while(Time.time<shockEnd)
+            {
+                spriteRenderer.sprite = shockSprites[frame%shockSprites.Length];
+                frame++;
+                yield return new WaitForSeconds(shockFrameTime);
+            }
         }
     }
 

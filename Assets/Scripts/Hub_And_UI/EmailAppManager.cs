@@ -27,7 +27,8 @@ public class EmailAppManager : MonoBehaviour
             emailPanel.SetActive(false);
         }
         CheckpointManager checkpointManager = CheckpointManager.Instance;
-        if (checkpointManager != null && checkpointManager.isMissionActive && checkpointManager.waitingForOrganizationDecision && SceneManager.GetActiveScene().name == "Hub")
+        bool hasDataToSell = checkpointManager != null && checkpointManager.savedDataPackets > 0 && checkpointManager.levelCompleted;
+        if (hasDataToSell && checkpointManager.isMissionActive && checkpointManager.waitingForOrganizationDecision && SceneManager.GetActiveScene().name == "Hub")
         {
             if (notification != null)
             {

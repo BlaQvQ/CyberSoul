@@ -5,7 +5,7 @@ using TMPro;
 public class SystemTimer : MonoBehaviour
 {
     [Header("Czas zegara")]
-    public float timeLimitSeconds = 600f;
+    public float timeLimitSeconds = 720f;
     public string hubScene = "Hub";
 
     [Header("UI - timer text")]
