@@ -1,5 +1,6 @@
 using UnityEngine;
-
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 public enum PacketStatus
 {
     None,
@@ -36,6 +37,8 @@ public class CheckpointManager : MonoBehaviour
     public bool isReturningFromMission = false;
     public Vector2 hubReturnPosition;
     public Vector3 chairReturnPosition;
+    public List<string> destroyObject = new List<string>();
+    public List<string> savedDestroyObject = new List<string>();
 
     private void Awake()
     {
@@ -46,6 +49,7 @@ public class CheckpointManager : MonoBehaviour
         }
         Instance = this;  
         DontDestroyOnLoad(gameObject);
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     public void SetCheckpoint(Vector2 position)
@@ -59,8 +63,25 @@ public class CheckpointManager : MonoBehaviour
         {
             savedDataPackets = playerInventory.collectedDataPackets;
         }
+        savedDestroyObject.Clear();
+        savedDestroyObject.AddRange(destroyObject);
     }
-
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (!hasCheckpoint)
+        {
+            savedDestroyObject.Clear();
+        }
+        savedDestroyObject.Clear();
+        savedDestroyObject.AddRange(destroyObject);
+    }
+    private void OnDestroy()
+    {
+        if(Instance==this)
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+        }
+    }
     //public void MovePlayerToCheckpoint(GameObject playerObj)
     //{
     //    if(!hasCheckpoint || playerObj==null)

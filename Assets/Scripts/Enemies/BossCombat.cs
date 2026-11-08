@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.AppUI.UI;
 
 public class BossCombat : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class BossCombat : MonoBehaviour
     public float bossSpawnerCooldown = 10f;
     public int maxActiveBossSpawners = 2;
     public float throwSpeedBossSpawner = 12f;
+    public float spawnerAvoidBossRadius = 2.5f;
 
     private readonly List<GameObject> activeBossSpawners = new List<GameObject>();
     private Transform playerTransform;
@@ -84,7 +86,17 @@ public class BossCombat : MonoBehaviour
             Instantiate(bulletPrefab, firePoint.position, Quaternion.Euler(0,0,startAngle+angleSteps*i));
         }
     }
-
+    private static bool WallBetweenToSpawner(Vector2 from, Vector2 to)
+    {
+        foreach(RaycastHit2D hit in Physics2D.LinecastAll(from,to))
+        {
+            if(!hit.collider.isTrigger && (hit.rigidbody==null || hit.rigidbody.bodyType==RigidbodyType2D.Static))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
     private IEnumerator ThrowBossSpawners()
     {
         while(true)
@@ -93,12 +105,23 @@ public class BossCombat : MonoBehaviour
             activeBossSpawners.RemoveAll(spawner => spawner == null);
             if(spawnerPrefab != null && activeBossSpawners.Count<maxActiveBossSpawners)
             {
-                GameObject bossSpawner = Instantiate(spawnerPrefab, firePoint.position, Quaternion.identity);
-                activeBossSpawners.Add(bossSpawner);
-                if(bossSpawner.TryGetComponent(out Rigidbody2D bossSpawnerBody))
+                Vector2 origin = firePoint.position;
+                for(int i=0;i<8;i++)
                 {
-                    Vector2 direction = new Vector2(Random.Range(-1f,1f),Random.Range(-1f,1f)).normalized;
-                    bossSpawnerBody.linearVelocity=direction*throwSpeedBossSpawner;
+                    float angle=Random.Range(0f,360f)*Mathf.Deg2Rad;
+                    Vector2 direction =new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+                    Vector2 destination = origin + direction * (spawnerAvoidBossRadius + 1f);
+                    if (WallBetweenToSpawner(origin,destination))
+                    {
+                        continue;
+                    }
+                    GameObject bossSpawner = Instantiate(spawnerPrefab, origin + direction * spawnerAvoidBossRadius, Quaternion.identity);
+                    activeBossSpawners.Add(bossSpawner);
+                    if (bossSpawner.TryGetComponent(out Rigidbody2D bossSpawnerBody))
+                    {
+                        bossSpawnerBody.linearVelocity = direction * throwSpeedBossSpawner;
+                    }
+                    break;
                 }
             }
         }

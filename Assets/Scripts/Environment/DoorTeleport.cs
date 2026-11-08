@@ -17,16 +17,24 @@ public class DoorTeleport : MonoBehaviour
     private GameObject playerObj;
     private bool isTeleport;
     private bool playerInsideDoor;
+    public bool requiredActiveMission;
 
     private void Update()
     {
         if(playerInsideDoor && !isTeleport && Input.GetKeyDown(KeyCode.E) && 
-            destination!=null && fadeScreen!=null)
+            destination!=null && fadeScreen!=null && CanUse() && fadeScreen.alpha==0f)
         {
             StartCoroutine(Teleport());
         }
     }
-
+    private bool CanUse()
+    {
+        if (!requiredActiveMission)
+        {
+            return true;
+        }
+        return CheckpointManager.Instance.isMissionActive;
+    }
     private IEnumerator Teleport()
     {
         isTeleport=true;

@@ -40,7 +40,7 @@ public class MorguePanelInteraction : MonoBehaviour
 
     private static bool MissionActive()
     {
-        return CheckpointManager.Instance!=null && CheckpointManager.Instance.isMissionActive;
+        return CheckpointManager.Instance!=null && CheckpointManager.Instance.isMissionActive && !CheckpointManager.Instance.levelCompleted;
     }
 
     private IEnumerator MoveChair()

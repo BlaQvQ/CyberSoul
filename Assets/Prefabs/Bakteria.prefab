@@ -281,10 +281,9 @@ MonoBehaviour:
   retreatDistance: 5.5
   bulletPrefab: {fileID: 5701676676790029276, guid: da1847e664d9b404b9da21979eba9a17, type: 3}
   firePoint: {fileID: 2519409692974314755}
-  fireRate: 1.5
+  fireRate: 1
   animator: {fileID: 0}
-  throwForce: 60
-  directionVelocity: {x: 0, y: 0}
+  acceleration: 30
 --- !u!114 &1935453935116828952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -301,6 +300,7 @@ MonoBehaviour:
   damageToPlayer: 0
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 3638526515379742394}
+  rememberDestroySpawner: 0
 --- !u!114 &1721712551408936442
 MonoBehaviour:
   m_ObjectHideFlags: 0

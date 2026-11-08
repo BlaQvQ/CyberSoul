@@ -179,6 +179,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd4807e8e8d4b854484dad438c81c6f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBullet
-  speed: 10
+  speed: 15
   damage: 1
   lifeTime: 3

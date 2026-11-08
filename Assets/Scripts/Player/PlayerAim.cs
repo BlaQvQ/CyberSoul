@@ -21,7 +21,7 @@ public class PlayerAim : MonoBehaviour
             Vector3 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);
 
             mouseWorld.z = 0f;
-            Vector3 myPosition = transform.position;
+            Vector3 myPosition = aimPivot != null ? aimPivot.position : transform.position;
             myPosition.z = 0f;
 
             float distance = Vector3.Distance(mouseWorld, myPosition);

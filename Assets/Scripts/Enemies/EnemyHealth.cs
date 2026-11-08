@@ -7,8 +7,18 @@ public class EnemyHealth : MonoBehaviour
     public float damageToPlayer = 1f;
     public bool diesOnCollisionWithPlayer = false;
     public Image healthBarFill;
+    public bool rememberDestroySpawner;
     private float currentHealthEnemy;
 
+    private void Awake()
+    {
+        CheckpointManager checkpointManager = CheckpointManager.Instance;
+        if(rememberDestroySpawner && checkpointManager!=null && checkpointManager.hasCheckpoint && checkpointManager.savedDestroyObject.Contains(name))
+        {
+            gameObject.SetActive(false);
+            Destroy(gameObject);
+        }
+    }
     private void Start()
     {
         currentHealthEnemy = maxHealthEnemy;
@@ -36,6 +46,10 @@ public class EnemyHealth : MonoBehaviour
 
     private void Die()
     {
+        if(rememberDestroySpawner && CheckpointManager.Instance!=null)
+        {
+            CheckpointManager.Instance.destroyObject.Add(name);
+        }
         Destroy(gameObject);
     }
 
