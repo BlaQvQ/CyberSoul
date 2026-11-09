@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Collections;
-
+using UnityEngine.InputSystem;
 public class MorguePanelInteraction : MonoBehaviour
 {
     public Transform netrunnerChair;
@@ -22,7 +22,7 @@ public class MorguePanelInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (!playerInRange || chairInMoving || panelUsed || !Input.GetKeyDown(KeyCode.E))
+        if (!playerInRange || chairInMoving || panelUsed || !Keyboard.current.eKey.wasPressedThisFrame)
         {
             return;
         }

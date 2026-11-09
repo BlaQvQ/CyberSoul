@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
-
+using UnityEngine.InputSystem;
 public class NetrunnerChairInteraction : MonoBehaviour
 {
     public string loadLevel = "Level_1";
@@ -22,7 +22,7 @@ public class NetrunnerChairInteraction : MonoBehaviour
 
     private void Update()
     {
-        if(!playerNear || !Input.GetKeyDown(KeyCode.E) || isLoading)
+        if(!playerNear || !Keyboard.current.eKey.wasPressedThisFrame || isLoading)
         {
             return;
         }

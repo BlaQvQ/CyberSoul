@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Text;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class InventoryUIManager : MonoBehaviour
 {
@@ -27,7 +28,9 @@ public class InventoryUIManager : MonoBehaviour
     public PlayerInventory playerInventory;
 
     public static bool isInventoryOpen=false;
-    public const float DestroyChancePercent=15f;
+    public const float DestroyChancePercent=35f;
+
+    public TextMeshProUGUI destroyWarningText;
 
     private void Start()
     {
@@ -39,12 +42,16 @@ public class InventoryUIManager : MonoBehaviour
         {
             filePreviewPanel.SetActive(false);
         }
+        if(destroyWarningText!=null)
+        {
+            destroyWarningText.text ="<color=red><b>UWAGA</b></color>\nKażde otwarcie dyskietki grozi jej nieodwracalnym uszkodzeniem (ryzyko 35%), a jego wykrycie grozi poważnymi konsekwencjami wewnątrz firmy.";
+        }
         isInventoryOpen =false;
     }
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.I))
+        if(Keyboard.current.iKey.wasPressedThisFrame)
         {
             SwitchInventoryInWindow();
         }

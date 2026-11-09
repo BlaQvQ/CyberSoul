@@ -1,8 +1,9 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public float moveSpeed = 5f;
+    public float movementSpeed = 5f;
 
     private Rigidbody2D rgBody;
     private Vector2 moveInput;
@@ -10,9 +11,12 @@ public class PlayerMovement : MonoBehaviour
     [Header("Animacja ruchu")]
     public Animator animator;
 
+    private InputAction moveAction;
+
     private void Start()
     {
         rgBody = GetComponent<Rigidbody2D>();
+        moveAction=InputSystem.actions.FindAction("Move");
     }
 
     private void Update()
@@ -27,11 +31,11 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        moveInput = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+        moveInput =moveAction.ReadValue<Vector2>().normalized;
         if(animator != null)
         {
             animator.SetFloat("Speed", moveInput.sqrMagnitude);
-            if(moveInput.sqrMagnitude > 0)
+            if(moveInput.sqrMagnitude> 0)
             {
                 animator.SetFloat("DirectionX", moveInput.x);
                 animator.SetFloat("DirectionY", moveInput.y);
@@ -41,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rgBody.linearVelocity = moveInput * moveSpeed;
+        rgBody.linearVelocity = moveInput * movementSpeed;
     }
 
 }

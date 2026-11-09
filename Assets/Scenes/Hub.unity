@@ -17523,6 +17523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractText
   promptTextE: {fileID: 1547409239}
+  isPromptVisible: 0
 --- !u!1 &1289307853
 GameObject:
   m_ObjectHideFlags: 0
@@ -19771,6 +19772,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractText
   promptTextE: {fileID: 25213516}
+  isPromptVisible: 0
 --- !u!1 &1870298726
 GameObject:
   m_ObjectHideFlags: 0
@@ -19943,6 +19945,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractText
   promptTextE: {fileID: 701655553}
+  isPromptVisible: 1
 --- !u!1 &1877426871
 GameObject:
   m_ObjectHideFlags: 0

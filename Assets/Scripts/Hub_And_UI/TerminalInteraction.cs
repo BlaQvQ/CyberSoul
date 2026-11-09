@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TerminalInteraction : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class TerminalInteraction : MonoBehaviour
 
     private void Update()
     {
-        if(!playerNear || !Input.GetKeyDown(KeyCode.E) || corporateSystemInterface==null)
+        if(!playerNear || !Keyboard.current.eKey.wasPressedThisFrame || corporateSystemInterface==null)
         {
             return;
         }

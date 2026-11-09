@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerAim : MonoBehaviour
 {
@@ -17,7 +18,7 @@ public class PlayerAim : MonoBehaviour
     {
         if(!(Time.timeScale==0f || PauseMenu.isPaused || InventoryUIManager.isInventoryOpen))
         {
-            Vector3 mouseScreen = Input.mousePosition;
+            Vector3 mouseScreen = Mouse.current.position.ReadValue();
             Vector3 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);
 
             mouseWorld.z = 0f;

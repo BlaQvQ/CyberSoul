@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class LevelExit : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class LevelExit : MonoBehaviour
 
     private void Update()
     {
-        if(playerExit && Input.GetKeyDown(KeyCode.E))
+        if(playerExit && Keyboard.current.eKey.wasPressedThisFrame)
         {
             Exit();
         }

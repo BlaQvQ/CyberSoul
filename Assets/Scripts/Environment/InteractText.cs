@@ -3,7 +3,7 @@ public class InteractText : MonoBehaviour
 {
     [Header("Napis [E]")]
     public GameObject promptTextE;
-
+    public bool isPromptVisible;
     private void Start()
     {
         SetPrompt(false);
@@ -19,7 +19,7 @@ public class InteractText : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-        if(collider.CompareTag("Player"))
+        if(collider.CompareTag("Player") && (!isPromptVisible || CheckpointManager.Instance.isMissionActive))
         {
             SetPrompt(true);
         }

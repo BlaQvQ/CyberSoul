@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Cinemachine;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 public class DoorTeleport : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class DoorTeleport : MonoBehaviour
 
     private void Update()
     {
-        if(playerInsideDoor && !isTeleport && Input.GetKeyDown(KeyCode.E) && 
+        if(playerInsideDoor && !isTeleport && Keyboard.current.eKey.wasPressedThisFrame && 
             destination!=null && fadeScreen!=null && CanUse() && fadeScreen.alpha==0f)
         {
             StartCoroutine(Teleport());

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 public class BridgeTerminal : MonoBehaviour
 {
@@ -42,7 +43,7 @@ public class BridgeTerminal : MonoBehaviour
 
     private void Update()
     {
-        if (!playerNear || activated || !Input.GetKeyDown(KeyCode.E))
+        if (!playerNear || activated || !Keyboard.current.eKey.wasPressedThisFrame)
         {
             return;
         }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class IntroManager : MonoBehaviour
 {
@@ -23,7 +24,7 @@ public class IntroManager : MonoBehaviour
 
     private void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Space)) 
+        if(Keyboard.current.spaceKey.wasPressedThisFrame) 
         { 
             NextPage(); 
         }

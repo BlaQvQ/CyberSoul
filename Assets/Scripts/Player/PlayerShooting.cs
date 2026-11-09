@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerShooting : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
 
-        if(Input.GetMouseButton(0) && Time.time >= nextTimeToShoot)
+        if(Mouse.current.leftButton.isPressed && Time.time >= nextTimeToShoot)
         {
             Shoot();
             nextTimeToShoot = Time.time + fireRate;
