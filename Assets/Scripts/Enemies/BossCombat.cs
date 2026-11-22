@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.AppUI.UI;
 
 public class BossCombat : MonoBehaviour
 {
@@ -26,16 +25,18 @@ public class BossCombat : MonoBehaviour
 
     private readonly List<GameObject> activeBossSpawners = new List<GameObject>();
     private Transform playerTransform;
+    private Collider2D playerCollider;
     private bool isAttacking;
 
     private void OnEnable()
     {
         isAttacking=false;
 
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        GameObject playerObj=GameObject.FindGameObjectWithTag("Player");
         if(playerObj!=null)
         {
-            playerTransform = playerObj.transform;
+            playerTransform=playerObj.transform;
+            playerCollider=playerObj.GetComponent<Collider2D>();
         }
 
         StartCoroutine(ThrowBossSpawners());
@@ -77,7 +78,12 @@ public class BossCombat : MonoBehaviour
 
     private void ShootShotgun()
     {
-        Vector2 shootToPlayer = playerTransform.position - firePoint.position;
+        Vector2 playerTarget =playerTransform.position;
+        if(playerCollider!=null)
+        {
+            playerTarget = playerCollider.bounds.center;
+        }
+        Vector2 shootToPlayer = playerTarget-(Vector2)firePoint.position;
         float baseAngle = Mathf.Atan2(shootToPlayer.y, shootToPlayer.x) * Mathf.Rad2Deg;
         float startAngle = baseAngle-shotgunShootAngle/2f;
         float angleSteps=shotgunShootAngle/Mathf.Max(1, bulletsShotgun - 1);

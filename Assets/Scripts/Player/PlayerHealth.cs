@@ -8,13 +8,15 @@ public class PlayerHealth : MonoBehaviour
     public Image healthBarFill;
     private float currentHealth;
     private bool isDead = false;
+    private DeathScreen deathScreen;
 
     private void Start()
     {
         currentHealth = fullHealth;
         UpdateHealthBar();
+        deathScreen =Object.FindFirstObjectByType<DeathScreen>();
 
-        if(CheckpointManager.Instance != null && CheckpointManager.Instance.hasCheckpoint)
+        if (CheckpointManager.Instance != null && CheckpointManager.Instance.hasCheckpoint)
         {
             transform.position = CheckpointManager.Instance.lastCheckpointPosition;
         }
@@ -32,7 +34,14 @@ public class PlayerHealth : MonoBehaviour
         if(currentHealth <= 0)
         {
             isDead = true;
-            RespawnPlayer();
+            if(deathScreen != null)
+            {
+                deathScreen.Show();
+            }
+            else
+            {
+                RespawnPlayer();
+            }
         }
     }
 

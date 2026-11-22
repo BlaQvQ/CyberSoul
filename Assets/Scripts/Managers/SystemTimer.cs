@@ -14,7 +14,12 @@ public class SystemTimer : MonoBehaviour
     [Header("Koniec czasu")]
     public GameOverManager gameOverManager;
 
-    private const float WarningTime = 30f;
+    
+
+    public float warningTime = 360f;
+    public float pulseTime = 60f;
+    public float pulseSpeed = 6f;
+    public float pulseScale = 0.15f;
     private float timeLeft;
     private bool timeRunning;
 
@@ -55,13 +60,20 @@ public class SystemTimer : MonoBehaviour
         {
             int seconds=(Mathf.FloorToInt(timeLeft));
             clockTextTimer.text=$"{seconds/60:00}:{seconds%60:00}";
-            if(timeLeft<=WarningTime)
+            if(seconds<=warningTime)
             {
                 clockTextTimer.color = Color.red;
+                float pulse=1f;
+                if(seconds<=pulseTime)
+                {
+                    pulse = 1f + pulseScale* Mathf.Abs(Mathf.Sin(Time.time*pulseSpeed));
+                }
+                clockTextTimer.rectTransform.localScale = Vector3.one * pulse;
             }
             else
             {
                 clockTextTimer.color=Color.white;
+                clockTextTimer.rectTransform.localScale = Vector3.one;
             }
         }
     }
