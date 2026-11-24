@@ -90,6 +90,8 @@ public class SystemTimer : MonoBehaviour
             checkpointManager.hasCheckpoint = false;
             checkpointManager.bossDefeated = false;
             checkpointManager.isReturningFromMission = true;
+            checkpointManager.levelCompleted = true;
+            System.Array.Fill(checkpointManager.packetStatuses, PacketStatus.None);
         }
         if(gameOverManager!= null)  
         {

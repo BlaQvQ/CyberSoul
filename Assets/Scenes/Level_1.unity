@@ -261763,9 +261763,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2882696}
-        m_TargetAssemblyTypeName: LevelExit, Assembly-CSharp
-        m_MethodName: LoadNextLevel
+      - m_Target: {fileID: 959615167}
+        m_TargetAssemblyTypeName: GameOverManager, Assembly-CSharp
+        m_MethodName: ReturnToHub
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
