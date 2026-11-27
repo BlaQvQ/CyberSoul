@@ -82,39 +82,6 @@ public class CheckpointManager : MonoBehaviour
             SceneManager.sceneLoaded -= OnSceneLoaded;
         }
     }
-    //public void MovePlayerToCheckpoint(GameObject playerObj)
-    //{
-    //    if(!hasCheckpoint || playerObj==null)
-    //    {
-    //        return;
-    //    }
-    //    playerObj.transform.position=lastCheckpointPosition;
-    //    hasBridgeKeyCard = savedHasBridgeKeyCard;
-    //    System.Array.Copy(savedPacketStatuses, packetStatuses, packetStatuses.Length);
-    //    if(playerObj.TryGetComponent(out PlayerInventory inventory))
-    //    {
-    //        inventory.hasBridgeKeyCard = savedHasBridgeKeyCard;
-    //        inventory.collectedDataPackets = savedDataPackets;
-    //    }
-
-    //    if(!savedHasBridgeKeyCard)
-    //    {
-    //        KeyCard[] cards=Object.FindObjectsByType<KeyCard>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-    //        foreach(KeyCard card in cards)
-    //        {
-    //            card.gameObject.SetActive(true);
-    //        }
-    //    }
-    //    NeuralDataPacket[] packets = Object.FindObjectsByType<NeuralDataPacket>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-    //    foreach(NeuralDataPacket packet in packets)
-    //    {
-    //        int index =packet.packetIndex;
-    //        if(index>=0&&index<savedPacketStatuses.Length && savedPacketStatuses[index] == PacketStatus.None)
-    //        {
-    //            packet.gameObject.SetActive(true);
-    //        }
-    //    }
-    //}
 
     public int GetCorruptedCount()
     {

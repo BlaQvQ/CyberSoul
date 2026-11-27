@@ -27,11 +27,6 @@ public class EnemyFollow : MonoBehaviour
     {
         if(playerTransform != null)
         {
-            if(playerTransform==null)
-            {
-                directionVelocity = Vector2.zero;
-                return;
-            }
             Vector2 toPlayer=playerTransform.position - transform.position;
             Vector2 direction =toPlayer.normalized;
             directionVelocity = direction * movementSpeed;

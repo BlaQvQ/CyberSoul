@@ -320,14 +320,15 @@ MonoBehaviour:
   - "System wprowadzania \u2014 instrukcja\nPoruszanie si\u0119: W, A, S, D\nInterakcje:
     E lub wej\u015Bcie w odpowiedni obiekt\nWalka: Mysz (celowanie) + Lewy Przycisk
     Myszy (strza\u0142)\nEkwipunek: I oraz mo\u017Cliwo\u015B\u0107 dekodowania danych.\nSterowanie
-    znajdziesz te\u017C w menu pauzy (Esc).\n\nProcedura startowa: Podejd\u017A do
-    krzes\u0142a za biurkiem -> Klikaj\u0105c w przycisk \"Arbotica\" wchodzisz do
-    korporacyjnej aplikacji zapoznaj\u0105c si\u0119 ze szczeg\xF3\u0142ami misji
-    do wykonania -> Przechodzisz za pomoc\u0105 drzwi do prosektorium gdzie klikasz
-    w odpowiedni numer panelu i po chwili przesunie si\u0119 krzes\u0142o netrunnerskie
-    do panelu odpowiadaj\u0105cego misji -> Kliknij na fotel netrunnerski rozpoczynaj\u0105c
-    misj\u0119 -> Po zako\u0144czeniu poziomu przechodzisz znowu do swojego biurka
-    oddaj\u0105c zlecenie do korporacyjnej aplikacji. "
+    znajdziesz te\u017C w menu pauzy (Esc). "
+  - "Przebieg rozgrywki\n\nProcedura startowa: Podejd\u017A do krzes\u0142a za biurkiem
+    -> Klikaj\u0105c w przycisk \"Arbotica\" wchodzisz do korporacyjnej aplikacji
+    zapoznaj\u0105c si\u0119 ze szczeg\xF3\u0142ami misji do wykonania -> Przechodzisz
+    za pomoc\u0105 drzwi do prosektorium gdzie klikasz w odpowiedni numer panelu
+    i po chwili przesunie si\u0119 krzes\u0142o netrunnerskie do panelu odpowiadaj\u0105cego
+    misji -> Kliknij na fotel netrunnerski rozpoczynaj\u0105c misj\u0119 -> Po zako\u0144czeniu
+    poziomu przechodzisz znowu do swojego biurka oddaj\u0105c zlecenie do korporacyjnej
+    aplikacji. "
   nextScene: Hub
 --- !u!1 &937402156
 GameObject:

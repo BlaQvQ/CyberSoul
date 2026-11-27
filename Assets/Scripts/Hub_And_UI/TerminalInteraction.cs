@@ -28,6 +28,10 @@ public class TerminalInteraction : MonoBehaviour
         if(hackerMovementManage!=null)
         {
             hackerMovementManage.enabled =false;
+            if(hackerMovementManage.TryGetComponent(out Rigidbody2D playerBody))
+            {
+                playerBody.linearVelocity=Vector2.zero;
+            }
         }
     }
 

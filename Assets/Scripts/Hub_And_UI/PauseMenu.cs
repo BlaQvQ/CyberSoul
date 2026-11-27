@@ -25,7 +25,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
-        if(DeathScreen.isOpen || !Keyboard.current.escapeKey.wasPressedThisFrame)
+        if((Time.timeScale == 0f && !isPaused) ||DeathScreen.isOpen || !Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             return;
         }

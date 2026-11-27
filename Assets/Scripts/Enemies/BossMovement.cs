@@ -98,7 +98,6 @@ public class BossMovement : MonoBehaviour
         {
             sightColor = Color.green;
         }
-        Debug.DrawLine(transform.position, playerTarget, sightColor);
         if (distanceToPlayer < dashTriggerDistance && canDash)
         {
             StartCoroutine(Dash(DashDirection(awayFromPlayer)));
@@ -121,8 +120,7 @@ public class BossMovement : MonoBehaviour
         if(firingSpotTimer >0f)
         {
             firingSpotTimer-=Time.deltaTime;
-            Vector2 firingSpot=FiringSpot(playerTarget);
-            Debug.DrawLine(rgBody.position, firingSpot, Color.yellow);
+            //Vector2 firingSpot=FiringSpot(playerTarget);
             Vector2 toFiringSpot = firingSpot - rgBody.position;
             if (toFiringSpot.magnitude < 0.5f)
             {
@@ -289,7 +287,7 @@ public class BossMovement : MonoBehaviour
 
     private Vector2 AvoidSpawner()
     {
-        Vector2 pushSpewner = Vector2.zero;
+        Vector2 pushSpawner = Vector2.zero;
         Collider2D[] foundSpawners = Physics2D.OverlapCircleAll(transform.position, avoidRadius, spawnerLayer);
         foreach (Collider2D spawner in foundSpawners)
         {
@@ -297,11 +295,11 @@ public class BossMovement : MonoBehaviour
             float spawnerDistance = away.magnitude;
             if(spawnerDistance > 0f)
             {
-                pushSpewner += (away.normalized / spawnerDistance);
+                pushSpawner += (away.normalized / spawnerDistance);
             }
         }
 
-        return pushSpewner.normalized * avoidForce;
+        return pushSpawner.normalized * avoidForce;
     }
 
     private void CheckStuck()

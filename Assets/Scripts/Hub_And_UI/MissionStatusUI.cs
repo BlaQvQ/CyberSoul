@@ -36,7 +36,7 @@ public class MissionStatusUI : MonoBehaviour
         {
             text = "Cel: pokonaj głównego przeciwnika i udaj się do punktu ekstrakcji na środku somy";
         }
-        string packets ="\nPakiety danych: " + playerInventory.collectedDataPackets + "/" + totalDataPackets;
+        string packets ="\nDyskietki: " + playerInventory.collectedDataPackets + "/" + totalDataPackets;
         if(playerInventory.collectedDataPackets>=totalDataPackets)
         {
             packets="<color=green>" + packets + "</color>";
