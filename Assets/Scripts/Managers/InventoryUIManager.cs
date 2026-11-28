@@ -51,7 +51,12 @@ public class InventoryUIManager : MonoBehaviour
 
     private void Update()
     {
-        if(Keyboard.current.iKey.wasPressedThisFrame)
+        if(isInventoryOpen && Time.timeScale==0f)
+        {
+            SwitchInventoryInWindow();
+            return;
+        }
+        if(Time.timeScale!=0f && Keyboard.current.iKey.wasPressedThisFrame)
         {
             SwitchInventoryInWindow();
         }
