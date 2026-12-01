@@ -187,7 +187,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 100
+  m_SortingOrder: 89
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7948332903874132740, guid: c756f5e10dfad0c42a5ed3f4d37d8b95, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -277,7 +277,7 @@ MonoBehaviour:
   movementSpeed: 8
   animator: {fileID: 1839182014037421609}
   directionVelocity: {x: 0, y: 0}
-  throwForce: 30
+  acceleration: 30
   rgBody: {fileID: 0}
 --- !u!114 &7866846970154958064
 MonoBehaviour:
@@ -295,6 +295,7 @@ MonoBehaviour:
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 1
   healthBarFill: {fileID: 4116208005947045713}
+  rememberDestroySpawner: 0
 --- !u!95 &1839182014037421609
 Animator:
   serializedVersion: 7

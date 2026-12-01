@@ -1844,7 +1844,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "KRYTYCZNY B\u0141\u0104D! Wykryto nieautoryzowane pliki!"
+  m_text: "KRYTYCZNY B\u0141\u0104D! Wykryto wyciek danych!"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
   m_sharedMaterial: {fileID: 4613332740839394556, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
@@ -2640,10 +2640,10 @@ MonoBehaviour:
     wszystkie dane, ale zgodzi\u0142a si\u0119 przekaza\u0107 je nam. Od tego czasu
     s\u0142uch o niej zagin\u0105\u0142, a cia\u0142o, do kt\xF3rego si\u0119 podpi\u0105\u0142e\u015B,
     nale\u017Cy do Sary.\n\nPrze\u015Blij nam dane przez bezpieczne \u0142\u0105cze,
-    aby jej czyny nie posz\u0142y na marne, a ci kt\xF3rzy s\u0105 odpowiedzialni
-    za te zbrodnie, dosi\u0119gnie sprawiedliwa kara.\n\nNie musisz nam ufa\u0107.
-    Zaufaj idei.\nWolno\u015B\u0107 to niewola. R\xF3wno\u015B\u0107 to segregacja.
-    Lojalno\u015B\u0107 to zdrada."
+    aby jej czyny nie posz\u0142y na marne, a tych, kt\xF3rzy s\u0105 odpowiedzialni
+    za te zbrodnie, dosi\u0119gn\u0119\u0142a sprawiedliwa kara.\n\nNie musisz nam
+    ufa\u0107. Zaufaj idei.\nWolno\u015B\u0107 to niewola. R\xF3wno\u015B\u0107 to
+    segregacja. Lojalno\u015B\u0107 to zdrada."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
   m_sharedMaterial: {fileID: 4613332740839394556, guid: 6b600f1dbe934384d8424008c827f252, type: 2}
