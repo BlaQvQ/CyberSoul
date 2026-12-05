@@ -10,8 +10,8 @@ public class DeathScreen : MonoBehaviour
     private void Start()
     {
         isOpen = false;
-        Time.timeScale = 1f;
-        if (deathPanel != null)
+        Time.timeScale= 1f;
+        if(deathPanel!=null)
         {
             deathPanel.SetActive(false);
         }
@@ -27,7 +27,7 @@ public class DeathScreen : MonoBehaviour
 
     public void Show()
     {
-        if(deathPanel != null)
+        if(deathPanel!=null)
         {
             deathPanel.SetActive(true);
         }

@@ -49,7 +49,7 @@ public class CheckpointManager : MonoBehaviour
         }
         Instance = this;  
         DontDestroyOnLoad(gameObject);
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.sceneLoaded +=OnSceneLoaded;
     }
 
     public void SetCheckpoint(Vector2 position)
@@ -59,16 +59,16 @@ public class CheckpointManager : MonoBehaviour
         savedHasBridgeKeyCard = hasBridgeKeyCard;
         System.Array.Copy(packetStatuses, savedPacketStatuses, packetStatuses.Length);
         PlayerInventory playerInventory = Object.FindFirstObjectByType<PlayerInventory>();
-        if (playerInventory != null)
+        if(playerInventory!=null)
         {
-            savedDataPackets = playerInventory.collectedDataPackets;
+            savedDataPackets=playerInventory.collectedDataPackets;
         }
         savedDestroyObject.Clear();
         savedDestroyObject.AddRange(destroyObject);
     }
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (!hasCheckpoint)
+        if(!hasCheckpoint)
         {
             savedDestroyObject.Clear();
         }

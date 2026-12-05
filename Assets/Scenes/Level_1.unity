@@ -123817,7 +123817,7 @@ GameObject:
   m_Component:
   - component: {fileID: 823028802}
   m_Layer: 0
-  m_Name: SpawnPosition
+  m_Name: w
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -193733,7 +193733,7 @@ MonoBehaviour:
   shotgunShootAngle: 60
   spawnerPrefab: {fileID: 6764715335451036891, guid: b932dd3377393bd46802cde294a6bbf3, type: 3}
   bossSpawnerCooldown: 10
-  maxActiveBossSpawners: 2
+  maxActiveBossSpawners: 3
   throwSpeedBossSpawner: 12
   spawnerAvoidBossRadius: 2.5
 --- !u!114 &1551087148

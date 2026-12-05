@@ -93,11 +93,6 @@ public class BossMovement : MonoBehaviour
         Vector2 playerTarget = PlayerTarget();
         Vector2 toPlayerTarget = playerTarget - (Vector2)transform.position;
         hasLineOfSight = !WallBetweenToPlayer(transform.position, toPlayerTarget.normalized,toPlayerTarget.magnitude-playerReach);
-        Color sightColor = Color.red;
-        if (hasLineOfSight)
-        {
-            sightColor = Color.green;
-        }
         if (distanceToPlayer < dashTriggerDistance && canDash)
         {
             StartCoroutine(Dash(DashDirection(awayFromPlayer)));
@@ -120,7 +115,6 @@ public class BossMovement : MonoBehaviour
         if(firingSpotTimer >0f)
         {
             firingSpotTimer-=Time.deltaTime;
-            //Vector2 firingSpot=FiringSpot(playerTarget);
             Vector2 toFiringSpot = firingSpot - rgBody.position;
             if (toFiringSpot.magnitude < 0.5f)
             {

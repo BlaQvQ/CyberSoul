@@ -338,7 +338,7 @@ MonoBehaviour:
   - {fileID: 2215248379477923456, guid: 57ca6eb78ba7f7445b1ecec1aeb2e045, type: 3}
   - {fileID: 2987571588337944126, guid: fc21165ff8865d0469da26addb8a3a25, type: 3}
   spawnPoint: {fileID: 6332804999869711590}
-  spawnActivationRadius: 12
+  spawnActivationRadius: 13
   spawnInterval: 4
   maxEnemies: 6
   initialEnemiesCount: 4
@@ -408,6 +408,7 @@ MonoBehaviour:
   damageToPlayer: 0
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 8972133800705372385}
+  rememberDestroySpawner: 0
 --- !u!212 &816356717291337206
 SpriteRenderer:
   serializedVersion: 2

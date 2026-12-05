@@ -9,7 +9,7 @@ public class EnemyBullet : MonoBehaviour
     private void Start()
     {
         Rigidbody2D rgBody = GetComponent<Rigidbody2D>();
-        if (rgBody != null)
+        if(rgBody!=null)
         {
             rgBody.linearVelocity = transform.right * speed;
         }
@@ -19,7 +19,7 @@ public class EnemyBullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && collision.gameObject.TryGetComponent(out PlayerHealth playerHealth))
+        if(collision.gameObject.CompareTag("Player") && collision.gameObject.TryGetComponent(out PlayerHealth playerHealth))
         {
             playerHealth.TakeDamage(damage);
         }
