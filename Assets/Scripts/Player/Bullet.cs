@@ -3,7 +3,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     public float damage = 1;
-    public float lifetime = 5;
+    public float lifetime = 3;
     private void Start()
     {
         Destroy(gameObject, lifetime);

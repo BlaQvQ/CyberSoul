@@ -16,10 +16,10 @@ TagManager:
   - Player
   - Bullet
   - Enemy
-  - EnemyBossBullet
+  - EnemyBullet
   - Spawner
   - PlayerHitbox
-  - EnemyBullet
+  - EnemyB
   - 
   - 
   - 

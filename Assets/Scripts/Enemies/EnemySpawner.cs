@@ -65,14 +65,13 @@ public class EnemySpawner : MonoBehaviour
 
     private void CreateEnemy()
     {
-        GameObject enPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
-
-        for(int i = 0; i<MaxAttemptsToSpawn;i++)
+        GameObject enPrefab= enemyPrefabs[Random.Range(0,enemyPrefabs.Length)];
+        for(int i=0;i<MaxAttemptsToSpawn;i++)
         {
-            Vector3 candidatePosition = spawnPoint.position + (Vector3)(Random.insideUnitCircle * SpawnThrowDistance);
-            if(!Physics2D.OverlapCircle(candidatePosition, checkRadius, checkLayer) && !Physics2D.Linecast(spawnPoint.position,candidatePosition,checkLayer))
+            Vector3 candidatePosition =spawnPoint.position + (Vector3)(Random.insideUnitCircle * SpawnThrowDistance);
+            if(!Physics2D.OverlapCircle(candidatePosition,checkRadius,checkLayer) && !Physics2D.Linecast(spawnPoint.position,candidatePosition,checkLayer))
             {
-                spawnedEnemies.Add(Instantiate(enPrefab, candidatePosition, Quaternion.identity));
+                spawnedEnemies.Add(Instantiate(enPrefab,candidatePosition,Quaternion.identity));
                 return;
             }
         }
