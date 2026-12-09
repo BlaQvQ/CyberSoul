@@ -51,7 +51,7 @@ public class EnemyBacteria : MonoBehaviour
         directionVelocity=Vector2.zero;
         if (distance > stoppingDistance)
         {
-            directionVelocity = direction * movementSpeed;
+            directionVelocity =direction * movementSpeed;
         }
         else if (distance < retreatDistance)
         {

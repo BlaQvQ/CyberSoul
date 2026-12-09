@@ -1082,7 +1082,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 313791174}
@@ -1830,7 +1830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1231487848}
@@ -3737,7 +3737,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1142778017}
@@ -4289,7 +4289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 364526772}
@@ -4865,7 +4865,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 2121355602}
@@ -7670,7 +7670,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 120978741}
@@ -26499,7 +26499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 444573135}
@@ -26989,7 +26989,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 567029555}
@@ -27193,7 +27193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 970168854}
@@ -116686,7 +116686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 368815727}
@@ -116890,7 +116890,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 728363466}
@@ -117287,7 +117287,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &607085292
 RectTransform:
   m_ObjectHideFlags: 0
@@ -117694,7 +117694,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1958724857}
@@ -125411,7 +125411,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1551600438}
@@ -189535,7 +189535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1287827743}
@@ -189876,7 +189876,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 508412148}
@@ -191763,7 +191763,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1013310623}
@@ -193352,7 +193352,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1180311602}
@@ -194176,7 +194176,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1563609795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194663,7 +194663,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 2002638804}
@@ -273606,7 +273606,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1319431983}
@@ -274108,7 +274108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1832604988}
@@ -276168,7 +276168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 2120406076}
@@ -276464,7 +276464,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1205344381}
@@ -278315,7 +278315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1959814103}
@@ -279764,7 +279764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1667577818}
@@ -279968,7 +279968,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 1356554624}
@@ -281242,7 +281242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 736310292}
@@ -282047,7 +282047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 1
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 711592188}

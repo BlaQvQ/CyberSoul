@@ -404,7 +404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdac2732271983a4890a0082e32c5296, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealthEnemy: 5
+  maxHealthEnemy: 6
   damageToPlayer: 0
   diesOnCollisionWithPlayer: 0
   healthBarFill: {fileID: 8972133800705372385}
