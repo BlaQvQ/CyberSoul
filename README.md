@@ -4,11 +4,11 @@
 
 ![Hub](Docs/screenshots/hub.png)
 
+![Morgue](Docs/screenshots/prosektorium.png)
+
 ![Level](Docs/screenshots/level.png)
 
 ![Boss](Docs/screenshots/boss.png)
-
-![Morgue](Docs/screenshots/prosektorium.png)
 
 ## Download
 
