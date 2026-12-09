@@ -2,10 +2,13 @@
 
 2D narrative adventure game with top-down (3/4 view) combat, made in Unity 6 (C#) as my engineering thesis project at Częstochowa University of Technology ("Design and implementation of a 2D computer game with narrative and adventure elements").
 
-!\[Hub](Docs/screenshots/hub.png)
-!\[Level](Docs/screenshots/level.png)
-!\[Boss](Docs/screenshots/boss.png)
-!\[Prosektorium](Docs/screenshots/prosektorium.png)
+![Hub](Docs/screenshots/hub.png)
+
+![Level](Docs/screenshots/level.png)
+
+![Boss](Docs/screenshots/boss.png)
+
+![Morgue](Docs/screenshots/prosektorium.png)
 
 ## Download
 
